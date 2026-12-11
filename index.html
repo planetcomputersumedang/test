@@ -517,7 +517,7 @@
             <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Simulasi Rakit PC</h3>
             <span class="px-2 py-0.5 text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 rounded">Stok Toko</span>
           </div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">Pilih komponen yang tersedia di toko, lalu masukkan ke keranjang atau konsultasikan ke Sales</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Pilih komponen sesuai slot dari stok toko, lalu masukkan ke keranjang atau konsultasikan ke Sales</p>
         </div>
         <div class="flex items-center gap-2 flex-shrink-0">
           <button type="button" onclick="resetPcBuilder()" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline px-2 py-1">
@@ -729,7 +729,7 @@
     }
     updateStoreOpenStatus();
 
-    const escapeAttr = (str) => String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    const escapeAttr = (str) => String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
     const escapeHtml = (str) => String(str || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -759,12 +759,12 @@
 
     function detectBrand(title) {
       const t = String(title || "").toLowerCase();
-      if (/\b(asus|rog|tuf|vivobook|zenbook|expertbook)\b/.test(t)) return "ASUS";
-      if (/\b(lenovo|thinkpad|ideapad|legion|loq|yoga)\b/.test(t)) return "Lenovo";
-      if (/\b(acer|aspire|nitro|predator|swift|extensa|travelmate)\b/.test(t)) return "Acer";
-      if (/\b(hp|hewlett|pavilion|victus|omen|elitebook|probook|envy)\b/.test(t)) return "HP";
-      if (/\b(axioo|pongo|mybook|hype)\b/.test(t)) return "Axioo";
-      if (/\b(msi|katana|cyborg|thin|stealth|raider|modern|prestige)\b/.test(t)) return "MSI";
+      if (/(asus|rog|tuf|vivobook|zenbook|expertbook)/.test(t)) return "ASUS";
+      if (/(lenovo|thinkpad|ideapad|legion|loq|yoga)/.test(t)) return "Lenovo";
+      if (/(acer|aspire|nitro|predator|swift|extensa|travelmate)/.test(t)) return "Acer";
+      if (/(hp|hewlett|pavilion|victus|omen|elitebook|probook|envy)/.test(t)) return "HP";
+      if (/(axioo|pongo|mybook|hype)/.test(t)) return "Axioo";
+      if (/(msi|katana|cyborg|thin|stealth|raider|modern|prestige)/.test(t)) return "MSI";
       return "Lainnya";
     }
 
@@ -773,19 +773,19 @@
       if (cleaned) return cleaned;
 
       const t = String(title || "").toLowerCase();
-      if (/\b(laptop|notebook|macbook|vivobook|zenbook|expertbook|thinkpad|ideapad|legion|loq|yoga|aspire|nitro|predator|swift|extensa|travelmate|pavilion|victus|omen|elitebook|probook|pongo|mybook|hype|katana|cyborg|modern|prestige|rog|tuf)\b/.test(t)) {
+      if (/(laptop|notebook|macbook|vivobook|zenbook|expertbook|thinkpad|ideapad|legion|loq|yoga|aspire|nitro|predator|swift|extensa|travelmate|pavilion|victus|omen|elitebook|probook|pongo|mybook|hype|katana|cyborg|modern|prestige|rog|tuf)/.test(t)) {
         return "Laptop";
       }
-      if (/\b(printer|epson|canon|brother|pixma|laserjet|inkjet|tinta|cartridge|toner)\b/.test(t)) {
+      if (/(printer|epson|canon|brother|pixma|laserjet|inkjet|tinta|cartridge|toner)/.test(t)) {
         return "Printer";
       }
-      if (/\b(monitor|led monitor|ips monitor|gaming monitor)\b/.test(t)) {
+      if (/(monitor|led monitor|ips monitor|gaming monitor)/.test(t)) {
         return "Monitor";
       }
-      if (/\b(pc|desktop|all in one|aio|mini pc|cpu|rakitan)\b/.test(t)) {
+      if (/(pc|desktop|all in one|aio|mini pc|cpu|rakitan)/.test(t)) {
         return "PC & AIO";
       }
-      if (/\b(mouse|keyboard|headset|earphone|tas|ransel|backpack|flashdisk|ssd|ram|sodimm|charger|adaptor|adapter|cooling pad|webcam|router|kabel|hub)\b/.test(t)) {
+      if (/(mouse|keyboard|headset|earphone|tas|ransel|backpack|flashdisk|ssd|ram|sodimm|charger|adaptor|adapter|cooling pad|webcam|router|kabel|hub)/.test(t)) {
         return "Aksesoris";
       }
       return "Lainnya";
@@ -813,7 +813,8 @@
 
     function parseImages(rawImg, fallbackImg) {
       const list = String(rawImg || "")
-        .split(/[\n,|]+/)
+        .split(/[
+,|]+/)
         .map(u => u.trim())
         .filter(u => u.startsWith("http"));
       return list.length > 0 ? list : [fallbackImg || CONFIG.TYPE_FALLBACK_IMAGES.DEFAULT];
@@ -821,7 +822,8 @@
 
     function parseSpecLines(rawSpecs) {
       return String(rawSpecs || "")
-        .split(/[\n|;]+/)
+        .split(/[
+|;]+/)
         .map(s => s.trim())
         .filter(Boolean);
     }
@@ -1273,7 +1275,7 @@
     }
 
     // ==========================================
-    // LOAD DATA KATALOG CSV (SHEET 1 + LINK SHOPEE & TOKOPEDIA + FALLBACK PROFIL TOKO)
+    // LOAD DATA KATALOG CSV (SHEET 1 + SLOT RAKIT PC + LINK SHOPEE & TOKOPEDIA)
     // ==========================================
     function loadCatalog() {
       const cacheBusterUrl = CONFIG.SHEET_CSV_URL + (CONFIG.SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
@@ -1294,6 +1296,7 @@
               const rawCategory = row["TIPE PRODUK"] || row["KATEGORI"] || "";
               const category = detectProductType(rawCategory, title);
               const fallbackImg = getFallbackImageByType(category);
+              const pcSlotRaw = (row["SLOT RAKIT PC"] || row["SLOT RAKIT"] || "").trim().toUpperCase();
 
               const normalPrice = parseNumber(row["HARGA"] || row["HARGA NORMAL"]);
               const promoPrice = parseNumber(row["HARGA PROMO"]);
@@ -1320,6 +1323,7 @@
                 title,
                 brand: detectBrand(title),
                 category,
+                pcSlot: pcSlotRaw,
                 fallbackImg,
                 normalPrice,
                 promoPrice,
@@ -2196,31 +2200,29 @@
     }
 
     // ==========================================
-    // FITUR SIMULASI RAKIT PC (TERHUBUNG KATALOG)
+    // FITUR SIMULASI RAKIT PC (TERHUBUNG KOLOM SLOT RAKIT PC)
     // ==========================================
     const PC_BUILD_SLOTS = [
-      { id: "cpu", label: "Processor (CPU)", keywords: ["processor", "ryzen", "core i3", "core i5", "core i7", "core i9", "intel core", "amd ryzen", "cpu"] },
-      { id: "mobo", label: "Motherboard", keywords: ["motherboard", "mainboard", "mobo", "b450", "b550", "a520", "h610", "b660", "b760", "h510"] },
-      { id: "ram", label: "RAM / Memory", keywords: ["ram", "ddr4", "ddr5", "memory", "udimm", "longdimm"] },
-      { id: "storage", label: "SSD / Harddisk", keywords: ["ssd", "nvme", "hdd", "harddisk", "m.2", "sata"] },
-      { id: "vga", label: "VGA / GPU", keywords: ["vga", "gpu", "rtx", "gtx", "radeon rx", "geforce"] },
-      { id: "psu", label: "Power Supply (PSU)", keywords: ["psu", "power supply", "watt", "80+"] },
-      { id: "casing", label: "Casing PC", keywords: ["casing", "case pc", "tempered glass", "mid tower", "micro atx"] },
-      { id: "monitor", label: "Monitor", keywords: ["monitor", "led monitor", "ips monitor"] },
-      { id: "peripheral", label: "Keyboard / Mouse / Aksesoris", keywords: ["keyboard", "mouse", "headset", "combo", "speaker", "webcam"] }
+      { id: "CPU", label: "Processor (CPU)", aliases: ["CPU", "PROCESSOR"] },
+      { id: "MOBO", label: "Motherboard", aliases: ["MOBO", "MOTHERBOARD", "MAINBOARD"] },
+      { id: "RAM", label: "RAM / Memory", aliases: ["RAM", "MEMORY"] },
+      { id: "STORAGE", label: "SSD / Harddisk", aliases: ["STORAGE", "SSD", "HDD", "HARDDISK"] },
+      { id: "VGA", label: "VGA / GPU", aliases: ["VGA", "GPU"] },
+      { id: "PSU", label: "Power Supply (PSU)", aliases: ["PSU", "POWER SUPPLY"] },
+      { id: "CASING", label: "Casing PC", aliases: ["CASING", "CASE"] },
+      { id: "FAN", label: "Fan Casing", aliases: ["FAN", "FAN CASING", "COOLER"] },
+      { id: "MONITOR", label: "Monitor", aliases: ["MONITOR"] },
+      { id: "KM_COMBO", label: "Keyboard & Mouse (Bundling / Combo)", aliases: ["KM_COMBO", "KM COMBO", "COMBO", "KEYBOARD & MOUSE"] },
+      { id: "KEYBOARD", label: "Keyboard (Satuan)", aliases: ["KEYBOARD"] },
+      { id: "MOUSE", label: "Mouse (Satuan)", aliases: ["MOUSE"] }
     ];
 
     let pcBuildSelection = {};
 
     function getProductsForSlot(slot) {
-      return allProducts.filter(p => {
-        const cat = p.category.toLowerCase();
-        if (cat.includes("laptop") || cat.includes("notebook") || cat.includes("printer") || cat.includes("tinta")) {
-          return false;
-        }
-        const text = `${p.title} ${p.category} ${p.specsRaw}`.toLowerCase();
-        return slot.keywords.some(kw => text.includes(kw));
-      });
+      return allProducts
+        .filter(p => p.pcSlot && slot.aliases.includes(p.pcSlot))
+        .sort((a, b) => a.finalPrice - b.finalPrice);
     }
 
     function openPcBuilderModal() {
@@ -2264,15 +2266,18 @@
 
         const optionsHtml = candidates.length > 0
           ? candidates.map(p => `<option value="${escapeAttr(p.sku)}" ${p.sku === selectedSku ? "selected" : ""}>${escapeHtml(p.title)} — ${formatRupiah(p.finalPrice)} (Stok: ${p.stock})</option>`).join("")
-          : `<option value="" disabled>Belum ada stok komponen kategori ini di katalog</option>`;
+          : `<option value="" disabled>Belum ada stok komponen slot ${slot.id} di katalog</option>`;
 
         return `
           <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <label for="pc-slot-${slot.id}" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">${slot.label}</label>
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded">${slot.id}</span>
+                <label for="pc-slot-${slot.id}" class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">${slot.label}</label>
+              </div>
               ${chosenProduct
-                ? `<span class="text-xs font-extrabold text-blue-600 dark:text-blue-400">${formatRupiah(chosenProduct.finalPrice)}</span>`
-                : `<span class="text-[11px] text-slate-400">Opsional</span>`}
+                ? `<span class="text-xs font-extrabold text-blue-600 dark:text-blue-400 flex-shrink-0">${formatRupiah(chosenProduct.finalPrice)}</span>`
+                : `<span class="text-[11px] text-slate-400 flex-shrink-0">${candidates.length} opsi</span>`}
             </div>
             <select id="pc-slot-${slot.id}" onchange="selectPcPart('${slot.id}', this.value)"
               class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
@@ -2299,11 +2304,12 @@
     }
 
     function sendPcBuildToWa() {
-      const entries = Object.entries(pcBuildSelection)
-        .map(([slotId, sku]) => {
-          const slot = PC_BUILD_SLOTS.find(s => s.id === slotId);
+      const entries = PC_BUILD_SLOTS
+        .map(slot => {
+          const sku = pcBuildSelection[slot.id];
+          if (!sku) return null;
           const product = allProducts.find(p => p.sku === sku);
-          return product && slot ? { slotLabel: slot.label, product } : null;
+          return product ? { slotLabel: slot.label, product } : null;
         })
         .filter(Boolean);
 
