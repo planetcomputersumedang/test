@@ -1,414 +1,491 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Planet Computer - Cabang Sumedang | Katalog Produk &amp; Promo</title>
+  <title>Planet Computer - Cabang Sumedang | Katalog Produk & Promo</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          }
-        }
-      }
+      darkMode: "class"
     };
-    if (localStorage.getItem('pc_theme') === 'dark' || (!('pc_theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
   </script>
+  <script>
+    //<![CDATA[
+    (function () {
+      const savedTheme = localStorage.getItem("pc_theme");
+      if (savedTheme === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+    //]]>
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <style>
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased transition-colors duration-200">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased flex flex-col min-h-screen transition-colors duration-200">
 
-  <!-- STICKY HEADER & NAVBAR -->
-  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3">
-      <div class="flex items-center justify-between gap-2 sm:gap-4">
-        
-        <!-- Brand & Status Toko -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-black text-base sm:text-lg flex items-center justify-center shadow-sm flex-shrink-0">
-            PC
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="flex items-start sm:items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white" id="storeTitle">Planet Computer</h1>
+            <span id="storeBranch" class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 rounded-md">
+              Cabang Sumedang
+            </span>
+            <span id="storeStatusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-bold rounded-md bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span id="storeStatusText">Buka</span>
+            </span>
           </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <h1 id="storeTitle" class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate">Planet Computer</h1>
-              <span id="storeBranch" class="hidden sm:inline-block text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">Cabang Sumedang</span>
-            </div>
-            <div class="flex items-center gap-2 mt-0.5 flex-wrap">
-              <span id="storeStatusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-bold rounded-md bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
-                <span id="storeStatusText">Memuat jam...</span>
-              </span>
-              <span id="storeAddress" class="hidden lg:inline text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-md"></span>
-            </div>
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-snug" id="storeAddress">
+              Jl. Mayor Abdurahman No. 225, Plaza Asia Lt. GF No. 19-20
+            </p>
+            <a id="headerMapsBtn" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-600 hover:bg-blue-700 text-white transition whitespace-nowrap shadow-xs">
+              <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Petunjuk Arah</span>
+            </a>
           </div>
         </div>
 
-        <!-- Tombol Aksi Header -->
-        <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-          <!-- Tombol Simulasi Rakit PC -->
-          <button type="button" onclick="openPcBuilderModal()"
-            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-xs transition">
-            <span>🖥️</span>
-            <span>Rakit PC</span>
+        <!-- Tombol Aksi Mobile (Tema & Keranjang) -->
+        <div class="flex lg:hidden items-center gap-1.5 flex-shrink-0">
+          <button type="button" onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang"
+            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
           </button>
 
-          <!-- Tombol Maps -->
-          <a id="headerMapsBtn" href="#" target="_blank" rel="noopener noreferrer" title="Petunjuk Arah Google Maps"
-            class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
-            <span>📍</span>
-            <span>Lokasi</span>
-          </a>
-
-          <!-- Tombol Keranjang -->
-          <button type="button" onclick="openCartDrawer()" aria-label="Buka Keranjang"
-            class="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">
-            <span>🛒</span>
-            <span class="hidden sm:inline">Keranjang</span>
-            <span id="headerCartBadgeDesktop" class="hidden sm:inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-blue-600 text-white">0</span>
-            <span id="headerCartBadgeMobile" class="sm:hidden hidden absolute -top-1 -right-1 px-1.5 py-0.2 text-[10px] font-extrabold rounded-full bg-blue-600 text-white">0</span>
-          </button>
-
-          <!-- Tombol Dark/Light Mode -->
-          <button type="button" onclick="toggleTheme()" aria-label="Ganti Tema Gelap/Terang"
-            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
-            <span class="dark:hidden">🌙</span>
-            <span class="hidden dark:inline">☀️</span>
+          <button type="button" onclick="openCartDrawer()" aria-label="Buka keranjang belanja"
+            class="relative p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span id="headerCartBadgeMobile" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
           </button>
         </div>
+      </div>
 
+      <div class="flex items-center gap-2.5 w-full lg:w-auto">
+        <!-- TOMBOL RAKIT PC (SAMPING KIRI PENCARIAN) -->
+        <button type="button" onclick="openPcBuilderModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition whitespace-nowrap flex-shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+          </svg>
+          <span>Rakit PC</span>
+        </button>
+
+        <div class="relative flex-1 lg:w-80">
+          <input type="text" id="searchInput" placeholder="Cari produk, spek, atau SKU..."
+            class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 border border-slate-200 dark:border-slate-700 rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+        </div>
+
+        <!-- Tombol Keranjang Desktop -->
+        <button type="button" onclick="openCartDrawer()" aria-label="Buka keranjang belanja"
+          class="hidden lg:inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition whitespace-nowrap">
+          <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span>Keranjang</span>
+          <span id="headerCartBadgeDesktop" class="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold">0</span>
+        </button>
+
+        <!-- Tombol Ganti Tema Desktop -->
+        <button type="button" onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang" title="Ganti Tema Gelap / Terang"
+          class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition whitespace-nowrap">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <span class="dark:hidden">Gelap</span>
+          <span class="hidden dark:inline">Terang</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6">
+  <main class="max-w-7xl mx-auto px-3 sm:px-4 py-5 sm:py-6 space-y-7 sm:space-y-8 flex-1 w-full">
 
-    <!-- 1. HERO PROMO & BEST SELLER SLIDER -->
-    <section class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 dark:border-slate-800 bg-slate-900">
-      <div id="heroSlider" class="flex transition-transform duration-500 ease-out">
-        <div class="min-w-full p-8 text-center text-slate-300 text-sm">Memuat banner promo &amp; produk unggulan...</div>
-      </div>
-
-      <button type="button" onclick="prevSlide()" aria-label="Slide sebelumnya"
-        class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/45 hover:bg-black/70 text-white font-bold flex items-center justify-center backdrop-blur-xs transition">
-        &#8249;
-      </button>
-      <button type="button" onclick="nextSlide()" aria-label="Slide berikutnya"
-        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/45 hover:bg-black/70 text-white font-bold flex items-center justify-center backdrop-blur-xs transition">
-        &#8250;
-      </button>
-
-      <div id="sliderDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10"></div>
+    <!-- 1. LANDING PAGE SLIDER (PRODUK UNGGULAN + BANNER PROMO NON-PRODUK) -->
+    <section class="relative rounded-2xl overflow-hidden bg-slate-900 shadow-lg border border-slate-800/50">
+      <div id="heroSlider" class="flex transition-transform duration-500 ease-out"></div>
+      <button onclick="prevSlide()" aria-label="Slide sebelumnya" class="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 bg-white/85 hover:bg-white text-slate-900 p-1.5 sm:p-2 rounded-full shadow z-20">&#10094;</button>
+      <button onclick="nextSlide()" aria-label="Slide berikutnya" class="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 bg-white/85 hover:bg-white text-slate-900 p-1.5 sm:p-2 rounded-full shadow z-20">&#10095;</button>
+      <div id="sliderDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-20"></div>
     </section>
 
-    <!-- 2. PRODUK TERPOPULER / PALING BANYAK DILIHAT -->
-    <section id="mostViewedSection" class="hidden space-y-2.5">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-          <span>🔥</span>
-          <span>Sering Dilihat Pembeli</span>
-        </h2>
-        <span class="text-[11px] text-slate-500 dark:text-slate-400">Geser &rarr;</span>
-      </div>
-      <div id="mostViewedContainer" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
-    </section>
-
-    <!-- 3. PENCARIAN & FILTER KATALOG -->
-    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
-      <div class="flex flex-col md:flex-row gap-2.5">
-        <div class="relative flex-1">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
-          <input id="searchInput" type="search" placeholder="Cari laptop, tipe prosesor, RAM, printer, aksesoris, atau SKU..."
-            class="w-full pl-9 pr-4 py-2.5 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
+    <!-- 2. BARU SAJA DILIHAT PEMBELI LAIN -->
+    <section id="mostViewedSection" class="hidden">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 rounded-md">Trending</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Baru Saja Dilihat Pembeli Lain</h2>
         </div>
-        <div class="grid grid-cols-2 sm:flex gap-2">
-          <select id="typeFilter" aria-label="Filter Tipe Produk"
-            class="px-3 py-2 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+        <span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">Geser &rarr;</span>
+      </div>
+      <div id="mostViewedContainer" class="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar pb-2"></div>
+    </section>
+
+    <!-- 3. BARIS MENU FILTER RINGKAS -->
+    <section class="space-y-3">
+      <div class="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-1">
+        <!-- Filter Tipe Produk -->
+        <div class="relative flex-shrink-0">
+          <select id="typeFilter" aria-label="Filter tipe produk"
+            class="appearance-none bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 text-slate-700 dark:text-slate-200 text-xs font-semibold pl-3.5 sm:pl-4 pr-8 sm:pr-9 py-2 rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition shadow-2xs">
             <option value="SEMUA">Semua Tipe Produk</option>
           </select>
-          <select id="brandFilter" aria-label="Filter Merek"
-            class="px-3 py-2 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+          <svg class="w-3.5 h-3.5 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+
+        <!-- Filter Merek Otomatis -->
+        <div class="relative flex-shrink-0">
+          <select id="brandFilter" aria-label="Filter merek produk"
+            class="appearance-none bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 text-slate-700 dark:text-slate-200 text-xs font-semibold pl-3.5 sm:pl-4 pr-8 sm:pr-9 py-2 rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition shadow-2xs">
             <option value="ALL">Semua Merek</option>
           </select>
+          <svg class="w-3.5 h-3.5 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+
+        <!-- Filter Rentang Harga -->
+        <div class="relative flex-shrink-0">
+          <select id="priceRangeFilter" aria-label="Filter rentang harga"
+            class="appearance-none bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 text-slate-700 dark:text-slate-200 text-xs font-semibold pl-3.5 sm:pl-4 pr-8 sm:pr-9 py-2 rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition shadow-2xs">
+            <option value="all">Semua Harga</option>
+            <option value="installment_eligible">Bisa Cicilan (&gt; 1 Juta)</option>
+            <option value="under_5m">Di Bawah 5 Juta</option>
+            <option value="5m_10m">5 - 10 Juta</option>
+            <option value="above_10m">Di Atas 10 Juta</option>
+          </select>
+          <svg class="w-3.5 h-3.5 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+
+        <!-- Filter Harga Promo -->
+        <label class="flex-shrink-0 inline-flex items-center gap-2 text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3.5 sm:px-4 py-2 rounded-full cursor-pointer hover:bg-rose-50/50 dark:hover:bg-rose-950/30 hover:border-rose-300 dark:hover:border-rose-700 transition shadow-2xs">
+          <input type="checkbox" id="promoOnlyFilter" class="rounded text-rose-600 focus:ring-rose-500" />
+          <span class="text-rose-600 dark:text-rose-400 font-bold">Harga Promo</span>
+        </label>
+
+        <!-- Urutkan -->
+        <div class="relative flex-shrink-0">
+          <select id="sortSelect" aria-label="Urutkan produk"
+            class="appearance-none bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 text-slate-700 dark:text-slate-200 text-xs font-semibold pl-3.5 sm:pl-4 pr-8 sm:pr-9 py-2 rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition shadow-2xs">
+            <option value="default">Urutkan: Default</option>
+            <option value="price_asc">Harga Termurah</option>
+            <option value="price_desc">Harga Termahal</option>
+            <option value="views_desc">Paling Banyak Dilihat</option>
+          </select>
+          <svg class="w-3.5 h-3.5 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="priceRangeFilter" aria-label="Filter Rentang Harga"
-            class="px-2.5 py-1.5 text-xs font-medium bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg">
-            <option value="all">Semua Harga</option>
-            <option value="installment_eligible">Bisa Cicilan (&gt; Rp 1 Juta)</option>
-            <option value="under_5m">Di bawah Rp 5 Juta</option>
-            <option value="5m_10m">Rp 5 Juta – Rp 10 Juta</option>
-            <option value="above_10m">Di atas Rp 10 Juta</option>
-          </select>
-
-          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 cursor-pointer select-none">
-            <input id="promoOnlyFilter" type="checkbox" class="rounded text-rose-600 focus:ring-rose-500" />
-            <span>Diskon Saja</span>
-          </label>
-
-          <button id="resetFilterBtn" type="button" onclick="resetAllFilters()"
-            class="hidden px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">
-            &times; Reset Filter
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <div class="flex items-center gap-2.5">
+          <p>Menampilkan <strong id="productCount" class="text-slate-800 dark:text-slate-200">0</strong> produk tersedia</p>
+          <button type="button" id="resetFilterBtn" onclick="resetAllFilters()"
+            class="hidden text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline">
+            Reset Filter
           </button>
         </div>
-
-        <div class="flex items-center gap-2 ml-auto">
-          <span class="text-xs text-slate-500 dark:text-slate-400">Menampilkan <strong id="productCount" class="text-slate-900 dark:text-white">0</strong> produk</span>
-          <select id="sortSelect" aria-label="Urutkan Produk"
-            class="px-2.5 py-1.5 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg">
-            <option value="default">Urutan Default</option>
-            <option value="price_asc">Harga Terendah</option>
-            <option value="price_desc">Harga Tertinggi</option>
-            <option value="views_desc">Paling Banyak Dilihat</option>
-          </select>
-        </div>
+        <p class="text-[11px]">Tips: Simulasi cicilan tersedia untuk produk harga <strong>&gt; Rp 1.000.000</strong>.</p>
       </div>
     </section>
 
-    <!-- 4. GRID KATALOG PRODUK -->
-    <section>
-      <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="col-span-full text-center py-12 text-slate-500 text-sm">Memuat daftar katalog produk...</div>
-      </div>
+    <!-- 4. GRID KATALOG PRODUK (HANYA STOK > 0 DAN HARGA > 0) -->
+    <section id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
+      <div class="col-span-full text-center py-12 text-slate-400">Memuat data produk terbaru...</div>
     </section>
 
   </main>
 
-  <!-- FOOTER TOKO -->
-  <footer class="mt-12 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <h3 id="footerStoreName" class="text-base font-extrabold text-slate-900 dark:text-white">Planet Computer</h3>
-          <span id="footerStoreBranch" class="text-xs font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300">Cabang Sumedang</span>
+  <!-- FOOTER LOKASI TOKO & KONTAK WA -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 mt-10 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col lg:flex-row items-center justify-between gap-4 text-center lg:text-left">
+      <div class="space-y-1">
+        <div class="flex items-center justify-center lg:justify-start gap-2 flex-wrap">
+          <p class="text-sm font-extrabold text-slate-900 dark:text-white" id="footerStoreName">Planet Computer</p>
+          <span class="px-2 py-0.5 text-[10px] font-bold uppercase bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded" id="footerStoreBranch">Cabang Sumedang</span>
         </div>
-        <p id="footerStoreAddress" class="text-xs text-slate-600 dark:text-slate-400"></p>
-        <p id="footerStoreHours" class="text-xs font-semibold text-slate-700 dark:text-slate-300"></p>
+        <p class="text-xs text-slate-500 dark:text-slate-400" id="footerStoreAddress">Jl. Mayor Abdurahman No. 225, Plaza Asia Lt. GF No. 19-20</p>
+        <p class="text-[11px] text-slate-400 dark:text-slate-500" id="footerStoreHours">Jam Operasional: Setiap Hari 09.00 – 20.45 WIB</p>
       </div>
-      <div class="flex flex-wrap md:justify-end gap-2">
-        <a id="footerMapsBtn" href="#" target="_blank" rel="noopener noreferrer"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">
-          📍 Buka Google Maps
-        </a>
+
+      <div class="flex flex-wrap items-center justify-center gap-2">
         <a id="footerWaSalesBtn" href="#" target="_blank" rel="noopener noreferrer"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
-          💬 Chat Sales WA
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition whitespace-nowrap">
+          <span>Chat Sales (Pembelian Unit)</span>
         </a>
+
         <a id="footerWaServiceBtn" href="#" target="_blank" rel="noopener noreferrer"
-          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition">
-          🛠️ Konsultasi Servis
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-sm transition whitespace-nowrap">
+          <span>Chat Teknisi (Servis Laptop/Printer)</span>
+        </a>
+
+        <a id="footerMapsBtn" href="#" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition whitespace-nowrap">
+          <span>Petunjuk Arah Maps</span>
         </a>
       </div>
     </div>
   </footer>
 
-  <!-- FLOATING COMPARE BAR -->
-  <div id="floatingCompareBar" class="fixed bottom-4 left-4 z-40 hidden bg-slate-900 dark:bg-slate-800 text-white px-3.5 py-2.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3">
-    <div class="text-xs">
-      <span class="text-slate-400 block text-[10px]">Bandingkan Produk</span>
-      <strong id="floatingCompareCount">0 / 3 Unit</strong>
+  <!-- TOMBOL KECIL MELAYANG KEMBALI KE ATAS (SCROLL TO TOP) -->
+  <button type="button" id="scrollToTopBtn" onclick="scrollToTop()" aria-label="Kembali ke atas" title="Kembali ke atas"
+    class="hidden fixed bottom-20 right-4 sm:right-5 z-40 w-10 h-10 rounded-full bg-slate-900/90 dark:bg-slate-800/95 hover:bg-blue-600 dark:hover:bg-blue-600 text-white border border-slate-700/70 shadow-lg backdrop-blur-sm flex items-center justify-center transition-all duration-200 active:scale-90">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- BAR MELAYANG BANDINGKAN PRODUK -->
+  <div id="floatingCompareBar"
+    class="hidden fixed bottom-20 left-4 sm:bottom-5 sm:left-5 z-40 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 shadow-xl">
+    <div class="text-left leading-tight">
+      <span class="block text-[10px] text-slate-300">Bandingkan</span>
+      <span id="floatingCompareCount" class="block text-xs font-extrabold text-amber-400">0 / 3 Unit</span>
     </div>
-    <button type="button" onclick="openCompareModal()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+    <button type="button" onclick="openCompareModal()"
+      class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold bg-blue-600 hover:bg-blue-500 text-white transition whitespace-nowrap">
       Bandingkan
     </button>
-    <button type="button" onclick="clearCompare()" aria-label="Hapus perbandingan" class="text-slate-400 hover:text-white text-sm px-1">
+    <button type="button" onclick="clearCompare()" aria-label="Hapus perbandingan"
+      class="px-1.5 py-1 text-xs text-slate-400 hover:text-white font-bold">
       &times;
     </button>
   </div>
 
-  <!-- FLOATING CART BUTTON -->
-  <button id="floatingCartBtn" type="button" onclick="openCartDrawer()"
-    class="fixed bottom-4 right-4 z-40 hidden bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 transition">
-    <span class="text-base">🛒</span>
+  <!-- TOMBOL MELAYANG KERANJANG BELANJA WHATSAPP (KANAN BAWAH) -->
+  <button type="button" id="floatingCartBtn" onclick="openCartDrawer()"
+    class="hidden fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl shadow-emerald-950/30 transition active:scale-95">
+    <div class="relative">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+      </svg>
+      <span id="floatingCartCount" class="absolute -top-2 -right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold flex items-center justify-center">0</span>
+    </div>
     <div class="text-left leading-tight">
-      <span class="block text-[10px] text-blue-100"><span id="floatingCartCount">0</span> item di keranjang</span>
-      <span id="floatingCartTotal" class="text-xs font-extrabold">Rp 0</span>
+      <span class="block text-[10px] text-emerald-100 font-medium">Keranjang</span>
+      <span id="floatingCartTotal" class="block text-xs font-extrabold">Rp 0</span>
     </div>
   </button>
 
-  <!-- SCROLL TO TOP BUTTON -->
-  <button id="scrollToTopBtn" type="button" onclick="scrollToTop()" aria-label="Kembali ke atas"
-    class="fixed bottom-20 right-4 z-30 hidden w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-md hover:bg-slate-100 dark:hover:bg-slate-700 font-bold transition">
-    &uarr;
-  </button>
-
-  <!-- MODAL BANDINGKAN PRODUK -->
+  <!-- MODAL BANDINGKAN PRODUK (SIDE-BY-SIDE) -->
   <div id="compareModal" onclick="if(event.target === this) closeCompareModal()"
-    class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Perbandingan Spesifikasi &amp; Harga</h3>
-        <button type="button" onclick="closeCompareModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold">&times;</button>
-      </div>
-      <div id="compareTableContainer" class="flex-1 overflow-auto"></div>
-    </div>
-  </div>
-
-  <!-- DRAWER KERANJANG BELANJA -->
-  <div id="cartDrawer" onclick="if(event.target === this) closeCartDrawer()"
-    class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex justify-end">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-md h-full flex flex-col shadow-2xl border-l border-slate-200 dark:border-slate-800">
-      <div class="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">🛒 Keranjang Pesanan</h3>
-          <button id="clearCartBtn" type="button" onclick="clearCart()" class="hidden text-xs text-rose-600 dark:text-rose-400 hover:underline font-semibold">Kosongkan</button>
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Perbandingan Spesifikasi &amp; Cicilan</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Bandingkan selisih harga, spesifikasi, dan estimasi angsuran 12 bulan (khusus harga &gt; Rp 1 Juta)</p>
         </div>
-        <button type="button" onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold">&times;</button>
-      </div>
-
-      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
-
-      <div id="cartFooter" class="hidden p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 space-y-3">
-        <div class="space-y-2">
-          <div>
-            <label for="cartPaymentMethod" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Rencana Pembayaran</label>
-            <select id="cartPaymentMethod" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl">
-              <option value="Tunai / Transfer di Toko">Tunai / Transfer di Toko</option>
-              <option value="Cicilan Indodana">Cicilan Indodana</option>
-              <option value="Cicilan Kredivo">Cicilan Kredivo</option>
-              <option value="Cicilan Home Credit (HCI)">Cicilan Home Credit (HCI)</option>
-              <option value="Kartu Debit / EDC">Kartu Debit / EDC</option>
-            </select>
-          </div>
-          <div>
-            <input id="cartBuyerNote" type="text" placeholder="Catatan tambahan (opsional, misal: minta rakitkan / install OS)"
-              class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl" />
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between text-xs pt-1">
-          <span class="text-slate-500 dark:text-slate-400">Total (<strong id="cartTotalQty">0</strong> unit)</span>
-          <span id="cartGrandTotal" class="text-base font-extrabold text-slate-900 dark:text-white">Rp 0</span>
-        </div>
-
-        <button type="button" onclick="checkoutCartWa()"
-          class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
-          Kirim Daftar Pesanan ke WA Sales &rarr;
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL DETAIL PRODUK -->
-  <div id="productModal" onclick="if(event.target === this) closeModal()"
-    class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
-      
-      <div class="sticky top-0 z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 truncate">
-          <span id="modalCategory" class="font-bold text-blue-600 dark:text-blue-400"></span>
-          <span>&bull;</span>
-          <span id="modalSku" class="font-mono"></span>
-        </div>
-        <div class="flex items-center gap-1.5 flex-shrink-0">
-          <button type="button" onclick="copySelectedProductLink()"
-            class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
-            🔗 <span id="modalCopyLinkText">Salin Link</span>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button type="button" onclick="clearCompare(); closeCompareModal();" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline px-2 py-1">
+            Reset
           </button>
-          <button type="button" onclick="closeModal()" aria-label="Tutup detail"
-            class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold hover:bg-slate-200">
+          <button type="button" onclick="closeCompareModal()" aria-label="Tutup perbandingan"
+            class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
             &times;
           </button>
         </div>
       </div>
 
-      <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-        <!-- Kolom Kiri: Gambar & Galeri -->
-        <div class="space-y-2.5">
-          <div class="aspect-square bg-slate-100 dark:bg-slate-800 rounded-2xl p-4 flex items-center justify-center border border-slate-200 dark:border-slate-700">
-            <img id="modalImg" src="" alt="Foto Produk" class="w-full h-full object-contain" />
+      <div id="compareTableContainer" class="flex-1 overflow-auto p-3 sm:p-4"></div>
+    </div>
+  </div>
+
+  <!-- LACI KERANJANG BELANJA WHATSAPP MULTI-PRODUK -->
+  <div id="cartDrawer" onclick="if(event.target === this) closeCartDrawer()"
+    class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex justify-end">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md h-full flex flex-col shadow-2xl border-l border-slate-200 dark:border-slate-800">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Keranjang Belanja</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Kirim daftar pesanan langsung ke WhatsApp Sales</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="clearCartBtn" onclick="clearCart()" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline px-2 py-1">
+            Kosongkan
+          </button>
+          <button type="button" onclick="closeCartDrawer()" aria-label="Tutup keranjang"
+            class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold hover:bg-slate-200 dark:hover:bg-slate-700">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <div id="cartFooter" class="hidden p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label for="cartPaymentMethod" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Rencana Pembayaran:</label>
+            <select id="cartPaymentMethod"
+              class="w-full px-2.5 py-1.5 text-xs font-semibold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="Tunai / Transfer">Tunai / Transfer</option>
+              <option value="Cicilan Indodana">Cicilan Indodana</option>
+              <option value="Cicilan Kredivo">Cicilan Kredivo</option>
+              <option value="Cicilan Home Credit">Cicilan Home Credit</option>
+              <option value="Debit Card (EDC)">Debit Card (EDC)</option>
+            </select>
           </div>
-          <div id="modalGalleryThumbs" class="hidden flex gap-2 overflow-x-auto pb-1"></div>
+          <div>
+            <label for="cartBuyerNote" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Nama / Catatan (Opsional):</label>
+            <input type="text" id="cartBuyerNote" placeholder="Contoh: Ambil ke toko sore ini"
+              class="w-full px-2.5 py-1.5 text-xs bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
         </div>
 
-        <!-- Kolom Kanan: Info, Harga, Simulasi Cicilan & Aksi -->
-        <div class="space-y-3.5">
+        <div class="flex items-center justify-between pt-1">
           <div>
-            <h2 id="modalTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug"></h2>
-            <div class="flex items-center gap-3 mt-1.5 text-xs">
-              <span id="modalStock" class="font-bold text-emerald-600 dark:text-emerald-400"></span>
-              <span id="modalViews" class="text-slate-500 dark:text-slate-400"></span>
-            </div>
+            <span class="block text-[11px] text-slate-500 dark:text-slate-400">Total Estimasi (<span id="cartTotalQty">0</span> unit)</span>
+            <span id="cartGrandTotal" class="text-lg font-extrabold text-slate-900 dark:text-white">Rp 0</span>
+          </div>
+          <button type="button" onclick="checkoutCartWa()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+            <span>Pesan ke WA Sales</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL PRODUK (DENGAN MULTI-FOTO, SPESIFIKASI, CICILAN, SHOPEE/TOKOPEDIA & INFO GARANSI) -->
+  <div id="productModal" onclick="if(event.target === this) closeModal()"
+    class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <!-- Area Foto Utama + Galeri Multi-Foto -->
+      <div class="relative bg-slate-100 dark:bg-slate-800 flex-shrink-0">
+        <div class="h-44 sm:h-48 flex items-center justify-center">
+          <img id="modalImg" src="" alt="" class="w-full h-full object-contain p-3" />
+        </div>
+        <div id="modalGalleryThumbs" class="hidden px-4 pb-2.5 flex items-center justify-center gap-2 overflow-x-auto no-scrollbar"></div>
+        <button onclick="closeModal()" aria-label="Tutup modal" class="absolute top-3 right-3 bg-white/90 dark:bg-slate-900/90 hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 w-8 h-8 rounded-full font-bold shadow">&times;</button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-3 overflow-y-auto">
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span id="modalCategory" class="font-semibold text-blue-600 dark:text-blue-400 uppercase"></span>
+          <span id="modalSku"></span>
+        </div>
+        <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug"></h3>
+        <div id="modalPriceBox"></div>
+
+        <!-- KOTAK SPESIFIKASI PRODUK -->
+        <div id="modalSpecsBox" class="hidden bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-1.5">
+          <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Spesifikasi Utama</span>
+          <ul id="modalSpecsList" class="text-xs text-slate-700 dark:text-slate-200 space-y-1 list-disc pl-4 leading-relaxed"></ul>
+        </div>
+
+        <!-- BANNER INFO PROMO KHUSUS -->
+        <div id="modalPromoBanner" class="hidden bg-emerald-50/90 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 rounded-xl p-3 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="modalPromoBadge" class="bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md"></span>
+            <span class="text-[11px] font-semibold text-emerald-900 dark:text-emerald-300">Program Promo Aktif</span>
+          </div>
+          <p id="modalPromoDetail" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <!-- KETERANGAN PEMBAYARAN KHUSUS PRODUK <= RP 1.000.000 -->
+        <div id="nonInstallmentNotice" class="hidden bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          <strong class="text-slate-800 dark:text-slate-100">Metode Pembayaran:</strong> Tunai, Transfer Bank, QRIS, atau Kartu Debit. <em>(Simulasi cicilan tersedia untuk produk dengan harga di atas Rp 1.000.000).</em>
+        </div>
+
+        <!-- KALKULATOR SIMULASI CICILAN (AKTIF JIKA HARGA > RP 1.000.000) -->
+        <div id="installmentCalcBox" class="hidden bg-blue-50/80 dark:bg-slate-800/80 border border-blue-200 dark:border-slate-700 rounded-xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-blue-950 dark:text-blue-200">Simulasi Cicilan &amp; Pembayaran</span>
+            <span class="text-[10px] font-semibold text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-950 px-2 py-0.5 rounded">Estimasi</span>
           </div>
 
-          <div id="modalPriceBox"></div>
-
-          <!-- Promo Non-Harga -->
-          <div id="modalPromoBanner" class="hidden bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 rounded-xl p-3 space-y-1">
-            <span id="modalPromoBadge" class="inline-block px-2 py-0.5 text-[10px] font-extrabold uppercase bg-blue-600 text-white rounded"></span>
-            <p id="modalPromoDetail" class="text-xs text-blue-900 dark:text-blue-200 leading-relaxed"></p>
-          </div>
-
-          <!-- Spesifikasi -->
-          <div id="modalSpecsBox" class="hidden space-y-1.5">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Spesifikasi Utama</h4>
-            <ul id="modalSpecsList" class="list-disc pl-4 space-y-1 text-xs text-slate-700 dark:text-slate-200"></ul>
-          </div>
-
-          <!-- Simulasi Cicilan -->
-          <div id="installmentCalcBox" class="hidden bg-blue-50/70 dark:bg-slate-800/90 border border-blue-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-blue-950 dark:text-blue-200">💳 Simulasi Cicilan &amp; Debit</span>
-              <span class="text-[10px] text-slate-500 dark:text-slate-400">Estimasi Awal</span>
-            </div>
-
+          <div>
+            <span class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1.5">1. Pilih Partner Cicilan / Pembayaran:</span>
             <div id="leasingTabs" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
+          </div>
 
-            <div id="dpSection" class="space-y-1.5">
-              <div class="flex items-center justify-between">
-                <label for="dpNominalInput" class="text-[11px] font-bold text-slate-700 dark:text-slate-300">Uang Muka (DP)</label>
-                <div id="dpPresetButtons" class="flex gap-1"></div>
-              </div>
-              <div class="relative">
-                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
-                <input id="dpNominalInput" type="text" inputmode="numeric" placeholder="0 (Tanpa DP)" oninput="handleDpInput(this)"
-                  class="w-full pl-8 pr-3 py-1.5 text-xs font-bold bg-white dark:bg-slate-900 border border-blue-200 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" />
-              </div>
+          <div id="dpSection" class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">2. Uang Muka / DP (Opsional):</span>
+              <div id="dpPresetButtons" class="flex gap-1"></div>
             </div>
-
-            <div id="tenorSection" class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300">Tenor Cicilan:</span>
-              <div id="tenorButtons" class="flex gap-1.5"></div>
-            </div>
-
-            <div class="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-blue-100 dark:border-slate-700 space-y-1">
-              <div class="flex items-baseline justify-between gap-2">
-                <span id="installmentResultLabel" class="text-[11px] text-slate-500 dark:text-slate-400">Estimasi Cicilan:</span>
-                <span id="installmentResult" class="text-sm font-extrabold text-blue-600 dark:text-blue-400"></span>
-              </div>
-              <div id="installmentPartnerPriceRow" class="flex justify-between text-[10px] text-slate-500 dark:text-slate-400"></div>
-              <div id="installmentPrincipalRow" class="flex justify-between text-[10px] text-slate-500 dark:text-slate-400"></div>
-              <div id="installmentBreakdown" class="flex justify-between text-[10px] text-slate-500 dark:text-slate-400"></div>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+              <input type="text" inputmode="numeric" id="dpNominalInput" placeholder="0 (Tanpa DP)"
+                oninput="handleDpInput(this)"
+                class="w-full pl-9 pr-3 py-1.5 text-xs font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-blue-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" />
             </div>
           </div>
 
-          <p id="nonInstallmentNotice" class="hidden text-[11px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl">
-            ℹ️ Simulasi cicilan tersedia khusus untuk produk dengan harga di atas <strong>Rp 1.000.000</strong>.
-          </p>
+          <div id="tenorSection" class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">3. Pilih Tenor:</span>
+            <div id="tenorButtons" class="flex flex-wrap gap-1.5"></div>
+          </div>
 
-          <!-- Tombol Aksi Utama -->
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" onclick="toggleSelectedCompare()"
-              class="w-full py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-100 transition">
+          <div class="bg-white dark:bg-slate-900 border border-blue-200 dark:border-slate-700 rounded-lg p-3 space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <span id="installmentResultLabel" class="text-xs text-slate-500 dark:text-slate-400">Estimasi Cicilan:</span>
+              <span id="installmentResult" class="text-base font-extrabold text-blue-700 dark:text-blue-400 text-right"></span>
+            </div>
+
+            <div id="installmentPartnerPriceRow" class="text-[11px] text-slate-600 dark:text-slate-300 flex flex-wrap justify-between gap-1 pt-1.5 border-t border-slate-100 dark:border-slate-800"></div>
+            <div id="installmentPrincipalRow" class="text-[11px] text-slate-600 dark:text-slate-300 flex flex-wrap justify-between gap-1"></div>
+            <div id="installmentBreakdown" class="text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap justify-between gap-1"></div>
+
+            <div class="bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 rounded-md p-2 text-[11px] text-amber-900 dark:text-amber-200 leading-snug">
+              <strong>Catatan Penting:</strong> Nominal di atas hanya <strong>estimasi awal</strong>. Besaran cicilan aktual <strong>bisa lebih besar atau lebih kecil</strong> tergantung hasil analisis limit akun, biaya admin leasing, serta promo tenor yang berlaku saat pengajuan.
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100 dark:border-slate-800">
+          <span id="modalStock" class="font-medium text-emerald-700 dark:text-emerald-400"></span>
+          <span id="modalViews" class="text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded"></span>
+        </div>
+
+        <!-- AKSI MODAL -->
+        <div class="space-y-2 pt-1">
+          <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+            <button type="button" onclick="addSelectedToCart()"
+              class="inline-flex items-center justify-center gap-1 bg-blue-600 hover:bg-blue-700 text-white text-[11px] sm:text-xs font-bold py-2.5 px-2 rounded-xl transition">
+              <span>+ Keranjang</span>
+            </button>
+
+            <button type="button" id="modalCompareBtn" onclick="toggleSelectedCompare()"
+              class="inline-flex items-center justify-center gap-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-[11px] sm:text-xs font-bold py-2.5 px-2 rounded-xl transition">
               <span id="modalCompareBtnText">Bandingkan</span>
             </button>
-            <button type="button" onclick="addSelectedToCart()"
-              class="w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition">
-              + Keranjang
+
+            <button type="button" onclick="copySelectedProductLink()"
+              class="inline-flex items-center justify-center gap-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-[11px] sm:text-xs font-bold py-2.5 px-2 rounded-xl transition">
+              <span id="modalCopyLinkText">Salin Link</span>
             </button>
           </div>
 
@@ -430,188 +507,47 @@
     </div>
   </div>
 
-  <!-- MODAL SIMULASI KALKULATOR PC RAKITAN -->
+  <!-- MODAL SIMULASI RAKIT PC -->
   <div id="pcBuilderModal" onclick="if(event.target === this) closePcBuilderModal()"
-    class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      
-      <!-- Header Modal -->
-      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-950/60">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
         <div>
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 text-[10px] font-bold uppercase bg-blue-600 text-white rounded">Smart Filter</span>
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Simulasi Kalkulator PC Rakitan</h3>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Simulasi Rakit PC</h3>
+            <span class="px-2 py-0.5 text-[10px] font-bold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 rounded">Stok Toko</span>
           </div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">Komponen otomatis difilter menyesuaikan Socket Processor &amp; Tipe RAM Motherboard</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Pilih komponen yang tersedia di toko, lalu masukkan ke keranjang atau konsultasikan ke Sales</p>
         </div>
         <div class="flex items-center gap-2 flex-shrink-0">
           <button type="button" onclick="resetPcBuilder()" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline px-2 py-1">
             Reset
           </button>
-          <button type="button" onclick="closePcBuilderModal()" aria-label="Tutup kalkulator rakitan"
-            class="w-8 h-8 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold hover:bg-slate-300 dark:hover:bg-slate-700">
+          <button type="button" onclick="closePcBuilderModal()" aria-label="Tutup Rakit PC"
+            class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold">
             &times;
           </button>
         </div>
       </div>
 
-      <!-- Body Form Pilihan Komponen -->
-      <div id="pcBuilderBody" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
-        
-        <!-- 1. PROCESSOR -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <label for="pcb_cpu" class="text-xs font-bold text-slate-800 dark:text-slate-100">1. Processor <span class="text-rose-500">*</span></label>
-            <span id="pcb_cpu_badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300"></span>
-          </div>
-          <select id="pcb_cpu" onchange="onPcBuilderChange('cpu')"
-            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
-          </select>
-          <p id="pcb_cpu_alert" class="hidden text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 rounded-lg px-2.5 py-1.5"></p>
-        </div>
+      <div id="pcBuilderSlotsContainer" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
 
-        <!-- 1B. CPU COOLER (OTOMATIS MUNCUL JIKA PROCESSOR TRAY) -->
-        <div id="pcb_cooler_wrap" class="hidden space-y-1.5 bg-amber-50/70 dark:bg-amber-950/30 p-3 rounded-xl border border-amber-200 dark:border-amber-800/60">
-          <div class="flex items-center justify-between">
-            <label for="pcb_cooler" class="text-xs font-bold text-amber-900 dark:text-amber-200">1b. CPU Cooler / Heatsink <span class="text-rose-500">* (Wajib untuk Processor Tray)</span></label>
-          </div>
-          <select id="pcb_cooler" onchange="onPcBuilderChange('cooler')"
-            class="w-full px-3 py-2 text-xs font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-amber-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
-          </select>
-        </div>
-
-        <!-- 2. MOTHERBOARD (FILTER OTOMATIS BY SOCKET CPU) -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <label for="pcb_mobo" class="text-xs font-bold text-slate-800 dark:text-slate-100">2. Motherboard <span class="text-rose-500">*</span></label>
-            <span id="pcb_mobo_badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"></span>
-          </div>
-          <select id="pcb_mobo" onchange="onPcBuilderChange('mobo')"
-            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
-          </select>
-        </div>
-
-        <!-- 3. RAM (FILTER OTOMATIS BY DDR4 / DDR5 MOTHERBOARD + QTY) -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <label for="pcb_ram" class="text-xs font-bold text-slate-800 dark:text-slate-100">3. Memory RAM <span class="text-rose-500">*</span></label>
-            <span id="pcb_ram_badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300"></span>
-          </div>
-          <div class="flex gap-2">
-            <select id="pcb_ram" onchange="onPcBuilderChange('ram')"
-              class="flex-1 min-w-0 px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
-            </select>
-            <select id="pcb_ram_qty" onchange="renderPcBuilderSummary()" aria-label="Jumlah keping RAM"
-              class="w-20 px-2.5 py-2 text-xs font-bold bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl">
-              <option value="1">1x</option>
-              <option value="2">2x</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- 4. SSD / STORAGE (BEBAS NVME / SATA + QTY) -->
-        <div class="space-y-1.5">
-          <label for="pcb_ssd" class="text-xs font-bold text-slate-800 dark:text-slate-100">4. Storage SSD (NVMe / SATA) <span class="text-rose-500">*</span></label>
-          <div class="flex gap-2">
-            <select id="pcb_ssd" onchange="onPcBuilderChange('ssd')"
-              class="flex-1 min-w-0 px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
-            </select>
-            <select id="pcb_ssd_qty" onchange="renderPcBuilderSummary()" aria-label="Jumlah SSD"
-              class="w-20 px-2.5 py-2 text-xs font-bold bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl">
-              <option value="1">1x</option>
-              <option value="2">2x</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- 5. CASING -->
-        <div class="space-y-1.5">
-          <label for="pcb_case" class="text-xs font-bold text-slate-800 dark:text-slate-100">5. Casing PC <span class="text-rose-500">*</span></label>
-          <select id="pcb_case" onchange="onPcBuilderChange('case')"
-            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
-          </select>
-        </div>
-
-        <!-- 6. VGA TAMBAHAN -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <label for="pcb_vga" class="text-xs font-bold text-slate-800 dark:text-slate-100">6. VGA Card Tambahan</label>
-            <span id="pcb_vga_req_label" class="text-[10px] font-semibold text-slate-400">Opsional (Jika iGPU)</span>
-          </div>
-          <select id="pcb_vga" onchange="onPcBuilderChange('vga')"
-            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
-          </select>
-        </div>
-
-        <!-- 7. POWER SUPPLY (MUNCUL OTOMATIS JIKA PAKAI VGA TAMBAHAN / PSU TERPISAH) -->
-        <div id="pcb_psu_wrap" class="hidden space-y-1.5 bg-blue-50/70 dark:bg-blue-950/30 p-3 rounded-xl border border-blue-200 dark:border-blue-800/60">
-          <div class="flex items-center justify-between">
-            <label for="pcb_psu" class="text-xs font-bold text-blue-950 dark:text-blue-200">7. Power Supply (PSU) Terpisah <span class="text-rose-500">* (Dianjurkan untuk VGA)</span></label>
-          </div>
-          <select id="pcb_psu" onchange="onPcBuilderChange('psu')"
-            class="w-full px-3 py-2 text-xs font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-blue-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
-          </select>
-        </div>
-
-        <hr class="border-slate-200 dark:border-slate-800" />
-        <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Aksesoris &amp; Perangkat Tambahan (Opsional)</p>
-
-        <!-- 8. MONITOR -->
-        <div class="space-y-1.5">
-          <label for="pcb_monitor" class="text-xs font-bold text-slate-800 dark:text-slate-100">8. Monitor</label>
-          <select id="pcb_monitor" onchange="onPcBuilderChange('monitor')"
-            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
-          </select>
-        </div>
-
-        <!-- 9. KEYBOARD (ATAU BUNDLE KEYBOARD + MOUSE) -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <label for="pcb_keyboard" class="text-xs font-bold text-slate-800 dark:text-slate-100">9. Keyboard / Paket Combo</label>
-            <span id="pcb_combo_badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Sudah Termasuk Mouse</span>
-          </div>
-          <select id="pcb_keyboard" onchange="onPcBuilderChange('keyboard')"
-            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
-          </select>
-        </div>
-
-        <!-- 10. MOUSE (OTOMATIS HIDE JIKA PILIH COMBO KEY+MOUSE) -->
-        <div id="pcb_mouse_wrap" class="space-y-1.5">
-          <label for="pcb_mouse" class="text-xs font-bold text-slate-800 dark:text-slate-100">10. Mouse</label>
-          <select id="pcb_mouse" onchange="onPcBuilderChange('mouse')"
-            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
-          </select>
-        </div>
-
-        <!-- RINGKASAN ESTIMASI & CICILAN -->
-        <div id="pcb_summary_box" class="bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-slate-800 dark:text-white">Ringkasan Rakitan (<span id="pcb_item_count">0</span> item)</span>
-            <span id="pcb_compat_status" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Pilih komponen utama</span>
-          </div>
-          <div id="pcb_selected_list" class="text-[11px] text-slate-600 dark:text-slate-300 space-y-1"></div>
-          <div id="pcb_installment_hint" class="hidden pt-2 border-t border-slate-200 dark:border-slate-700 text-[11px] text-blue-700 dark:text-blue-300 font-semibold"></div>
-        </div>
-      </div>
-
-      <!-- Footer Total & Aksi -->
-      <div class="px-4 sm:px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span class="block text-[11px] text-slate-500 dark:text-slate-400">Total Estimasi Rakitan</span>
-          <span id="pcb_grand_total" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Rp 0</span>
+          <span class="block text-[11px] text-slate-500 dark:text-slate-400">Estimasi Total Rakitan (<span id="pcBuilderCount">0</span> komponen)</span>
+          <span id="pcBuilderTotal" class="text-lg font-extrabold text-slate-900 dark:text-white">Rp 0</span>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="addPcBuildToCart()"
-            class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition whitespace-nowrap">
-            + Semua ke Keranjang
+            class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition">
+            + Masuk Keranjang
           </button>
           <button type="button" onclick="sendPcBuildToWa()"
-            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition whitespace-nowrap">
-            Pesan via WA Sales &rarr;
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+            Tanya Rakitan ke WA &rarr;
           </button>
         </div>
       </div>
-
     </div>
   </div>
 
@@ -621,7 +557,7 @@
   <script>
     //<![CDATA[
     // ==========================================
-    // KONFIGURASI UTAMA (TERHUBUNG KE SHEET & APPS SCRIPT)
+    // KONFIGURASI UTAMA (TERHUBUNG SHEET & APPS SCRIPT)
     // ==========================================
     const CONFIG = {
       STORE_NAME: "Planet Computer",
@@ -793,7 +729,7 @@
     }
     updateStoreOpenStatus();
 
-    const escapeAttr = (str) => String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
+    const escapeAttr = (str) => String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     const escapeHtml = (str) => String(str || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -823,12 +759,12 @@
 
     function detectBrand(title) {
       const t = String(title || "").toLowerCase();
-      if (/(asus|rog|tuf|vivobook|zenbook|expertbook)/.test(t)) return "ASUS";
-      if (/(lenovo|thinkpad|ideapad|legion|loq|yoga)/.test(t)) return "Lenovo";
-      if (/(acer|aspire|nitro|predator|swift|extensa|travelmate)/.test(t)) return "Acer";
-      if (/(hp|hewlett|pavilion|victus|omen|elitebook|probook|envy)/.test(t)) return "HP";
-      if (/(axioo|pongo|mybook|hype)/.test(t)) return "Axioo";
-      if (/(msi|katana|cyborg|thin|stealth|raider|modern|prestige)/.test(t)) return "MSI";
+      if (/\b(asus|rog|tuf|vivobook|zenbook|expertbook)\b/.test(t)) return "ASUS";
+      if (/\b(lenovo|thinkpad|ideapad|legion|loq|yoga)\b/.test(t)) return "Lenovo";
+      if (/\b(acer|aspire|nitro|predator|swift|extensa|travelmate)\b/.test(t)) return "Acer";
+      if (/\b(hp|hewlett|pavilion|victus|omen|elitebook|probook|envy)\b/.test(t)) return "HP";
+      if (/\b(axioo|pongo|mybook|hype)\b/.test(t)) return "Axioo";
+      if (/\b(msi|katana|cyborg|thin|stealth|raider|modern|prestige)\b/.test(t)) return "MSI";
       return "Lainnya";
     }
 
@@ -837,19 +773,19 @@
       if (cleaned) return cleaned;
 
       const t = String(title || "").toLowerCase();
-      if (/(laptop|notebook|macbook|vivobook|zenbook|expertbook|thinkpad|ideapad|legion|loq|yoga|aspire|nitro|predator|swift|extensa|travelmate|pavilion|victus|omen|elitebook|probook|pongo|mybook|hype|katana|cyborg|modern|prestige|rog|tuf)/.test(t)) {
+      if (/\b(laptop|notebook|macbook|vivobook|zenbook|expertbook|thinkpad|ideapad|legion|loq|yoga|aspire|nitro|predator|swift|extensa|travelmate|pavilion|victus|omen|elitebook|probook|pongo|mybook|hype|katana|cyborg|modern|prestige|rog|tuf)\b/.test(t)) {
         return "Laptop";
       }
-      if (/(printer|epson|canon|brother|pixma|laserjet|inkjet|tinta|cartridge|toner)/.test(t)) {
+      if (/\b(printer|epson|canon|brother|pixma|laserjet|inkjet|tinta|cartridge|toner)\b/.test(t)) {
         return "Printer";
       }
-      if (/(monitor|led monitor|ips monitor|gaming monitor)/.test(t)) {
+      if (/\b(monitor|led monitor|ips monitor|gaming monitor)\b/.test(t)) {
         return "Monitor";
       }
-      if (/(pc|desktop|all in one|aio|mini pc|cpu|rakitan)/.test(t)) {
+      if (/\b(pc|desktop|all in one|aio|mini pc|cpu|rakitan)\b/.test(t)) {
         return "PC & AIO";
       }
-      if (/(mouse|keyboard|headset|earphone|tas|ransel|backpack|flashdisk|ssd|ram|sodimm|charger|adaptor|adapter|cooling pad|webcam|router|kabel|hub)/.test(t)) {
+      if (/\b(mouse|keyboard|headset|earphone|tas|ransel|backpack|flashdisk|ssd|ram|sodimm|charger|adaptor|adapter|cooling pad|webcam|router|kabel|hub)\b/.test(t)) {
         return "Aksesoris";
       }
       return "Lainnya";
@@ -877,8 +813,7 @@
 
     function parseImages(rawImg, fallbackImg) {
       const list = String(rawImg || "")
-        .split(/[
-,|]+/)
+        .split(/[\n,|]+/)
         .map(u => u.trim())
         .filter(u => u.startsWith("http"));
       return list.length > 0 ? list : [fallbackImg || CONFIG.TYPE_FALLBACK_IMAGES.DEFAULT];
@@ -886,8 +821,7 @@
 
     function parseSpecLines(rawSpecs) {
       return String(rawSpecs || "")
-        .split(/[
-|;]+/)
+        .split(/[\n|;]+/)
         .map(s => s.trim())
         .filter(Boolean);
     }
@@ -1272,34 +1206,22 @@
         totalQty += entry.qty;
         grandTotal += subtotal;
         lines.push(
-          `${index + 1}. *${product.title}*
-   SKU: ${product.sku} | ${entry.qty}x @ ${formatRupiah(product.finalPrice)} = *${formatRupiah(subtotal)}*`
+          `${index + 1}. *${product.title}*\n   SKU: ${product.sku} | ${entry.qty}x @ ${formatRupiah(product.finalPrice)} = *${formatRupiah(subtotal)}*`
         );
       });
 
       const paymentMethod = document.getElementById("cartPaymentMethod").value;
       const buyerNote = document.getElementById("cartBuyerNote").value.trim();
 
-      let message = `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya ingin menanyakan ketersediaan & memesan produk berikut:
-
-`;
-      message += lines.join("
-
-");
-      message += `
-
-*Total Unit:* ${totalQty} unit`;
-      message += `
-*Total Estimasi:* ${formatRupiah(grandTotal)}`;
-      message += `
-*Rencana Pembayaran:* ${paymentMethod}`;
+      let message = `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya ingin menanyakan ketersediaan & memesan produk berikut:\n\n`;
+      message += lines.join("\n\n");
+      message += `\n\n*Total Unit:* ${totalQty} unit`;
+      message += `\n*Total Estimasi:* ${formatRupiah(grandTotal)}`;
+      message += `\n*Rencana Pembayaran:* ${paymentMethod}`;
       if (buyerNote) {
-        message += `
-*Catatan:* ${buyerNote}`;
+        message += `\n*Catatan:* ${buyerNote}`;
       }
-      message += `
-
-Apakah semua stok produk di atas ready di toko?`;
+      message += `\n\nApakah semua stok produk di atas ready di toko?`;
 
       const waUrl = `https://wa.me/${CONFIG.WHATSAPP_SALES}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
@@ -2238,34 +2160,26 @@ Apakah semua stok produk di atas ready di toko?`;
 
       let promoLines = "";
       if (item.hasNonPricePromo) {
-        promoLines += `
-Promo: *${item.promoInfo}*`;
+        promoLines += `\nPromo: *${item.promoInfo}*`;
       }
 
       const calc = calculateInstallment();
       if (calc) {
         if (calc.isDebit) {
-          promoLines += `
-Metode Bayar: *Debit Card (+${calc.markupPct}%) — Est. ${formatRupiah(calc.partnerPrice)}*`;
+          promoLines += `\nMetode Bayar: *Debit Card (+${calc.markupPct}%) — Est. ${formatRupiah(calc.partnerPrice)}*`;
         } else {
           const markupTag = calc.markupPct > 0 ? ` (+${calc.markupPct}%)` : " (Harga Normal)";
           const dpText = calc.dp > 0 ? `DP ${formatRupiah(calc.dp)}` : "Tanpa DP";
           const cicilanText = calc.principal === 0
             ? "Lunas Tunai (DP 100%)"
             : `${calc.months}x (est. ${formatRupiah(calc.monthlyInstallment)}/bln)`;
-          promoLines += `
-Simulasi Cicilan: *${calc.schemeName}${markupTag} - ${dpText} | ${cicilanText}*`;
+          promoLines += `\nSimulasi Cicilan: *${calc.schemeName}${markupTag} - ${dpText} | ${cicilanText}*`;
         }
-        promoLines += `
-_(Catatan: Nominal di atas bersifat estimasi awal, cicilan aktual bisa lebih atau kurang mengikuti persetujuan & ketentuan partner)_`;
+        promoLines += `\n_(Catatan: Nominal di atas bersifat estimasi awal, cicilan aktual bisa lebih atau kurang mengikuti persetujuan & ketentuan partner)_`;
       }
 
       const waText = encodeURIComponent(
-        `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya tertarik dengan produk:
-*${item.title}*
-SKU: ${item.sku}
-Harga: ${formatRupiah(item.finalPrice)}${promoLines}
-Apakah stoknya masih tersedia?`
+        `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya tertarik dengan produk:\n*${item.title}*\nSKU: ${item.sku}\nHarga: ${formatRupiah(item.finalPrice)}${promoLines}\nApakah stoknya masih tersedia?`
       );
       document.getElementById("modalWaBtn").href = `https://wa.me/${CONFIG.WHATSAPP_SALES}?text=${waText}`;
     }
@@ -2282,69 +2196,35 @@ Apakah stoknya masih tersedia?`
     }
 
     // ==========================================
-    // KALKULATOR SIMULASI PC RAKITAN (SMART FILTER)
+    // FITUR SIMULASI RAKIT PC (TERHUBUNG KATALOG)
     // ==========================================
-    function detectSocket(text) {
-      const t = String(text || "").toUpperCase();
-      if (/(LGA\s*1700|1700|I3-12|I5-12|I7-12|I9-12|I3-13|I5-13|I7-13|I9-13|I3-14|I5-14|I7-14|I9-14|G6900|G7400|H610|B660|B760|Z690|Z790)/.test(t)) return "LGA1700";
-      if (/(LGA\s*1200|1200|I3-10|I5-10|I7-10|I9-10|I3-11|I5-11|I7-11|I9-11|G5900|G6400|H410|H510|B460|B560|Z490|Z590)/.test(t)) return "LGA1200";
-      if (/(LGA\s*1151|1151|I3-8|I5-8|I7-8|I3-9|I5-9|I7-9|H310|B360|B365|Z390)/.test(t)) return "LGA1151";
-      if (/(AM5|RYZEN\s*[579]\s*[789]\d{3}|A620|B650|X670|B850|X870)/.test(t)) return "AM5";
-      if (/(AM4|RYZEN\s*[3579]\s*[12345]\d{3}|ATHLON\s*3000G|A320|A520|B450|B550|X570)/.test(t)) return "AM4";
-      return "";
-    }
+    const PC_BUILD_SLOTS = [
+      { id: "cpu", label: "Processor (CPU)", keywords: ["processor", "ryzen", "core i3", "core i5", "core i7", "core i9", "intel core", "amd ryzen", "cpu"] },
+      { id: "mobo", label: "Motherboard", keywords: ["motherboard", "mainboard", "mobo", "b450", "b550", "a520", "h610", "b660", "b760", "h510"] },
+      { id: "ram", label: "RAM / Memory", keywords: ["ram", "ddr4", "ddr5", "memory", "udimm", "longdimm"] },
+      { id: "storage", label: "SSD / Harddisk", keywords: ["ssd", "nvme", "hdd", "harddisk", "m.2", "sata"] },
+      { id: "vga", label: "VGA / GPU", keywords: ["vga", "gpu", "rtx", "gtx", "radeon rx", "geforce"] },
+      { id: "psu", label: "Power Supply (PSU)", keywords: ["psu", "power supply", "watt", "80+"] },
+      { id: "casing", label: "Casing PC", keywords: ["casing", "case pc", "tempered glass", "mid tower", "micro atx"] },
+      { id: "monitor", label: "Monitor", keywords: ["monitor", "led monitor", "ips monitor"] },
+      { id: "peripheral", label: "Keyboard / Mouse / Aksesoris", keywords: ["keyboard", "mouse", "headset", "combo", "speaker", "webcam"] }
+    ];
 
-    function detectRamGen(text) {
-      const t = String(text || "").toUpperCase();
-      if (/DDR5/.test(t)) return "DDR5";
-      if (/DDR4/.test(t)) return "DDR4";
-      if (/DDR3/.test(t)) return "DDR3";
-      return "";
-    }
+    let pcBuildSelection = {};
 
-    function isCpuWithoutIgpu(title) {
-      const t = String(title || "").toUpperCase();
-      if (/I[3579]-\d{4,5}K?F/.test(t)) return true;
-      if (/RYZEN\s*[3579]\s*[345]\d{3}(?!G)/.test(t)) return true;
-      return false;
-    }
-
-    function isTrayCpu(title) {
-      return /TRAY/i.test(String(title || ""));
-    }
-
-    function isKeyboardMouseCombo(title) {
-      const t = String(title || "").toLowerCase();
-      return /(combo|key\s*\+\s*mouse|keyboard\s*\+\s*mouse|keyboard\s*dan\s*mouse|mk\d{3})/i.test(t);
-    }
-
-    function getProductsByRole(role) {
+    function getProductsForSlot(slot) {
       return allProducts.filter(p => {
         const cat = p.category.toLowerCase();
-        const title = p.title.toLowerCase();
-        const full = `${cat} ${title}`;
-
-        if (role === "cpu") return /(processor|prosessor|cpu)/.test(cat) || (/(core i[3579]|ryzen [3579]|pentium|celeron|athlon)/.test(title) && !/(laptop|pc|aio|motherboard|h610|b450|b550)/.test(full));
-        if (role === "cooler") return /(cooler|heatsink|fan processor|cpu fan|liquid cooler)/.test(full);
-        if (role === "mobo") return /(motherboard|mainboard|mobo)/.test(cat) || /(h610|b660|b760|z690|z790|h510|b560|a320|a520|b450|b550|a620|b650)/.test(title);
-        if (role === "ram") return (/(ram|memory|memori)/.test(cat) && !/(sodimm|laptop|notebook)/.test(full)) || (/(ddr4|ddr5)/.test(title) && /(8gb|16gb|32gb)/.test(title) && !/(sodimm|laptop|motherboard|vga|rtx|gtx)/.test(full));
-        if (role === "ssd") return /(ssd|nvme|storage|harddisk|hdd)/.test(cat) || (/(ssd|nvme)/.test(title) && !/(laptop|pc)/.test(cat));
-        if (role === "case") return /(casing|case pc|chasis)/.test(cat) || (/(casing|case)/.test(title) && !/(laptop|hp|phone|flashdisk)/.test(full));
-        if (role === "vga") return /(vga|gpu|graphic|kartu grafis)/.test(cat) || (/(rtx|gtx|radeon rx|gt\s*730|gt\s*1030)/.test(title) && !/(laptop|pc)/.test(cat));
-        if (role === "psu") return /(psu|power supply)/.test(cat) || /(psu|power supply)/.test(title);
-        if (role === "monitor") return /(monitor)/.test(cat) || (/(monitor)/.test(title) && !/(kabel|bracket)/.test(title));
-        if (role === "keyboard") return /(keyboard|combo)/.test(title) && !/(laptop|protector|cover)/.test(title);
-        if (role === "mouse") return /(mouse)/.test(title) && !isKeyboardMouseCombo(title) && !/(pad|mousepad)/.test(title);
-        return false;
+        if (cat.includes("laptop") || cat.includes("notebook") || cat.includes("printer") || cat.includes("tinta")) {
+          return false;
+        }
+        const text = `${p.title} ${p.category} ${p.specsRaw}`.toLowerCase();
+        return slot.keywords.some(kw => text.includes(kw));
       });
     }
 
     function openPcBuilderModal() {
-      if (!allProducts.length) {
-        showToast("Data katalog sedang dimuat, silakan tunggu sebentar");
-        return;
-      }
-      populatePcBuilderOptions();
+      renderPcBuilderSlots();
       document.getElementById("pcBuilderModal").classList.remove("hidden");
     }
 
@@ -2352,336 +2232,101 @@ Apakah stoknya masih tersedia?`
       document.getElementById("pcBuilderModal").classList.add("hidden");
     }
 
+    function selectPcPart(slotId, sku) {
+      if (!sku) {
+        delete pcBuildSelection[slotId];
+      } else {
+        pcBuildSelection[slotId] = sku;
+      }
+      renderPcBuilderSlots();
+    }
+
     function resetPcBuilder() {
-      ["pcb_cpu", "pcb_cooler", "pcb_mobo", "pcb_ram", "pcb_ssd", "pcb_case", "pcb_vga", "pcb_psu", "pcb_monitor", "pcb_keyboard", "pcb_mouse"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = "";
-      });
-      document.getElementById("pcb_ram_qty").value = "1";
-      document.getElementById("pcb_ssd_qty").value = "1";
-      populatePcBuilderOptions();
-      showToast("Simulasi rakitan di-reset");
+      pcBuildSelection = {};
+      renderPcBuilderSlots();
+      showToast("Simulasi rakitan PC direset");
     }
 
-    function fillSelectOptions(selectId, items, placeholderText, currentVal) {
-      const el = document.getElementById(selectId);
-      if (!el) return;
-      const opts = [`<option value="">${placeholderText}</option>`];
-      items.forEach(item => {
-        opts.push(`<option value="${escapeHtml(item.sku)}">${escapeHtml(item.title)} — ${formatRupiah(item.finalPrice)} (Stok: ${item.stock})</option>`);
-      });
-      el.innerHTML = opts.join("");
-      if (currentVal && items.some(i => i.sku === currentVal)) {
-        el.value = currentVal;
-      } else {
-        el.value = "";
-      }
-    }
+    function renderPcBuilderSlots() {
+      const container = document.getElementById("pcBuilderSlotsContainer");
+      let totalPrice = 0;
+      let selectedCount = 0;
 
-    function populatePcBuilderOptions() {
-      const cpuSku = document.getElementById("pcb_cpu").value;
-      const coolerSku = document.getElementById("pcb_cooler").value;
-      const moboSku = document.getElementById("pcb_mobo").value;
-      const ramSku = document.getElementById("pcb_ram").value;
-      const ssdSku = document.getElementById("pcb_ssd").value;
-      const caseSku = document.getElementById("pcb_case").value;
-      const vgaSku = document.getElementById("pcb_vga").value;
-      const psuSku = document.getElementById("pcb_psu").value;
-      const monitorSku = document.getElementById("pcb_monitor").value;
-      const keyboardSku = document.getElementById("pcb_keyboard").value;
-      const mouseSku = document.getElementById("pcb_mouse").value;
+      container.innerHTML = PC_BUILD_SLOTS.map(slot => {
+        const candidates = getProductsForSlot(slot);
+        const selectedSku = pcBuildSelection[slot.id] || "";
+        const chosenProduct = candidates.find(p => p.sku === selectedSku) || allProducts.find(p => p.sku === selectedSku);
 
-      // 1. CPU
-      const cpus = getProductsByRole("cpu");
-      fillSelectOptions("pcb_cpu", cpus, "-- Pilih Processor --", cpuSku);
-      const selectedCpu = cpus.find(p => p.sku === document.getElementById("pcb_cpu").value);
-
-      const cpuSocket = selectedCpu ? detectSocket(`${selectedCpu.title} ${selectedCpu.specsRaw}`) : "";
-      const cpuNoIgpu = selectedCpu ? isCpuWithoutIgpu(selectedCpu.title) : false;
-      const cpuTray = selectedCpu ? isTrayCpu(selectedCpu.title) : false;
-
-      const cpuBadge = document.getElementById("pcb_cpu_badge");
-      if (cpuSocket) {
-        cpuBadge.textContent = `Socket: ${cpuSocket}`;
-        cpuBadge.classList.remove("hidden");
-      } else {
-        cpuBadge.classList.add("hidden");
-      }
-
-      const cpuAlert = document.getElementById("pcb_cpu_alert");
-      const alerts = [];
-      if (cpuNoIgpu) alerts.push("Processor seri ini tidak memiliki grafis bawaan (iGPU). Wajib memilih VGA Tambahan & PSU terpisah.");
-      if (cpuTray) alerts.push("Processor versi Tray tidak termasuk fan bawaan. Silakan pilih CPU Cooler.");
-      if (alerts.length) {
-        cpuAlert.textContent = "⚠️ " + alerts.join(" ");
-        cpuAlert.classList.remove("hidden");
-      } else {
-        cpuAlert.classList.add("hidden");
-      }
-
-      // 1B. CPU Cooler (Tray only)
-      const coolerWrap = document.getElementById("pcb_cooler_wrap");
-      if (cpuTray) {
-        coolerWrap.classList.remove("hidden");
-        fillSelectOptions("pcb_cooler", getProductsByRole("cooler"), "-- Pilih CPU Cooler (Wajib) --", coolerSku);
-      } else {
-        coolerWrap.classList.add("hidden");
-        document.getElementById("pcb_cooler").value = "";
-      }
-
-      // 2. Motherboard (Filter sesuai Socket CPU)
-      let mobos = getProductsByRole("mobo");
-      if (cpuSocket) {
-        mobos = mobos.filter(m => {
-          const mSock = detectSocket(`${m.title} ${m.specsRaw}`);
-          return !mSock || mSock === cpuSocket;
-        });
-      }
-      const moboPlaceholder = cpuSocket
-        ? `-- Pilih Motherboard (${cpuSocket} • ${mobos.length} tersedia) --`
-        : "-- Pilih Motherboard --";
-      fillSelectOptions("pcb_mobo", mobos, moboPlaceholder, moboSku);
-      const selectedMobo = mobos.find(p => p.sku === document.getElementById("pcb_mobo").value);
-
-      const moboRamGen = selectedMobo ? detectRamGen(`${selectedMobo.title} ${selectedMobo.specsRaw}`) : "";
-      const moboBadge = document.getElementById("pcb_mobo_badge");
-      if (moboRamGen) {
-        moboBadge.textContent = `Support: ${moboRamGen}`;
-        moboBadge.classList.remove("hidden");
-      } else {
-        moboBadge.classList.add("hidden");
-      }
-
-      // 3. RAM (Filter sesuai DDR4/DDR5 Motherboard)
-      let rams = getProductsByRole("ram");
-      if (moboRamGen) {
-        rams = rams.filter(r => {
-          const rGen = detectRamGen(`${r.title} ${r.specsRaw}`);
-          return !rGen || rGen === moboRamGen;
-        });
-      }
-      const ramBadge = document.getElementById("pcb_ram_badge");
-      if (moboRamGen) {
-        ramBadge.textContent = `Filter: ${moboRamGen}`;
-        ramBadge.classList.remove("hidden");
-      } else {
-        ramBadge.classList.add("hidden");
-      }
-      const ramPlaceholder = moboRamGen
-        ? `-- Pilih RAM ${moboRamGen} (${rams.length} tersedia) --`
-        : "-- Pilih Memory RAM --";
-      fillSelectOptions("pcb_ram", rams, ramPlaceholder, ramSku);
-
-      // 4. SSD & 5. Casing
-      fillSelectOptions("pcb_ssd", getProductsByRole("ssd"), "-- Pilih SSD (NVMe / SATA) --", ssdSku);
-      fillSelectOptions("pcb_case", getProductsByRole("case"), "-- Pilih Casing PC --", caseSku);
-
-      // 6. VGA Tambahan & 7. PSU Terpisah
-      const vgas = getProductsByRole("vga");
-      const vgaReqLabel = document.getElementById("pcb_vga_req_label");
-      const vgaPlaceholder = cpuNoIgpu
-        ? "-- Wajib Pilih VGA Tambahan (CPU Tanpa iGPU) --"
-        : "-- Tanpa VGA Tambahan (Gunakan Grafis Bawaan) --";
-      vgaReqLabel.textContent = cpuNoIgpu ? "Wajib (CPU Non-iGPU)" : "Opsional (Jika iGPU)";
-      vgaReqLabel.className = cpuNoIgpu
-        ? "text-[10px] font-bold text-rose-600 dark:text-rose-400"
-        : "text-[10px] font-semibold text-slate-400";
-      fillSelectOptions("pcb_vga", vgas, vgaPlaceholder, vgaSku);
-
-      const selectedVga = vgas.find(p => p.sku === document.getElementById("pcb_vga").value);
-      const psuWrap = document.getElementById("pcb_psu_wrap");
-      if (selectedVga || cpuNoIgpu) {
-        psuWrap.classList.remove("hidden");
-        fillSelectOptions("pcb_psu", getProductsByRole("psu"), "-- Pilih Power Supply (PSU) Terpisah --", psuSku);
-      } else {
-        psuWrap.classList.add("hidden");
-        document.getElementById("pcb_psu").value = "";
-      }
-
-      // 8. Monitor, 9. Keyboard / Combo & 10. Mouse
-      fillSelectOptions("pcb_monitor", getProductsByRole("monitor"), "-- Tanpa Monitor --", monitorSku);
-      const keyboards = getProductsByRole("keyboard");
-      fillSelectOptions("pcb_keyboard", keyboards, "-- Tanpa Keyboard --", keyboardSku);
-      const selectedKeyboard = keyboards.find(p => p.sku === document.getElementById("pcb_keyboard").value);
-
-      const isCombo = selectedKeyboard ? isKeyboardMouseCombo(selectedKeyboard.title) : false;
-      const mouseWrap = document.getElementById("pcb_mouse_wrap");
-      const comboBadge = document.getElementById("pcb_combo_badge");
-
-      if (isCombo) {
-        mouseWrap.classList.add("hidden");
-        comboBadge.classList.remove("hidden");
-        document.getElementById("pcb_mouse").value = "";
-      } else {
-        mouseWrap.classList.remove("hidden");
-        comboBadge.classList.add("hidden");
-        fillSelectOptions("pcb_mouse", getProductsByRole("mouse"), "-- Tanpa Mouse --", mouseSku);
-      }
-
-      renderPcBuilderSummary();
-    }
-
-    function onPcBuilderChange(changedRole) {
-      if (changedRole === "cpu" || changedRole === "mobo" || changedRole === "vga" || changedRole === "keyboard") {
-        populatePcBuilderOptions();
-      } else {
-        renderPcBuilderSummary();
-      }
-    }
-
-    function getSelectedPcBuildItems() {
-      const slots = [
-        { label: "Processor", id: "pcb_cpu", qty: 1 },
-        { label: "CPU Cooler", id: "pcb_cooler", qty: 1 },
-        { label: "Motherboard", id: "pcb_mobo", qty: 1 },
-        { label: "RAM", id: "pcb_ram", qty: parseInt(document.getElementById("pcb_ram_qty").value, 10) || 1 },
-        { label: "SSD", id: "pcb_ssd", qty: parseInt(document.getElementById("pcb_ssd_qty").value, 10) || 1 },
-        { label: "Casing", id: "pcb_case", qty: 1 },
-        { label: "VGA", id: "pcb_vga", qty: 1 },
-        { label: "Power Supply", id: "pcb_psu", qty: 1 },
-        { label: "Monitor", id: "pcb_monitor", qty: 1 },
-        { label: "Keyboard", id: "pcb_keyboard", qty: 1 },
-        { label: "Mouse", id: "pcb_mouse", qty: 1 }
-      ];
-
-      const picked = [];
-      slots.forEach(s => {
-        const el = document.getElementById(s.id);
-        if (!el || !el.value) return;
-        const product = allProducts.find(p => p.sku === el.value);
-        if (product) {
-          const safeQty = Math.min(s.qty, product.stock);
-          picked.push({
-            roleLabel: s.label,
-            product,
-            qty: safeQty,
-            subtotal: product.finalPrice * safeQty
-          });
+        if (chosenProduct) {
+          totalPrice += chosenProduct.finalPrice;
+          selectedCount += 1;
         }
-      });
-      return picked;
-    }
 
-    function renderPcBuilderSummary() {
-      const items = getSelectedPcBuildItems();
-      const total = items.reduce((sum, i) => sum + i.subtotal, 0);
-      const totalUnits = items.reduce((sum, i) => sum + i.qty, 0);
+        const optionsHtml = candidates.length > 0
+          ? candidates.map(p => `<option value="${escapeAttr(p.sku)}" ${p.sku === selectedSku ? "selected" : ""}>${escapeHtml(p.title)} — ${formatRupiah(p.finalPrice)} (Stok: ${p.stock})</option>`).join("")
+          : `<option value="" disabled>Belum ada stok komponen kategori ini di katalog</option>`;
 
-      document.getElementById("pcb_item_count").textContent = totalUnits;
-      document.getElementById("pcb_grand_total").textContent = formatRupiah(total);
+        return `
+          <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="pc-slot-${slot.id}" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">${slot.label}</label>
+              ${chosenProduct
+                ? `<span class="text-xs font-extrabold text-blue-600 dark:text-blue-400">${formatRupiah(chosenProduct.finalPrice)}</span>`
+                : `<span class="text-[11px] text-slate-400">Opsional</span>`}
+            </div>
+            <select id="pc-slot-${slot.id}" onchange="selectPcPart('${slot.id}', this.value)"
+              class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+              <option value="">-- Pilih ${slot.label} --</option>
+              ${optionsHtml}
+            </select>
+          </div>
+        `;
+      }).join("");
 
-      const listEl = document.getElementById("pcb_selected_list");
-      const statusEl = document.getElementById("pcb_compat_status");
-      const instHint = document.getElementById("pcb_installment_hint");
-
-      if (items.length === 0) {
-        listEl.innerHTML = `<p class="italic text-slate-400">Belum ada komponen yang dipilih.</p>`;
-        statusEl.textContent = "Pilih komponen utama";
-        statusEl.className = "text-[11px] font-semibold text-slate-400";
-        instHint.classList.add("hidden");
-        return;
-      }
-
-      listEl.innerHTML = items.map(i => `
-        <div class="flex items-start justify-between gap-2">
-          <span class="truncate">• <strong>${i.roleLabel}:</strong> ${escapeHtml(i.product.title)} ${i.qty > 1 ? `<strong>(${i.qty}x)</strong>` : ""}</span>
-          <span class="font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap">${formatRupiah(i.subtotal)}</span>
-        </div>
-      `).join("");
-
-      const cpu = items.find(i => i.roleLabel === "Processor")?.product;
-      const hasMobo = items.some(i => i.roleLabel === "Motherboard");
-      const hasRam = items.some(i => i.roleLabel === "RAM");
-      const hasSsd = items.some(i => i.roleLabel === "SSD");
-      const hasCase = items.some(i => i.roleLabel === "Casing");
-      const hasVga = items.some(i => i.roleLabel === "VGA");
-      const hasPsu = items.some(i => i.roleLabel === "Power Supply");
-      const hasCooler = items.some(i => i.roleLabel === "CPU Cooler");
-
-      const missing = [];
-      if (!cpu) missing.push("Processor");
-      if (!hasMobo) missing.push("Motherboard");
-      if (!hasRam) missing.push("RAM");
-      if (!hasSsd) missing.push("SSD");
-      if (!hasCase) missing.push("Casing");
-      if (cpu && isTrayCpu(cpu.title) && !hasCooler) missing.push("CPU Cooler");
-      if (cpu && isCpuWithoutIgpu(cpu.title) && !hasVga) missing.push("VGA Tambahan");
-      if (hasVga && !hasPsu) missing.push("PSU Terpisah");
-
-      if (missing.length > 0) {
-        statusEl.textContent = `Kurang: ${missing.join(", ")}`;
-        statusEl.className = "text-[11px] font-bold text-amber-600 dark:text-amber-400";
-      } else {
-        statusEl.textContent = "✓ Kompatibel & Siap Rakit";
-        statusEl.className = "text-[11px] font-bold text-emerald-600 dark:text-emerald-400";
-      }
-
-      if (total > CONFIG.MIN_INSTALLMENT_PRICE) {
-        const s = CONFIG.LEASING_SCHEMES.indodana;
-        const pPrice = Math.round(total * (1 + s.markupPct / 100));
-        const totalPay = pPrice + (pPrice * (s.monthlyRate / 100) * 12) + Math.round(pPrice * (s.adminPct / 100));
-        const est12x = Math.ceil(totalPay / 12 / 1000) * 1000;
-        instHint.textContent = `💳 Estimasi Cicilan 12x (Indodana, Tanpa DP): ~${formatRupiah(est12x)} / bulan`;
-        instHint.classList.remove("hidden");
-      } else {
-        instHint.classList.add("hidden");
-      }
+      document.getElementById("pcBuilderCount").textContent = selectedCount;
+      document.getElementById("pcBuilderTotal").textContent = formatRupiah(totalPrice);
     }
 
     function addPcBuildToCart() {
-      const items = getSelectedPcBuildItems();
-      if (!items.length) {
+      const skus = Object.values(pcBuildSelection).filter(Boolean);
+      if (skus.length === 0) {
         showToast("Pilih minimal 1 komponen terlebih dahulu");
         return;
       }
-
-      items.forEach(({ product, qty }) => {
-        const existing = cart.find(c => c.sku === product.sku);
-        if (existing) {
-          existing.qty = Math.min(product.stock, existing.qty + qty);
-        } else {
-          cart.push({ sku: product.sku, qty });
-        }
-      });
-
-      saveCart();
-      renderCart();
+      skus.forEach(sku => addToCart(sku));
       closePcBuilderModal();
       openCartDrawer();
-      showToast(`${items.length} komponen rakitan masuk ke keranjang`);
     }
 
     function sendPcBuildToWa() {
-      const items = getSelectedPcBuildItems();
-      if (!items.length) {
-        showToast("Pilih komponen rakitan terlebih dahulu");
+      const entries = Object.entries(pcBuildSelection)
+        .map(([slotId, sku]) => {
+          const slot = PC_BUILD_SLOTS.find(s => s.id === slotId);
+          const product = allProducts.find(p => p.sku === sku);
+          return product && slot ? { slotLabel: slot.label, product } : null;
+        })
+        .filter(Boolean);
+
+      if (entries.length === 0) {
+        showToast("Pilih minimal 1 komponen untuk dikonsultasikan");
         return;
       }
 
-      let grandTotal = 0;
-      const lines = items.map((item, idx) => {
-        grandTotal += item.subtotal;
-        return `${idx + 1}. *[${item.roleLabel}]* ${item.product.title}
-   SKU: ${item.product.sku} | ${item.qty}x @ ${formatRupiah(item.product.finalPrice)} = *${formatRupiah(item.subtotal)}*`;
+      let total = 0;
+      const lines = entries.map((item, idx) => {
+        total += item.product.finalPrice;
+        return `${idx + 1}. *${item.slotLabel}:* ${item.product.title} (${formatRupiah(item.product.finalPrice)})`;
       });
 
-      let msg = `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya ingin konsultasi & pesan *Simulasi PC Rakitan* berikut:
-
-`;
-      msg += lines.join("
-
-");
-      msg += `
-
-*Total Estimasi Rakitan:* ${formatRupiah(grandTotal)}`;
-      msg += `
-
-Apakah semua komponen di atas ready stok dan siap dirakit?`;
+      const msg =
+        `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya ingin konsultasi & cek kompatibilitas *Rakit PC* berikut:\n\n` +
+        lines.join("\n") +
+        `\n\n*Estimasi Total:* ${formatRupiah(total)}\nApakah semua komponen di atas cocok dan ready untuk dirakit di toko?`;
 
       window.open(`https://wa.me/${CONFIG.WHATSAPP_SALES}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
 
-    // Tutup modal/drawer/compare dengan tombol Escape
+    // Tutup modal/drawer/compare/pcBuilder dengan tombol Escape
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!document.getElementById("productModal").classList.contains("hidden")) closeModal();
