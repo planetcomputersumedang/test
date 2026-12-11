@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planet Computer - Cabang Sumedang | Katalog Produk &amp; Promo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+    if (localStorage.getItem('pc_theme') === 'dark' || (!('pc_theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased transition-colors duration-200">
+
+  <!-- STICKY HEADER & NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3">
+      <div class="flex items-center justify-between gap-2 sm:gap-4">
+        
+        <!-- Brand & Status Toko -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-black text-base sm:text-lg flex items-center justify-center shadow-sm flex-shrink-0">
+            PC
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 id="storeTitle" class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate">Planet Computer</h1>
+              <span id="storeBranch" class="hidden sm:inline-block text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">Cabang Sumedang</span>
+            </div>
+            <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+              <span id="storeStatusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-bold rounded-md bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
+                <span id="storeStatusText">Memuat jam...</span>
+              </span>
+              <span id="storeAddress" class="hidden lg:inline text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-md"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Header -->
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+          <!-- Tombol Simulasi Rakit PC -->
+          <button type="button" onclick="openPcBuilderModal()"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-xs transition">
+            <span>🖥️</span>
+            <span>Rakit PC</span>
+          </button>
+
+          <!-- Tombol Maps -->
+          <a id="headerMapsBtn" href="#" target="_blank" rel="noopener noreferrer" title="Petunjuk Arah Google Maps"
+            class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            <span>📍</span>
+            <span>Lokasi</span>
+          </a>
+
+          <!-- Tombol Keranjang -->
+          <button type="button" onclick="openCartDrawer()" aria-label="Buka Keranjang"
+            class="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">
+            <span>🛒</span>
+            <span class="hidden sm:inline">Keranjang</span>
+            <span id="headerCartBadgeDesktop" class="hidden sm:inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-extrabold rounded-full bg-blue-600 text-white">0</span>
+            <span id="headerCartBadgeMobile" class="sm:hidden hidden absolute -top-1 -right-1 px-1.5 py-0.2 text-[10px] font-extrabold rounded-full bg-blue-600 text-white">0</span>
+          </button>
+
+          <!-- Tombol Dark/Light Mode -->
+          <button type="button" onclick="toggleTheme()" aria-label="Ganti Tema Gelap/Terang"
+            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            <span class="dark:hidden">🌙</span>
+            <span class="hidden dark:inline">☀️</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6">
+
+    <!-- 1. HERO PROMO & BEST SELLER SLIDER -->
+    <section class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 dark:border-slate-800 bg-slate-900">
+      <div id="heroSlider" class="flex transition-transform duration-500 ease-out">
+        <div class="min-w-full p-8 text-center text-slate-300 text-sm">Memuat banner promo &amp; produk unggulan...</div>
+      </div>
+
+      <button type="button" onclick="prevSlide()" aria-label="Slide sebelumnya"
+        class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/45 hover:bg-black/70 text-white font-bold flex items-center justify-center backdrop-blur-xs transition">
+        &#8249;
+      </button>
+      <button type="button" onclick="nextSlide()" aria-label="Slide berikutnya"
+        class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/45 hover:bg-black/70 text-white font-bold flex items-center justify-center backdrop-blur-xs transition">
+        &#8250;
+      </button>
+
+      <div id="sliderDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10"></div>
+    </section>
+
+    <!-- 2. PRODUK TERPOPULER / PALING BANYAK DILIHAT -->
+    <section id="mostViewedSection" class="hidden space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+          <span>🔥</span>
+          <span>Sering Dilihat Pembeli</span>
+        </h2>
+        <span class="text-[11px] text-slate-500 dark:text-slate-400">Geser &rarr;</span>
+      </div>
+      <div id="mostViewedContainer" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+    </section>
+
+    <!-- 3. PENCARIAN & FILTER KATALOG -->
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
+      <div class="flex flex-col md:flex-row gap-2.5">
+        <div class="relative flex-1">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+          <input id="searchInput" type="search" placeholder="Cari laptop, tipe prosesor, RAM, printer, aksesoris, atau SKU..."
+            class="w-full pl-9 pr-4 py-2.5 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div class="grid grid-cols-2 sm:flex gap-2">
+          <select id="typeFilter" aria-label="Filter Tipe Produk"
+            class="px-3 py-2 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+            <option value="SEMUA">Semua Tipe Produk</option>
+          </select>
+          <select id="brandFilter" aria-label="Filter Merek"
+            class="px-3 py-2 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+            <option value="ALL">Semua Merek</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="priceRangeFilter" aria-label="Filter Rentang Harga"
+            class="px-2.5 py-1.5 text-xs font-medium bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg">
+            <option value="all">Semua Harga</option>
+            <option value="installment_eligible">Bisa Cicilan (&gt; Rp 1 Juta)</option>
+            <option value="under_5m">Di bawah Rp 5 Juta</option>
+            <option value="5m_10m">Rp 5 Juta – Rp 10 Juta</option>
+            <option value="above_10m">Di atas Rp 10 Juta</option>
+          </select>
+
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 cursor-pointer select-none">
+            <input id="promoOnlyFilter" type="checkbox" class="rounded text-rose-600 focus:ring-rose-500" />
+            <span>Diskon Saja</span>
+          </label>
+
+          <button id="resetFilterBtn" type="button" onclick="resetAllFilters()"
+            class="hidden px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition">
+            &times; Reset Filter
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 ml-auto">
+          <span class="text-xs text-slate-500 dark:text-slate-400">Menampilkan <strong id="productCount" class="text-slate-900 dark:text-white">0</strong> produk</span>
+          <select id="sortSelect" aria-label="Urutkan Produk"
+            class="px-2.5 py-1.5 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg">
+            <option value="default">Urutan Default</option>
+            <option value="price_asc">Harga Terendah</option>
+            <option value="price_desc">Harga Tertinggi</option>
+            <option value="views_desc">Paling Banyak Dilihat</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GRID KATALOG PRODUK -->
+    <section>
+      <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="col-span-full text-center py-12 text-slate-500 text-sm">Memuat daftar katalog produk...</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER TOKO -->
+  <footer class="mt-12 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2">
+          <h3 id="footerStoreName" class="text-base font-extrabold text-slate-900 dark:text-white">Planet Computer</h3>
+          <span id="footerStoreBranch" class="text-xs font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300">Cabang Sumedang</span>
+        </div>
+        <p id="footerStoreAddress" class="text-xs text-slate-600 dark:text-slate-400"></p>
+        <p id="footerStoreHours" class="text-xs font-semibold text-slate-700 dark:text-slate-300"></p>
+      </div>
+      <div class="flex flex-wrap md:justify-end gap-2">
+        <a id="footerMapsBtn" href="#" target="_blank" rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">
+          📍 Buka Google Maps
+        </a>
+        <a id="footerWaSalesBtn" href="#" target="_blank" rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+          💬 Chat Sales WA
+        </a>
+        <a id="footerWaServiceBtn" href="#" target="_blank" rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition">
+          🛠️ Konsultasi Servis
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING COMPARE BAR -->
+  <div id="floatingCompareBar" class="fixed bottom-4 left-4 z-40 hidden bg-slate-900 dark:bg-slate-800 text-white px-3.5 py-2.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3">
+    <div class="text-xs">
+      <span class="text-slate-400 block text-[10px]">Bandingkan Produk</span>
+      <strong id="floatingCompareCount">0 / 3 Unit</strong>
+    </div>
+    <button type="button" onclick="openCompareModal()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
+      Bandingkan
+    </button>
+    <button type="button" onclick="clearCompare()" aria-label="Hapus perbandingan" class="text-slate-400 hover:text-white text-sm px-1">
+      &times;
+    </button>
+  </div>
+
+  <!-- FLOATING CART BUTTON -->
+  <button id="floatingCartBtn" type="button" onclick="openCartDrawer()"
+    class="fixed bottom-4 right-4 z-40 hidden bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 transition">
+    <span class="text-base">🛒</span>
+    <div class="text-left leading-tight">
+      <span class="block text-[10px] text-blue-100"><span id="floatingCartCount">0</span> item di keranjang</span>
+      <span id="floatingCartTotal" class="text-xs font-extrabold">Rp 0</span>
+    </div>
+  </button>
+
+  <!-- SCROLL TO TOP BUTTON -->
+  <button id="scrollToTopBtn" type="button" onclick="scrollToTop()" aria-label="Kembali ke atas"
+    class="fixed bottom-20 right-4 z-30 hidden w-10 h-10 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-md hover:bg-slate-100 dark:hover:bg-slate-700 font-bold transition">
+    &uarr;
+  </button>
+
+  <!-- MODAL BANDINGKAN PRODUK -->
+  <div id="compareModal" onclick="if(event.target === this) closeCompareModal()"
+    class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Perbandingan Spesifikasi &amp; Harga</h3>
+        <button type="button" onclick="closeCompareModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold">&times;</button>
+      </div>
+      <div id="compareTableContainer" class="flex-1 overflow-auto"></div>
+    </div>
+  </div>
+
+  <!-- DRAWER KERANJANG BELANJA -->
+  <div id="cartDrawer" onclick="if(event.target === this) closeCartDrawer()"
+    class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex justify-end">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md h-full flex flex-col shadow-2xl border-l border-slate-200 dark:border-slate-800">
+      <div class="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">🛒 Keranjang Pesanan</h3>
+          <button id="clearCartBtn" type="button" onclick="clearCart()" class="hidden text-xs text-rose-600 dark:text-rose-400 hover:underline font-semibold">Kosongkan</button>
+        </div>
+        <button type="button" onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold">&times;</button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <div id="cartFooter" class="hidden p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 space-y-3">
+        <div class="space-y-2">
+          <div>
+            <label for="cartPaymentMethod" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Rencana Pembayaran</label>
+            <select id="cartPaymentMethod" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl">
+              <option value="Tunai / Transfer di Toko">Tunai / Transfer di Toko</option>
+              <option value="Cicilan Indodana">Cicilan Indodana</option>
+              <option value="Cicilan Kredivo">Cicilan Kredivo</option>
+              <option value="Cicilan Home Credit (HCI)">Cicilan Home Credit (HCI)</option>
+              <option value="Kartu Debit / EDC">Kartu Debit / EDC</option>
+            </select>
+          </div>
+          <div>
+            <input id="cartBuyerNote" type="text" placeholder="Catatan tambahan (opsional, misal: minta rakitkan / install OS)"
+              class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs pt-1">
+          <span class="text-slate-500 dark:text-slate-400">Total (<strong id="cartTotalQty">0</strong> unit)</span>
+          <span id="cartGrandTotal" class="text-base font-extrabold text-slate-900 dark:text-white">Rp 0</span>
+        </div>
+
+        <button type="button" onclick="checkoutCartWa()"
+          class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+          Kirim Daftar Pesanan ke WA Sales &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL PRODUK -->
+  <div id="productModal" onclick="if(event.target === this) closeModal()"
+    class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+      
+      <div class="sticky top-0 z-10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 truncate">
+          <span id="modalCategory" class="font-bold text-blue-600 dark:text-blue-400"></span>
+          <span>&bull;</span>
+          <span id="modalSku" class="font-mono"></span>
+        </div>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button type="button" onclick="copySelectedProductLink()"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            🔗 <span id="modalCopyLinkText">Salin Link</span>
+          </button>
+          <button type="button" onclick="closeModal()" aria-label="Tutup detail"
+            class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold hover:bg-slate-200">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Kolom Kiri: Gambar & Galeri -->
+        <div class="space-y-2.5">
+          <div class="aspect-square bg-slate-100 dark:bg-slate-800 rounded-2xl p-4 flex items-center justify-center border border-slate-200 dark:border-slate-700">
+            <img id="modalImg" src="" alt="Foto Produk" class="w-full h-full object-contain" />
+          </div>
+          <div id="modalGalleryThumbs" class="hidden flex gap-2 overflow-x-auto pb-1"></div>
+        </div>
+
+        <!-- Kolom Kanan: Info, Harga, Simulasi Cicilan & Aksi -->
+        <div class="space-y-3.5">
+          <div>
+            <h2 id="modalTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug"></h2>
+            <div class="flex items-center gap-3 mt-1.5 text-xs">
+              <span id="modalStock" class="font-bold text-emerald-600 dark:text-emerald-400"></span>
+              <span id="modalViews" class="text-slate-500 dark:text-slate-400"></span>
+            </div>
+          </div>
+
+          <div id="modalPriceBox"></div>
+
+          <!-- Promo Non-Harga -->
+          <div id="modalPromoBanner" class="hidden bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 rounded-xl p-3 space-y-1">
+            <span id="modalPromoBadge" class="inline-block px-2 py-0.5 text-[10px] font-extrabold uppercase bg-blue-600 text-white rounded"></span>
+            <p id="modalPromoDetail" class="text-xs text-blue-900 dark:text-blue-200 leading-relaxed"></p>
+          </div>
+
+          <!-- Spesifikasi -->
+          <div id="modalSpecsBox" class="hidden space-y-1.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Spesifikasi Utama</h4>
+            <ul id="modalSpecsList" class="list-disc pl-4 space-y-1 text-xs text-slate-700 dark:text-slate-200"></ul>
+          </div>
+
+          <!-- Simulasi Cicilan -->
+          <div id="installmentCalcBox" class="hidden bg-blue-50/70 dark:bg-slate-800/90 border border-blue-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-blue-950 dark:text-blue-200">💳 Simulasi Cicilan &amp; Debit</span>
+              <span class="text-[10px] text-slate-500 dark:text-slate-400">Estimasi Awal</span>
+            </div>
+
+            <div id="leasingTabs" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
+
+            <div id="dpSection" class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="dpNominalInput" class="text-[11px] font-bold text-slate-700 dark:text-slate-300">Uang Muka (DP)</label>
+                <div id="dpPresetButtons" class="flex gap-1"></div>
+              </div>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                <input id="dpNominalInput" type="text" inputmode="numeric" placeholder="0 (Tanpa DP)" oninput="handleDpInput(this)"
+                  class="w-full pl-8 pr-3 py-1.5 text-xs font-bold bg-white dark:bg-slate-900 border border-blue-200 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" />
+              </div>
+            </div>
+
+            <div id="tenorSection" class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300">Tenor Cicilan:</span>
+              <div id="tenorButtons" class="flex gap-1.5"></div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-blue-100 dark:border-slate-700 space-y-1">
+              <div class="flex items-baseline justify-between gap-2">
+                <span id="installmentResultLabel" class="text-[11px] text-slate-500 dark:text-slate-400">Estimasi Cicilan:</span>
+                <span id="installmentResult" class="text-sm font-extrabold text-blue-600 dark:text-blue-400"></span>
+              </div>
+              <div id="installmentPartnerPriceRow" class="flex justify-between text-[10px] text-slate-500 dark:text-slate-400"></div>
+              <div id="installmentPrincipalRow" class="flex justify-between text-[10px] text-slate-500 dark:text-slate-400"></div>
+              <div id="installmentBreakdown" class="flex justify-between text-[10px] text-slate-500 dark:text-slate-400"></div>
+            </div>
+          </div>
+
+          <p id="nonInstallmentNotice" class="hidden text-[11px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl">
+            ℹ️ Simulasi cicilan tersedia khusus untuk produk dengan harga di atas <strong>Rp 1.000.000</strong>.
+          </p>
+
+          <!-- Tombol Aksi Utama -->
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="toggleSelectedCompare()"
+              class="w-full py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-100 transition">
+              <span id="modalCompareBtnText">Bandingkan</span>
+            </button>
+            <button type="button" onclick="addSelectedToCart()"
+              class="w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition">
+              + Keranjang
+            </button>
+          </div>
+
+          <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold py-2.5 rounded-xl transition">
+            Tanya &amp; Ajukan Unit Ini ke WA Sales
+          </a>
+
+          <!-- TOMBOL MARKETPLACE SHOPEE & TOKOPEDIA (LINK PRODUK ATAU FALLBACK PROFIL TOKO) -->
+          <div id="modalMarketplaceBox" class="hidden pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
+            <span id="modalMarketplaceHint" class="block text-[11px] font-semibold text-center text-slate-600 dark:text-slate-300">Atau checkout online via Official Store kami:</span>
+            <div id="modalMarketplaceButtons" class="grid grid-cols-2 gap-2"></div>
+            <div class="bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/70 rounded-xl p-2.5 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed">
+              <strong>Ketentuan Garansi Pembelian Online:</strong> Khusus pembelian melalui e-commerce (<strong>Shopee / Tokopedia</strong>), pengajuan dan klaim garansi <strong>hanya diterima melalui sistem/aplikasi e-commerce terkait</strong> dan <strong>tidak dapat diklaim secara offline langsung ke toko fisik</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SIMULASI KALKULATOR PC RAKITAN -->
+  <div id="pcBuilderModal" onclick="if(event.target === this) closePcBuilderModal()"
+    class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      
+      <!-- Header Modal -->
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-950/60">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-[10px] font-bold uppercase bg-blue-600 text-white rounded">Smart Filter</span>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Simulasi Kalkulator PC Rakitan</h3>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Komponen otomatis difilter menyesuaikan Socket Processor &amp; Tipe RAM Motherboard</p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button type="button" onclick="resetPcBuilder()" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline px-2 py-1">
+            Reset
+          </button>
+          <button type="button" onclick="closePcBuilderModal()" aria-label="Tutup kalkulator rakitan"
+            class="w-8 h-8 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold hover:bg-slate-300 dark:hover:bg-slate-700">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Body Form Pilihan Komponen -->
+      <div id="pcBuilderBody" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        
+        <!-- 1. PROCESSOR -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="pcb_cpu" class="text-xs font-bold text-slate-800 dark:text-slate-100">1. Processor <span class="text-rose-500">*</span></label>
+            <span id="pcb_cpu_badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300"></span>
+          </div>
+          <select id="pcb_cpu" onchange="onPcBuilderChange('cpu')"
+            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+          </select>
+          <p id="pcb_cpu_alert" class="hidden text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 rounded-lg px-2.5 py-1.5"></p>
+        </div>
+
+        <!-- 1B. CPU COOLER (OTOMATIS MUNCUL JIKA PROCESSOR TRAY) -->
+        <div id="pcb_cooler_wrap" class="hidden space-y-1.5 bg-amber-50/70 dark:bg-amber-950/30 p-3 rounded-xl border border-amber-200 dark:border-amber-800/60">
+          <div class="flex items-center justify-between">
+            <label for="pcb_cooler" class="text-xs font-bold text-amber-900 dark:text-amber-200">1b. CPU Cooler / Heatsink <span class="text-rose-500">* (Wajib untuk Processor Tray)</span></label>
+          </div>
+          <select id="pcb_cooler" onchange="onPcBuilderChange('cooler')"
+            class="w-full px-3 py-2 text-xs font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-amber-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+          </select>
+        </div>
+
+        <!-- 2. MOTHERBOARD (FILTER OTOMATIS BY SOCKET CPU) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="pcb_mobo" class="text-xs font-bold text-slate-800 dark:text-slate-100">2. Motherboard <span class="text-rose-500">*</span></label>
+            <span id="pcb_mobo_badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300"></span>
+          </div>
+          <select id="pcb_mobo" onchange="onPcBuilderChange('mobo')"
+            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+          </select>
+        </div>
+
+        <!-- 3. RAM (FILTER OTOMATIS BY DDR4 / DDR5 MOTHERBOARD + QTY) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="pcb_ram" class="text-xs font-bold text-slate-800 dark:text-slate-100">3. Memory RAM <span class="text-rose-500">*</span></label>
+            <span id="pcb_ram_badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300"></span>
+          </div>
+          <div class="flex gap-2">
+            <select id="pcb_ram" onchange="onPcBuilderChange('ram')"
+              class="flex-1 min-w-0 px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+            </select>
+            <select id="pcb_ram_qty" onchange="renderPcBuilderSummary()" aria-label="Jumlah keping RAM"
+              class="w-20 px-2.5 py-2 text-xs font-bold bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl">
+              <option value="1">1x</option>
+              <option value="2">2x</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 4. SSD / STORAGE (BEBAS NVME / SATA + QTY) -->
+        <div class="space-y-1.5">
+          <label for="pcb_ssd" class="text-xs font-bold text-slate-800 dark:text-slate-100">4. Storage SSD (NVMe / SATA) <span class="text-rose-500">*</span></label>
+          <div class="flex gap-2">
+            <select id="pcb_ssd" onchange="onPcBuilderChange('ssd')"
+              class="flex-1 min-w-0 px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+            </select>
+            <select id="pcb_ssd_qty" onchange="renderPcBuilderSummary()" aria-label="Jumlah SSD"
+              class="w-20 px-2.5 py-2 text-xs font-bold bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl">
+              <option value="1">1x</option>
+              <option value="2">2x</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 5. CASING -->
+        <div class="space-y-1.5">
+          <label for="pcb_case" class="text-xs font-bold text-slate-800 dark:text-slate-100">5. Casing PC <span class="text-rose-500">*</span></label>
+          <select id="pcb_case" onchange="onPcBuilderChange('case')"
+            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+          </select>
+        </div>
+
+        <!-- 6. VGA TAMBAHAN -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="pcb_vga" class="text-xs font-bold text-slate-800 dark:text-slate-100">6. VGA Card Tambahan</label>
+            <span id="pcb_vga_req_label" class="text-[10px] font-semibold text-slate-400">Opsional (Jika iGPU)</span>
+          </div>
+          <select id="pcb_vga" onchange="onPcBuilderChange('vga')"
+            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+          </select>
+        </div>
+
+        <!-- 7. POWER SUPPLY (MUNCUL OTOMATIS JIKA PAKAI VGA TAMBAHAN / PSU TERPISAH) -->
+        <div id="pcb_psu_wrap" class="hidden space-y-1.5 bg-blue-50/70 dark:bg-blue-950/30 p-3 rounded-xl border border-blue-200 dark:border-blue-800/60">
+          <div class="flex items-center justify-between">
+            <label for="pcb_psu" class="text-xs font-bold text-blue-950 dark:text-blue-200">7. Power Supply (PSU) Terpisah <span class="text-rose-500">* (Dianjurkan untuk VGA)</span></label>
+          </div>
+          <select id="pcb_psu" onchange="onPcBuilderChange('psu')"
+            class="w-full px-3 py-2 text-xs font-medium bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-blue-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+          </select>
+        </div>
+
+        <hr class="border-slate-200 dark:border-slate-800" />
+        <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Aksesoris &amp; Perangkat Tambahan (Opsional)</p>
+
+        <!-- 8. MONITOR -->
+        <div class="space-y-1.5">
+          <label for="pcb_monitor" class="text-xs font-bold text-slate-800 dark:text-slate-100">8. Monitor</label>
+          <select id="pcb_monitor" onchange="onPcBuilderChange('monitor')"
+            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+          </select>
+        </div>
+
+        <!-- 9. KEYBOARD (ATAU BUNDLE KEYBOARD + MOUSE) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="pcb_keyboard" class="text-xs font-bold text-slate-800 dark:text-slate-100">9. Keyboard / Paket Combo</label>
+            <span id="pcb_combo_badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Sudah Termasuk Mouse</span>
+          </div>
+          <select id="pcb_keyboard" onchange="onPcBuilderChange('keyboard')"
+            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+          </select>
+        </div>
+
+        <!-- 10. MOUSE (OTOMATIS HIDE JIKA PILIH COMBO KEY+MOUSE) -->
+        <div id="pcb_mouse_wrap" class="space-y-1.5">
+          <label for="pcb_mouse" class="text-xs font-bold text-slate-800 dark:text-slate-100">10. Mouse</label>
+          <select id="pcb_mouse" onchange="onPcBuilderChange('mouse')"
+            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600">
+          </select>
+        </div>
+
+        <!-- RINGKASAN ESTIMASI & CICILAN -->
+        <div id="pcb_summary_box" class="bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-800 dark:text-white">Ringkasan Rakitan (<span id="pcb_item_count">0</span> item)</span>
+            <span id="pcb_compat_status" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Pilih komponen utama</span>
+          </div>
+          <div id="pcb_selected_list" class="text-[11px] text-slate-600 dark:text-slate-300 space-y-1"></div>
+          <div id="pcb_installment_hint" class="hidden pt-2 border-t border-slate-200 dark:border-slate-700 text-[11px] text-blue-700 dark:text-blue-300 font-semibold"></div>
+        </div>
+      </div>
+
+      <!-- Footer Total & Aksi -->
+      <div class="px-4 sm:px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="block text-[11px] text-slate-500 dark:text-slate-400">Total Estimasi Rakitan</span>
+          <span id="pcb_grand_total" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Rp 0</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="addPcBuildToCart()"
+            class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition whitespace-nowrap">
+            + Semua ke Keranjang
+          </button>
+          <button type="button" onclick="sendPcBuildToWa()"
+            class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition whitespace-nowrap">
+            Pesan via WA Sales &rarr;
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NOTIFIKASI TOAST -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-slate-900 dark:bg-slate-800 border border-slate-700 shadow-lg whitespace-nowrap"></div>
+
+  <script>
+    //<![CDATA[
+    // ==========================================
+    // KONFIGURASI UTAMA (TERHUBUNG KE SHEET & APPS SCRIPT)
+    // ==========================================
+    const CONFIG = {
+      STORE_NAME: "Planet Computer",
+      STORE_BRANCH: "Cabang Sumedang",
+      STORE_ADDRESS: "Jl. Mayor Abdurahman No. 225, Plaza Asia Lt. GF No. 19-20",
+      STORE_MAPS_URL: "https://www.google.com/maps/dir/?api=1&destination=Planet+Computer+Plaza+Asia+Sumedang+Jl.+Mayor+Abdurahman+No.+225",
+
+      // Kontak WhatsApp Sales & Servis
+      WHATSAPP_SALES: "6285135240564",
+      WHATSAPP_SERVICE: "6285135240564",
+
+      // Link Profil E-Commerce Toko (Dipakai otomatis jika produk belum punya link khusus)
+      DEFAULT_SHOPEE_URL: "https://s.shopee.co.id/6VPgZPBfN4",
+      DEFAULT_TOKOPEDIA_URL: "https://tk.tokopedia.com/ZSsY1VMDY/",
+
+      // Jam Operasional Toko (WIB / UTC+7)
+      STORE_OPEN_HOUR: 9,
+      STORE_OPEN_MINUTE: 0,
+      STORE_CLOSE_HOUR: 20,
+      STORE_CLOSE_MINUTE: 45,
+
+      // Minimal harga produk DI ATAS Rp 1.000.000 baru bisa simulasi cicilan
+      MIN_INSTALLMENT_PRICE: 1000000,
+
+      // Daftar Merek Utama untuk Deteksi Otomatis
+      SUPPORTED_BRANDS: ["ASUS", "Lenovo", "Acer", "HP", "Axioo", "MSI", "Dell", "Advan", "Zyrex", "Epson", "Brother", "Logitech", "Micropack", "TP-Link", "D-Link", "Corsair", "Aerocool", "Vention", "Rexus", "Armageddon", "Lexar", "Sandisk", "Seagate", "Toshiba", "MTech", "EYOTA", "Apacer", "Visipro", "Kingston", "Ruijie"],
+
+      // URL CSV Google Sheets (Sheet 1: Katalog_Produk)
+      SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRxE80Pyis0tiaQ8b4INB3xIkDS4wfvQC_DRCrgnjWRaUQyJ7OD98O3jRqlYrcAMkqztFIhRtPqC0uJ/pub?gid=0&single=true&output=csv",
+      // URL Web App Google Apps Script (Code.gs) untuk hitung view otomatis
+      VIEW_TRACKER_WEBHOOK: "https://script.google.com/macros/s/AKfycbxc8EZuJZ7Ipncwq4g1DeqAYReM70KdfL4iM4P_QdlV3yXvYBq0EOrLxaG_ns8T8zwReQ/exec",
+
+      // ==========================================
+      // BANNER SLIDER NON-PRODUK (PROMO BUNDLING / INFO TOKO)
+      // ==========================================
+      CUSTOM_BANNERS: [
+        {
+          active: true,
+          rank: 1,
+          badge: "EPSON SERVICE CENTER",
+          badgeColor: "bg-rose-600 text-white",
+          title: "Planet Computer Partner Service Center Epson",
+          subtitle: "Menerima Klaim Garansi Resmi Produk Epson",
+          imageUrl: "https://placehold.co/800x450/1e3a8a/ffffff?text=Partner+Service+Epson+Resmi",
+          fullImage: false,
+          buttonText: "Konsultasi Service",
+          linkUrl: "",
+          waText: "Halo Planet Computer Sumedang, saya ingin informasi mengenai Service produk Epson."
+        }
+      ],
+
+      // Gambar Cadangan Otomatis Berdasarkan Tipe Produk
+      TYPE_FALLBACK_IMAGES: {
+        LAPTOP: "https://placehold.co/600x400/eff6ff/1d4ed8?text=Laptop+Ready+Stok",
+        PRINTER: "https://placehold.co/600x400/ecfdf5/047857?text=Printer+%26+Tinta",
+        MONITOR: "https://placehold.co/600x400/f5f3ff/6d28d9?text=Monitor+LED",
+        PC: "https://placehold.co/600x400/f0f9ff/0369a1?text=PC+%26+All-in-One",
+        AKSESORIS: "https://placehold.co/600x400/fffbeb/b45309?text=Aksesoris+Komputer",
+        DEFAULT: "https://placehold.co/600x400/f1f5f9/475569?text=Planet+Computer"
+      },
+
+      DP_PRESETS: [0, 10, 20, 30],
+
+      LEASING_SCHEMES: {
+        indodana: {
+          name: "Indodana",
+          markupLabel: "+1,5%",
+          markupPct: 1.5,
+          monthlyRate: 1.99,
+          adminPct: 1,
+          adminFixed: 0,
+          tenors: [3, 6, 12],
+          isDebit: false
+        },
+        kredivo: {
+          name: "Kredivo",
+          markupLabel: "+3%",
+          markupPct: 3,
+          monthlyRate: 1.99,
+          adminPct: 1,
+          adminFixed: 0,
+          tenors: [3, 6, 12],
+          isDebit: false
+        },
+        hci: {
+          name: "Home Credit",
+          markupLabel: "Normal",
+          markupPct: 0,
+          monthlyRate: 1.99,
+          adminPct: 0,
+          adminFixed: 199000,
+          tenors: [6, 9, 12],
+          isDebit: false
+        },
+        debit: {
+          name: "Debit Card",
+          markupLabel: "+2%",
+          markupPct: 2,
+          monthlyRate: 0,
+          adminPct: 0,
+          adminFixed: 0,
+          tenors: [1],
+          isDebit: true
+        }
+      }
+    };
+
+    let allProducts = [];
+    let activeCategory = "SEMUA";
+    let currentSlide = 0;
+    let slideCount = 0;
+
+    let selectedModalItem = null;
+    let isInstallmentActive = false;
+    let selectedLeasingKey = "indodana";
+    let selectedTenor = 12;
+    let dpAmount = 0;
+
+    let compareSkus = [];
+    let cart = [];
+    try {
+      cart = JSON.parse(localStorage.getItem("pc_cart") || "[]");
+    } catch (e) {
+      cart = [];
+    }
+
+    // ==========================================
+    // IDENTITAS TOKO, JAM BUKA WIB & KONTAK WA
+    // ==========================================
+    const openTimeLabel = `${String(CONFIG.STORE_OPEN_HOUR).padStart(2, "0")}.${String(CONFIG.STORE_OPEN_MINUTE).padStart(2, "0")}`;
+    const closeTimeLabel = `${String(CONFIG.STORE_CLOSE_HOUR).padStart(2, "0")}.${String(CONFIG.STORE_CLOSE_MINUTE).padStart(2, "0")}`;
+
+    document.title = `${CONFIG.STORE_NAME} - ${CONFIG.STORE_BRANCH} | Katalog Produk & Promo`;
+    document.getElementById("storeTitle").textContent = CONFIG.STORE_NAME;
+    document.getElementById("storeBranch").textContent = CONFIG.STORE_BRANCH;
+    document.getElementById("storeAddress").textContent = CONFIG.STORE_ADDRESS;
+    document.getElementById("headerMapsBtn").href = CONFIG.STORE_MAPS_URL;
+    document.getElementById("footerStoreName").textContent = CONFIG.STORE_NAME;
+    document.getElementById("footerStoreBranch").textContent = CONFIG.STORE_BRANCH;
+    document.getElementById("footerStoreAddress").textContent = CONFIG.STORE_ADDRESS;
+    document.getElementById("footerMapsBtn").href = CONFIG.STORE_MAPS_URL;
+    document.getElementById("footerStoreHours").textContent =
+      `Jam Operasional: Setiap Hari ${openTimeLabel} – ${closeTimeLabel} WIB`;
+
+    document.getElementById("footerWaSalesBtn").href =
+      `https://wa.me/${CONFIG.WHATSAPP_SALES}?text=${encodeURIComponent(`Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya ingin konsultasi pembelian laptop/komputer.`)}`;
+    document.getElementById("footerWaServiceBtn").href =
+      `https://wa.me/${CONFIG.WHATSAPP_SERVICE}?text=${encodeURIComponent(`Halo Teknisi Servis *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya ingin konsultasi perbaikan/upgrade laptop atau printer.`)}`;
+
+    function updateStoreOpenStatus() {
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const wibDate = new Date(utcMs + 7 * 3600000);
+      const wibMinutes = wibDate.getHours() * 60 + wibDate.getMinutes();
+      const openMinutes = CONFIG.STORE_OPEN_HOUR * 60 + CONFIG.STORE_OPEN_MINUTE;
+      const closeMinutes = CONFIG.STORE_CLOSE_HOUR * 60 + CONFIG.STORE_CLOSE_MINUTE;
+
+      const badge = document.getElementById("storeStatusBadge");
+      const text = document.getElementById("storeStatusText");
+      const isOpen = wibMinutes >= openMinutes && wibMinutes < closeMinutes;
+
+      if (isOpen) {
+        badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-bold rounded-md bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800";
+        text.textContent = `Buka • Tutup ${closeTimeLabel} WIB`;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-bold rounded-md bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800";
+        text.textContent = `Tutup • Buka ${openTimeLabel} WIB`;
+      }
+    }
+    updateStoreOpenStatus();
+
+    const escapeAttr = (str) => String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
+    const escapeHtml = (str) => String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+    const formatRupiah = (angka) => {
+      const num = parseInt(String(angka).replace(/[^0-9]/g, ""), 10);
+      if (isNaN(num)) return "Rp 0";
+      return "Rp " + num.toLocaleString("id-ID");
+    };
+
+    const parseNumber = (val) => {
+      const num = parseInt(String(val || "0").replace(/[^0-9]/g, ""), 10);
+      return isNaN(num) ? 0 : num;
+    };
+
+    function normalizeUrl(raw) {
+      const u = String(raw || "").trim();
+      if (!u) return "";
+      if (/^https?:\/\//i.test(u)) return u;
+      if (/^(www\.)?(s\.shopee\.co\.id|shopee\.co\.id|id\.shp\.ee|shp\.ee|tk\.tokopedia\.com|tokopedia\.com|tokopedia\.link)/i.test(u)) {
+        return "https://" + u;
+      }
+      return "";
+    }
+
+    function detectBrand(title) {
+      const t = String(title || "").toLowerCase();
+      if (/(asus|rog|tuf|vivobook|zenbook|expertbook)/.test(t)) return "ASUS";
+      if (/(lenovo|thinkpad|ideapad|legion|loq|yoga)/.test(t)) return "Lenovo";
+      if (/(acer|aspire|nitro|predator|swift|extensa|travelmate)/.test(t)) return "Acer";
+      if (/(hp|hewlett|pavilion|victus|omen|elitebook|probook|envy)/.test(t)) return "HP";
+      if (/(axioo|pongo|mybook|hype)/.test(t)) return "Axioo";
+      if (/(msi|katana|cyborg|thin|stealth|raider|modern|prestige)/.test(t)) return "MSI";
+      return "Lainnya";
+    }
+
+    function detectProductType(rawType, title) {
+      const cleaned = String(rawType || "").trim();
+      if (cleaned) return cleaned;
+
+      const t = String(title || "").toLowerCase();
+      if (/(laptop|notebook|macbook|vivobook|zenbook|expertbook|thinkpad|ideapad|legion|loq|yoga|aspire|nitro|predator|swift|extensa|travelmate|pavilion|victus|omen|elitebook|probook|pongo|mybook|hype|katana|cyborg|modern|prestige|rog|tuf)/.test(t)) {
+        return "Laptop";
+      }
+      if (/(printer|epson|canon|brother|pixma|laserjet|inkjet|tinta|cartridge|toner)/.test(t)) {
+        return "Printer";
+      }
+      if (/(monitor|led monitor|ips monitor|gaming monitor)/.test(t)) {
+        return "Monitor";
+      }
+      if (/(pc|desktop|all in one|aio|mini pc|cpu|rakitan)/.test(t)) {
+        return "PC & AIO";
+      }
+      if (/(mouse|keyboard|headset|earphone|tas|ransel|backpack|flashdisk|ssd|ram|sodimm|charger|adaptor|adapter|cooling pad|webcam|router|kabel|hub)/.test(t)) {
+        return "Aksesoris";
+      }
+      return "Lainnya";
+    }
+
+    function getFallbackImageByType(category) {
+      const c = String(category || "").toLowerCase();
+      if (c.includes("laptop") || c.includes("notebook") || c.includes("macbook")) {
+        return CONFIG.TYPE_FALLBACK_IMAGES.LAPTOP;
+      }
+      if (c.includes("printer") || c.includes("tinta") || c.includes("scanner")) {
+        return CONFIG.TYPE_FALLBACK_IMAGES.PRINTER;
+      }
+      if (c.includes("monitor") || c.includes("layar") || c.includes("display")) {
+        return CONFIG.TYPE_FALLBACK_IMAGES.MONITOR;
+      }
+      if (c.includes("pc") || c.includes("aio") || c.includes("all in one") || c.includes("desktop")) {
+        return CONFIG.TYPE_FALLBACK_IMAGES.PC;
+      }
+      if (c.includes("aksesoris") || c.includes("peripheral") || c.includes("komponen") || c.includes("storage")) {
+        return CONFIG.TYPE_FALLBACK_IMAGES.AKSESORIS;
+      }
+      return CONFIG.TYPE_FALLBACK_IMAGES.DEFAULT;
+    }
+
+    function parseImages(rawImg, fallbackImg) {
+      const list = String(rawImg || "")
+        .split(/[
+,|]+/)
+        .map(u => u.trim())
+        .filter(u => u.startsWith("http"));
+      return list.length > 0 ? list : [fallbackImg || CONFIG.TYPE_FALLBACK_IMAGES.DEFAULT];
+    }
+
+    function parseSpecLines(rawSpecs) {
+      return String(rawSpecs || "")
+        .split(/[
+|;]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function showToast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.remove("hidden");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("pc_theme", isDark ? "dark" : "light");
+      showToast(isDark ? "Mode gelap diaktifkan" : "Mode terang diaktifkan");
+    }
+
+    // ==========================================
+    // TOMBOL KEMBALI KE ATAS (SCROLL TO TOP)
+    // ==========================================
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.addEventListener("scroll", () => {
+      const btn = document.getElementById("scrollToTopBtn");
+      if (!btn) return;
+      if (window.scrollY > 350) {
+        btn.classList.remove("hidden");
+      } else {
+        btn.classList.add("hidden");
+      }
+    }, { passive: true });
+
+    // ==========================================
+    // FITUR BANDINGKAN PRODUK (MAKSIMAL 3 UNIT)
+    // ==========================================
+    function toggleCompare(sku, event) {
+      if (event) event.stopPropagation();
+      const idx = compareSkus.indexOf(sku);
+      if (idx !== -1) {
+        compareSkus.splice(idx, 1);
+      } else {
+        if (compareSkus.length >= 3) {
+          showToast("Maksimal membandingkan 3 produk sekaligus");
+          return;
+        }
+        compareSkus.push(sku);
+      }
+      updateCompareBar();
+      renderProducts();
+      if (selectedModalItem && selectedModalItem.sku === sku) {
+        updateModalCompareButton();
+      }
+    }
+
+    function toggleSelectedCompare() {
+      if (!selectedModalItem) return;
+      toggleCompare(selectedModalItem.sku);
+    }
+
+    function updateModalCompareButton() {
+      if (!selectedModalItem) return;
+      const isCompared = compareSkus.includes(selectedModalItem.sku);
+      document.getElementById("modalCompareBtnText").textContent = isCompared ? "✓ Dibandingkan" : "Bandingkan";
+    }
+
+    function clearCompare() {
+      compareSkus = [];
+      updateCompareBar();
+      renderProducts();
+      updateModalCompareButton();
+    }
+
+    function updateCompareBar() {
+      const bar = document.getElementById("floatingCompareBar");
+      const countEl = document.getElementById("floatingCompareCount");
+      if (compareSkus.length > 0) {
+        bar.classList.remove("hidden");
+        countEl.textContent = `${compareSkus.length} / 3 Unit`;
+      } else {
+        bar.classList.add("hidden");
+      }
+    }
+
+    function openCompareModal() {
+      const items = compareSkus
+        .map(sku => allProducts.find(p => p.sku === sku))
+        .filter(Boolean);
+
+      if (items.length < 2) {
+        showToast("Pilih minimal 2 produk untuk dibandingkan");
+        return;
+      }
+
+      const lowestPrice = Math.min(...items.map(i => i.finalPrice));
+      const calc12m = (price, schemeKey) => {
+        const s = CONFIG.LEASING_SCHEMES[schemeKey];
+        const pPrice = Math.round(price * (1 + s.markupPct / 100));
+        const total = pPrice + (pPrice * (s.monthlyRate / 100) * 12) + Math.round(pPrice * (s.adminPct / 100)) + s.adminFixed;
+        return Math.ceil(total / 12 / 1000) * 1000;
+      };
+
+      const colHeaders = items.map(item => `
+        <th class="p-3 text-left align-top min-w-[200px] bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700">
+          <div class="space-y-2">
+            <img src="${item.images[0]}" onerror="this.onerror=null;this.src='${escapeAttr(item.fallbackImg)}'" alt="${escapeHtml(item.title)}"
+              class="w-full h-28 object-contain bg-white rounded-xl p-2 border border-slate-200 dark:border-slate-700" />
+            <span class="block text-[10px] font-mono text-slate-500 dark:text-slate-400">${escapeHtml(item.sku)} • ${escapeHtml(item.brand)}</span>
+            <p class="text-xs font-extrabold text-slate-900 dark:text-white line-clamp-2 leading-snug">${escapeHtml(item.title)}</p>
+          </div>
+        </th>
+      `).join("");
+
+      const rows = [
+        {
+          label: "Harga Toko",
+          cells: items.map(item => {
+            const isCheapest = item.finalPrice === lowestPrice;
+            return `
+              <div class="space-y-1">
+                ${item.hasPricePromo ? `<span class="block text-[11px] line-through text-slate-400">${formatRupiah(item.normalPrice)}</span>` : ""}
+                <span class="block text-sm font-extrabold ${isCheapest ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'}">
+                  ${formatRupiah(item.finalPrice)}
+                </span>
+                ${isCheapest ? `<span class="inline-block px-2 py-0.5 text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded">Paling Hemat</span>` : ""}
+              </div>
+            `;
+          })
+        },
+        {
+          label: "Spesifikasi",
+          cells: items.map(item => {
+            if (!item.specLines.length) return `<span class="text-slate-400 italic">Cek detail di toko</span>`;
+            return `<ul class="list-disc pl-4 space-y-1 text-[11px] text-slate-700 dark:text-slate-200">${item.specLines.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`;
+          })
+        },
+        {
+          label: "Promo Aktif",
+          cells: items.map(item => item.promoInfo || item.promoDetail
+            ? `<span class="text-[11px] font-semibold text-blue-700 dark:text-blue-300">${escapeHtml(item.promoInfo || item.promoDetail)}</span>`
+            : `<span class="text-slate-400">-</span>`)
+        },
+        {
+          label: "Est. Cicilan 12x (Indodana)",
+          cells: items.map(item => item.finalPrice > CONFIG.MIN_INSTALLMENT_PRICE
+            ? `<span class="font-bold text-slate-800 dark:text-slate-100">${formatRupiah(calc12m(item.finalPrice, "indodana"))}/bln</span>`
+            : `<span class="text-[11px] text-slate-400 italic">Khusus harga &gt; 1 Juta</span>`)
+        },
+        {
+          label: "Est. Cicilan 12x (Home Credit)",
+          cells: items.map(item => item.finalPrice > CONFIG.MIN_INSTALLMENT_PRICE
+            ? `<span class="font-bold text-slate-800 dark:text-slate-100">${formatRupiah(calc12m(item.finalPrice, "hci"))}/bln</span>`
+            : `<span class="text-[11px] text-slate-400 italic">Khusus harga &gt; 1 Juta</span>`)
+        },
+        {
+          label: "Stok & Aksi",
+          cells: items.map(item => `
+            <div class="space-y-2">
+              <span class="block text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">Stok: ${item.stock} unit</span>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="closeCompareModal(); openProductModal('${escapeAttr(item.sku)}')"
+                  class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-200">
+                  Detail
+                </button>
+                <button type="button" onclick="addToCart('${escapeAttr(item.sku)}')"
+                  class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white">
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+          `)
+        }
+      ];
+
+      document.getElementById("compareTableContainer").innerHTML = `
+        <table class="w-full border-collapse text-xs">
+          <thead>
+            <tr>
+              <th class="p-3 text-left w-36 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 font-bold">Kriteria</th>
+              ${colHeaders}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+            ${rows.map(r => `
+              <tr>
+                <td class="p-3 font-bold text-slate-600 dark:text-slate-300 align-top bg-slate-50/50 dark:bg-slate-900/50">${r.label}</td>
+                ${r.cells.map(c => `<td class="p-3 align-top">${c}</td>`).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById("compareModal").classList.remove("hidden");
+    }
+
+    function closeCompareModal() {
+      document.getElementById("compareModal").classList.add("hidden");
+    }
+
+    // ==========================================
+    // FITUR KERANJANG BELANJA WHATSAPP MULTI-PRODUK
+    // ==========================================
+    function saveCart() {
+      localStorage.setItem("pc_cart", JSON.stringify(cart));
+    }
+
+    function syncCartWithCatalog() {
+      if (!allProducts.length) return;
+      const validCart = [];
+      for (const entry of cart) {
+        const product = allProducts.find(p => p.sku === entry.sku);
+        if (product && product.stock > 0 && product.finalPrice > 0) {
+          validCart.push({
+            sku: product.sku,
+            qty: Math.min(Math.max(1, entry.qty), product.stock)
+          });
+        }
+      }
+      cart = validCart;
+      saveCart();
+      renderCart();
+    }
+
+    function addToCart(sku, event) {
+      if (event) event.stopPropagation();
+      const product = allProducts.find(p => p.sku === sku);
+      if (!product) return;
+
+      const existing = cart.find(c => c.sku === sku);
+      if (existing) {
+        if (existing.qty >= product.stock) {
+          showToast(`Stok maksimal ${product.stock} unit sudah di keranjang`);
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        cart.push({ sku: product.sku, qty: 1 });
+      }
+
+      saveCart();
+      renderCart();
+      showToast(`"${product.title}" ditambahkan ke keranjang`);
+    }
+
+    function addSelectedToCart() {
+      if (!selectedModalItem) return;
+      addToCart(selectedModalItem.sku);
+    }
+
+    function updateCartQty(sku, delta) {
+      const idx = cart.findIndex(c => c.sku === sku);
+      if (idx === -1) return;
+
+      const product = allProducts.find(p => p.sku === sku);
+      const maxStock = product ? product.stock : 99;
+      const nextQty = cart[idx].qty + delta;
+
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (nextQty > maxStock) {
+        showToast(`Stok tersedia hanya ${maxStock} unit`);
+        return;
+      } else {
+        cart[idx].qty = nextQty;
+      }
+
+      saveCart();
+      renderCart();
+    }
+
+    function removeFromCart(sku) {
+      cart = cart.filter(c => c.sku !== sku);
+      saveCart();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      renderCart();
+      showToast("Keranjang dikosongkan");
+    }
+
+    function openCartDrawer() {
+      renderCart();
+      document.getElementById("cartDrawer").classList.remove("hidden");
+    }
+
+    function closeCartDrawer() {
+      document.getElementById("cartDrawer").classList.add("hidden");
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItemsContainer");
+      const footer = document.getElementById("cartFooter");
+      const clearBtn = document.getElementById("clearCartBtn");
+      const floatingBtn = document.getElementById("floatingCartBtn");
+      const mobileBadge = document.getElementById("headerCartBadgeMobile");
+      const desktopBadge = document.getElementById("headerCartBadgeDesktop");
+
+      let totalQty = 0;
+      let grandTotal = 0;
+
+      const detailedItems = cart.map(entry => {
+        const product = allProducts.find(p => p.sku === entry.sku);
+        if (!product) return null;
+        const subtotal = product.finalPrice * entry.qty;
+        totalQty += entry.qty;
+        grandTotal += subtotal;
+        return { ...entry, product, subtotal };
+      }).filter(Boolean);
+
+      desktopBadge.textContent = totalQty;
+      if (totalQty > 0) {
+        mobileBadge.textContent = totalQty;
+        mobileBadge.classList.remove("hidden");
+        floatingBtn.classList.remove("hidden");
+        document.getElementById("floatingCartCount").textContent = totalQty;
+        document.getElementById("floatingCartTotal").textContent = formatRupiah(grandTotal);
+      } else {
+        mobileBadge.classList.add("hidden");
+        floatingBtn.classList.add("hidden");
+      }
+
+      if (detailedItems.length === 0) {
+        footer.classList.add("hidden");
+        clearBtn.classList.add("hidden");
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4 space-y-2">
+            <p class="text-sm font-bold text-slate-700 dark:text-slate-200">Keranjang masih kosong</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Ketuk tombol <strong>+ Keranjang</strong> pada produk untuk mengumpulkan pesanan Anda.</p>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove("hidden");
+      clearBtn.classList.remove("hidden");
+      document.getElementById("cartTotalQty").textContent = totalQty;
+      document.getElementById("cartGrandTotal").textContent = formatRupiah(grandTotal);
+
+      container.innerHTML = detailedItems.map(({ sku, qty, product, subtotal }) => `
+        <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-3 flex gap-3">
+          <img src="${product.images[0]}" onerror="this.onerror=null;this.src='${escapeAttr(product.fallbackImg)}'" alt="${escapeHtml(product.title)}"
+            class="w-14 h-14 object-contain bg-white rounded-lg border border-slate-200 dark:border-slate-700 flex-shrink-0 p-1" />
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="text-xs font-bold text-slate-900 dark:text-white line-clamp-2 leading-snug">${escapeHtml(product.title)}</h4>
+              <button type="button" onclick="removeFromCart('${escapeAttr(sku)}')" aria-label="Hapus item"
+                class="text-[11px] text-rose-600 dark:text-rose-400 hover:underline flex-shrink-0">
+                Hapus
+              </button>
+            </div>
+            <p class="text-[10px] font-mono text-slate-500 dark:text-slate-400">SKU: ${escapeHtml(sku)} • ${formatRupiah(product.finalPrice)}/unit</p>
+            <div class="flex items-center justify-between pt-1">
+              <div class="inline-flex items-center border border-slate-300 dark:border-slate-600 rounded-lg overflow-hidden bg-white dark:bg-slate-900">
+                <button type="button" onclick="updateCartQty('${escapeAttr(sku)}', -1)" class="px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">-</button>
+                <span class="px-2.5 py-0.5 text-xs font-extrabold text-slate-900 dark:text-white">${qty}</span>
+                <button type="button" onclick="updateCartQty('${escapeAttr(sku)}', 1)" class="px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">+</button>
+              </div>
+              <span class="text-xs font-extrabold text-blue-600 dark:text-blue-400">${formatRupiah(subtotal)}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function checkoutCartWa() {
+      if (!cart.length) return;
+
+      let lines = [];
+      let totalQty = 0;
+      let grandTotal = 0;
+
+      cart.forEach((entry, index) => {
+        const product = allProducts.find(p => p.sku === entry.sku);
+        if (!product) return;
+        const subtotal = product.finalPrice * entry.qty;
+        totalQty += entry.qty;
+        grandTotal += subtotal;
+        lines.push(
+          `${index + 1}. *${product.title}*
+   SKU: ${product.sku} | ${entry.qty}x @ ${formatRupiah(product.finalPrice)} = *${formatRupiah(subtotal)}*`
+        );
+      });
+
+      const paymentMethod = document.getElementById("cartPaymentMethod").value;
+      const buyerNote = document.getElementById("cartBuyerNote").value.trim();
+
+      let message = `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya ingin menanyakan ketersediaan & memesan produk berikut:
+
+`;
+      message += lines.join("
+
+");
+      message += `
+
+*Total Unit:* ${totalQty} unit`;
+      message += `
+*Total Estimasi:* ${formatRupiah(grandTotal)}`;
+      message += `
+*Rencana Pembayaran:* ${paymentMethod}`;
+      if (buyerNote) {
+        message += `
+*Catatan:* ${buyerNote}`;
+      }
+      message += `
+
+Apakah semua stok produk di atas ready di toko?`;
+
+      const waUrl = `https://wa.me/${CONFIG.WHATSAPP_SALES}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    // ==========================================
+    // FITUR SALIN LINK LANGSUNG KE PRODUK
+    // ==========================================
+    function getDirectProductUrl(sku) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("sku", sku);
+      return url.toString();
+    }
+
+    function copySelectedProductLink() {
+      if (!selectedModalItem) return;
+      const shareUrl = getDirectProductUrl(selectedModalItem.sku);
+      const labelEl = document.getElementById("modalCopyLinkText");
+
+      const onCopied = () => {
+        labelEl.textContent = "Tersalin!";
+        showToast("Link produk berhasil disalin ke clipboard");
+        setTimeout(() => {
+          labelEl.textContent = "Salin Link";
+        }, 2200);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(onCopied).catch(() => fallbackCopyText(shareUrl, onCopied));
+      } else {
+        fallbackCopyText(shareUrl, onCopied);
+      }
+    }
+
+    function fallbackCopyText(text, callback) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        if (callback) callback();
+      } catch (e) {
+        showToast("Gagal menyalin link otomatis");
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // ==========================================
+    // LOAD DATA KATALOG CSV (SHEET 1 + LINK SHOPEE & TOKOPEDIA + FALLBACK PROFIL TOKO)
+    // ==========================================
+    function loadCatalog() {
+      const cacheBusterUrl = CONFIG.SHEET_CSV_URL + (CONFIG.SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+
+      Papa.parse(cacheBusterUrl, {
+        download: true,
+        header: true,
+        skipEmptyLines: true,
+        complete: function(results) {
+          allProducts = results.data
+            .map((rawRow, idx) => {
+              const row = {};
+              Object.keys(rawRow).forEach(k => {
+                row[k.trim().toUpperCase()] = rawRow[k];
+              });
+
+              const title = (row["JUDUL PRODUK"] || row["NAMA PRODUK"] || "Produk Tanpa Nama").trim();
+              const rawCategory = row["TIPE PRODUK"] || row["KATEGORI"] || "";
+              const category = detectProductType(rawCategory, title);
+              const fallbackImg = getFallbackImageByType(category);
+
+              const normalPrice = parseNumber(row["HARGA"] || row["HARGA NORMAL"]);
+              const promoPrice = parseNumber(row["HARGA PROMO"]);
+              const hasPricePromo = promoPrice > 0 && promoPrice < normalPrice;
+              const discountPct = hasPricePromo ? Math.round(((normalPrice - promoPrice) / normalPrice) * 100) : 0;
+
+              const promoInfo = (row["INFO PROMO"] || "").trim();
+              const promoDetail = (row["DETAIL PROMO"] || "").trim();
+              const specsRaw = (row["SPESIFIKASI"] || row["DESKRIPSI"] || row["SPEK"] || "").trim();
+              const hasNonPricePromo = promoInfo.length > 0;
+              const images = parseImages(row["LINK GAMBAR"] || row["GAMBAR"], fallbackImg);
+
+              const bestSellerRaw = (row["BEST SELLER"] || "").trim().toUpperCase();
+              const bannerUrl = (row["BANNER SLIDER"] || "").trim();
+              const explicitRank = /^[1-5]$/.test(bestSellerRaw) ? parseInt(bestSellerRaw, 10) : 99;
+
+              const specificShopeeUrl = normalizeUrl(row["LINK SHOPEE"] || row["SHOPEE"]);
+              const specificTokopediaUrl = normalizeUrl(row["LINK TOKOPEDIA"] || row["TOKOPEDIA"]);
+              const shopeeUrl = specificShopeeUrl || normalizeUrl(CONFIG.DEFAULT_SHOPEE_URL);
+              const tokopediaUrl = specificTokopediaUrl || normalizeUrl(CONFIG.DEFAULT_TOKOPEDIA_URL);
+
+              return {
+                sku: (row["NOMOR SKU"] || row["SKU"] || `SKU-${idx}`).trim(),
+                title,
+                brand: detectBrand(title),
+                category,
+                fallbackImg,
+                normalPrice,
+                promoPrice,
+                hasPricePromo,
+                hasNonPricePromo,
+                hasAnyPromo: hasPricePromo || hasNonPricePromo,
+                promoInfo,
+                promoDetail,
+                specsRaw,
+                specLines: parseSpecLines(specsRaw),
+                discountPct,
+                finalPrice: hasPricePromo ? promoPrice : normalPrice,
+                stock: parseNumber(row["UNIT DALAM PERSEDIAAN"] || row["STOK"]),
+                images,
+                isBestSeller: bestSellerRaw === "YA" || explicitRank <= 5,
+                bannerUrl,
+                sliderRank: explicitRank,
+                shopeeUrl,
+                tokopediaUrl,
+                hasSpecificShopee: Boolean(specificShopeeUrl),
+                hasSpecificTokopedia: Boolean(specificTokopediaUrl),
+                views: parseNumber(row["TOTAL DILIHAT"] || row["VIEWS"]) || Math.floor(Math.random() * 25) + 8
+              };
+            })
+            .filter(p => p.stock > 0 && p.finalPrice > 0 && p.category.trim().toUpperCase() !== "SPAREPART");
+
+          syncCartWithCatalog();
+          initSlider();
+          initMostViewed();
+          initCategories();
+          initBrandOptions();
+          renderProducts();
+
+          const urlParams = new URLSearchParams(window.location.search);
+          const sharedSku = urlParams.get("sku");
+          if (sharedSku) {
+            const targetProduct = allProducts.find(p => p.sku.toLowerCase() === sharedSku.trim().toLowerCase());
+            if (targetProduct) {
+              openProductModal(targetProduct.sku);
+            } else {
+              showToast("Produk pada tautan sedang kosong atau tidak tersedia");
+            }
+          }
+        },
+        error: function() {
+          document.getElementById("productGrid").innerHTML =
+            `<div class="col-span-full text-center py-10 text-rose-600">Gagal memuat data CSV. Pastikan Google Sheets sudah di-Publish to Web sebagai CSV.</div>`;
+        }
+      });
+    }
+
+    // 1. LANDING PAGE SLIDER (GABUNGAN BANNER PROMO NON-PRODUK + PRODUK UNGGULAN)
+    function initSlider() {
+      const sliderEl = document.getElementById("heroSlider");
+      const dotsEl = document.getElementById("sliderDots");
+
+      const customSlides = (CONFIG.CUSTOM_BANNERS || [])
+        .filter(b => b && b.active)
+        .map((b, idx) => ({
+          isCustomBanner: true,
+          sliderRank: typeof b.rank === "number" ? b.rank : idx + 1,
+          badge: b.badge || "PROMO SPESIAL",
+          badgeColor: b.badgeColor || "bg-rose-600 text-white",
+          title: b.title || "",
+          subtitle: b.subtitle || "",
+          imageUrl: b.imageUrl || CONFIG.TYPE_FALLBACK_IMAGES.DEFAULT,
+          fullImage: Boolean(b.fullImage),
+          buttonText: b.buttonText || "Tanya Info Promo",
+          targetUrl: normalizeUrl(b.linkUrl) ||
+            `https://wa.me/${CONFIG.WHATSAPP_SALES}?text=${encodeURIComponent(b.waText || `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya ingin info mengenai ${b.title}.`)}`
+        }));
+
+      const productSlides = allProducts
+        .filter(p => p.bannerUrl || p.isBestSeller || p.hasAnyPromo)
+        .sort((a, b) => {
+          if (a.sliderRank !== b.sliderRank) return a.sliderRank - b.sliderRank;
+          const aHasBanner = a.bannerUrl ? 0 : 1;
+          const bHasBanner = b.bannerUrl ? 0 : 1;
+          if (aHasBanner !== bHasBanner) return aHasBanner - bHasBanner;
+          const aHasPromo = a.hasPricePromo ? 0 : 1;
+          const bHasPromo = b.hasPricePromo ? 0 : 1;
+          if (aHasPromo !== bHasPromo) return aHasPromo - bHasPromo;
+          const aBest = a.isBestSeller ? 0 : 1;
+          const bBest = b.isBestSeller ? 0 : 1;
+          return aBest - bBest;
+        })
+        .slice(0, 5)
+        .map(p => ({ ...p, isCustomBanner: false }));
+
+      let combinedSlides = [...customSlides, ...productSlides]
+        .sort((a, b) => {
+          if (a.sliderRank !== b.sliderRank) return a.sliderRank - b.sliderRank;
+          if (a.isCustomBanner !== b.isCustomBanner) return a.isCustomBanner ? -1 : 1;
+          return 0;
+        })
+        .slice(0, 6);
+
+      if (combinedSlides.length === 0) {
+        combinedSlides = allProducts.slice(0, 3).map(p => ({ ...p, isCustomBanner: false }));
+      }
+
+      slideCount = combinedSlides.length;
+      if (slideCount === 0) return;
+
+      sliderEl.innerHTML = combinedSlides.map((item) => {
+        if (item.isCustomBanner) {
+          if (item.fullImage) {
+            return `
+              <div class="min-w-full relative bg-slate-900 flex items-center justify-center">
+                <a href="${escapeAttr(item.targetUrl)}" target="_blank" rel="noopener noreferrer" class="block w-full">
+                  <img src="${escapeAttr(item.imageUrl)}" onerror="this.onerror=null;this.src='${escapeAttr(CONFIG.TYPE_FALLBACK_IMAGES.DEFAULT)}'" alt="${escapeHtml(item.title)}"
+                    class="w-full h-56 md:h-80 object-cover" />
+                </a>
+                <a href="${escapeAttr(item.targetUrl)}" target="_blank" rel="noopener noreferrer"
+                  class="absolute bottom-4 right-4 z-10 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-lg transition">
+                  ${escapeHtml(item.buttonText)} &rarr;
+                </a>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="min-w-full relative grid grid-cols-1 md:grid-cols-2 items-center p-5 sm:p-6 md:p-10 gap-5 sm:gap-6 bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 text-white">
+              <div class="space-y-2.5 sm:space-y-3 z-10">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 text-[11px] sm:text-xs font-bold uppercase rounded-md ${escapeAttr(item.badgeColor)}">${escapeHtml(item.badge)}</span>
+                  <span class="text-[11px] sm:text-xs text-blue-200 font-medium">${escapeHtml(CONFIG.STORE_NAME)} • ${escapeHtml(CONFIG.STORE_BRANCH)}</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold leading-tight">${escapeHtml(item.title)}</h2>
+                ${item.subtitle ? `<p class="text-xs md:text-sm text-slate-300 leading-relaxed">${escapeHtml(item.subtitle)}</p>` : ""}
+                <div class="pt-1">
+                  <a href="${escapeAttr(item.targetUrl)}" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition">
+                    <span>${escapeHtml(item.buttonText)}</span>
+                    <span>&rarr;</span>
+                  </a>
+                </div>
+              </div>
+              <div class="flex justify-center">
+                <img src="${escapeAttr(item.imageUrl)}" onerror="this.onerror=null;this.src='${escapeAttr(CONFIG.TYPE_FALLBACK_IMAGES.DEFAULT)}'" alt="${escapeHtml(item.title)}"
+                  class="h-44 sm:h-48 md:h-64 w-full object-contain rounded-xl drop-shadow-2xl" />
+              </div>
+            </div>
+          `;
+        }
+
+        let badgeHtml = `<span class="px-2.5 py-1 text-[11px] sm:text-xs font-bold uppercase rounded-md bg-amber-500 text-slate-950">BEST SELLER</span>`;
+        if (item.hasPricePromo) {
+          badgeHtml = `<span class="px-2.5 py-1 text-[11px] sm:text-xs font-bold uppercase rounded-md bg-rose-600 text-white">DISKON ${item.discountPct}%</span>`;
+        } else if (item.hasNonPricePromo) {
+          badgeHtml = `<span class="px-2.5 py-1 text-[11px] sm:text-xs font-bold uppercase rounded-md bg-blue-600 text-white">${escapeHtml(item.promoInfo)}</span>`;
+        }
+
+        return `
+          <div class="min-w-full relative grid grid-cols-1 md:grid-cols-2 items-center p-5 sm:p-6 md:p-10 gap-5 sm:gap-6 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950 text-white">
+            <div class="space-y-2.5 sm:space-y-3 z-10">
+              <div class="flex flex-wrap items-center gap-2">
+                ${badgeHtml}
+                ${item.hasPricePromo && item.hasNonPricePromo ? `<span class="px-2.5 py-1 text-[11px] sm:text-xs font-bold rounded-md bg-blue-600 text-white">${escapeHtml(item.promoInfo)}</span>` : ""}
+                <span class="text-[11px] sm:text-xs text-slate-300">${escapeHtml(item.category)}</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold leading-tight line-clamp-2">${escapeHtml(item.title)}</h2>
+              ${item.specsRaw ? `<p class="text-xs text-slate-300 line-clamp-1">${escapeHtml(item.specsRaw)}</p>` : ""}
+              <div class="flex items-baseline gap-2.5 sm:gap-3 flex-wrap">
+                <span class="text-xl sm:text-2xl md:text-3xl font-bold text-amber-400">${formatRupiah(item.finalPrice)}</span>
+                ${item.hasPricePromo ? `<span class="text-xs sm:text-sm line-through text-slate-400">${formatRupiah(item.normalPrice)}</span>` : ""}
+              </div>
+              <div class="pt-1 flex flex-wrap gap-2">
+                <button onclick="openProductModal('${escapeAttr(item.sku)}')" class="px-4 sm:px-5 py-2 sm:py-2.5 bg-white text-slate-900 font-semibold text-xs sm:text-sm rounded-xl hover:bg-blue-50 transition">
+                  Lihat Detail${item.finalPrice > CONFIG.MIN_INSTALLMENT_PRICE ? " &amp; Simulasi" : ""}
+                </button>
+                <button onclick="addToCart('${escapeAttr(item.sku)}', event)" class="px-3.5 sm:px-4 py-2 sm:py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm rounded-xl transition">
+                  + Keranjang
+                </button>
+              </div>
+            </div>
+            <div class="flex justify-center">
+              <img src="${item.bannerUrl || item.images[0]}" onerror="this.onerror=null;this.src='${escapeAttr(item.fallbackImg)}'" alt="${escapeHtml(item.title)}"
+                class="h-44 sm:h-48 md:h-64 w-full object-contain rounded-xl drop-shadow-2xl" />
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      dotsEl.innerHTML = combinedSlides.map((_, i) => `
+        <button onclick="goToSlide(${i})" aria-label="Slide ${i + 1}" class="h-2.5 rounded-full transition ${i === 0 ? 'bg-white w-6' : 'bg-white/40 w-2.5'}"></button>
+      `).join("");
+
+      setInterval(() => nextSlide(), 5000);
+    }
+
+    function updateSliderPosition() {
+      document.getElementById("heroSlider").style.transform = `translateX(-${currentSlide * 100}%)`;
+      const dots = document.getElementById("sliderDots").children;
+      Array.from(dots).forEach((dot, idx) => {
+        dot.className = `h-2.5 rounded-full transition-all ${idx === currentSlide ? 'bg-white w-6' : 'bg-white/40 w-2.5'}`;
+      });
+    }
+
+    function nextSlide() { if (slideCount) { currentSlide = (currentSlide + 1) % slideCount; updateSliderPosition(); } }
+    function prevSlide() { if (slideCount) { currentSlide = (currentSlide - 1 + slideCount) % slideCount; updateSliderPosition(); } }
+    function goToSlide(idx) { currentSlide = idx; updateSliderPosition(); }
+
+    // 2. BARU SAJA DILIHAT PEMBELI LAIN
+    function initMostViewed() {
+      const topViewed = [...allProducts].sort((a, b) => b.views - a.views).slice(0, 6);
+      if (topViewed.length === 0) return;
+
+      document.getElementById("mostViewedSection").classList.remove("hidden");
+      document.getElementById("mostViewedContainer").innerHTML = topViewed.map((item, i) => `
+        <div onclick="openProductModal('${escapeAttr(item.sku)}')"
+          class="min-w-[225px] max-w-[225px] sm:min-w-[235px] sm:max-w-[235px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 sm:p-3 flex items-center gap-2.5 sm:gap-3 cursor-pointer hover:border-blue-400 dark:hover:border-blue-600 hover:shadow-md transition">
+          <img src="${item.images[0]}" onerror="this.onerror=null;this.src='${escapeAttr(item.fallbackImg)}'" alt="${escapeHtml(item.title)}" class="w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-lg bg-slate-50 dark:bg-slate-800 flex-shrink-0" />
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/70 px-1.5 py-0.5 rounded mb-1">
+              👁️ Dilihat ${item.views}x ${i === 0 ? '• Baru saja' : ''}
+            </span>
+            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(item.title)}</h4>
+            <p class="text-xs font-bold text-blue-600 dark:text-blue-400 mt-0.5">${formatRupiah(item.finalPrice)}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 3. MENU DROPDOWN FILTER TIPE PRODUK & MEREK
+    function initCategories() {
+      const categories = ["SEMUA", ...new Set(allProducts.map(p => p.category).filter(Boolean))];
+      const typeSelect = document.getElementById("typeFilter");
+      typeSelect.innerHTML = categories.map(cat => {
+        const count = cat === "SEMUA"
+          ? allProducts.length
+          : allProducts.filter(p => p.category === cat).length;
+        const label = cat === "SEMUA" ? `Semua Tipe Produk (${count})` : `${cat} (${count})`;
+        return `<option value="${escapeHtml(cat)}">${escapeHtml(label)}</option>`;
+      }).join("");
+      typeSelect.value = categories.includes(activeCategory) ? activeCategory : "SEMUA";
+    }
+
+    function initBrandOptions() {
+      const select = document.getElementById("brandFilter");
+      const currentVal = select.value;
+
+      const optionsHtml = [`<option value="ALL">Semua Merek (${allProducts.length})</option>`];
+      CONFIG.SUPPORTED_BRANDS.forEach(brand => {
+        const count = allProducts.filter(p => p.brand === brand).length;
+        const suffix = count > 0 ? ` (${count})` : "";
+        optionsHtml.push(`<option value="${brand}">${brand}${suffix}</option>`);
+      });
+
+      select.innerHTML = optionsHtml.join("");
+      if (CONFIG.SUPPORTED_BRANDS.includes(currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat || "SEMUA";
+      const typeSelect = document.getElementById("typeFilter");
+      if (typeSelect) typeSelect.value = activeCategory;
+      renderProducts();
+    }
+
+    function resetAllFilters() {
+      activeCategory = "SEMUA";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("typeFilter").value = "SEMUA";
+      document.getElementById("brandFilter").value = "ALL";
+      document.getElementById("priceRangeFilter").value = "all";
+      document.getElementById("promoOnlyFilter").checked = false;
+      document.getElementById("sortSelect").value = "default";
+      renderProducts();
+    }
+
+    // 4. GRID PRODUK UTAMA (TAMPILAN MOBILE RAPI 2 BARIS ANTI-TERPOTONG)
+    function renderProducts() {
+      const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+      const selectedBrand = document.getElementById("brandFilter").value;
+      const priceRange = document.getElementById("priceRangeFilter").value;
+      const promoOnly = document.getElementById("promoOnlyFilter").checked;
+      const sortBy = document.getElementById("sortSelect").value;
+
+      const hasActiveFilter =
+        activeCategory !== "SEMUA" ||
+        selectedBrand !== "ALL" ||
+        priceRange !== "all" ||
+        promoOnly ||
+        keyword !== "";
+      document.getElementById("resetFilterBtn").classList.toggle("hidden", !hasActiveFilter);
+
+      const filtered = allProducts.filter(p => {
+        const matchCat = activeCategory === "SEMUA" || p.category === activeCategory;
+        const matchBrand = selectedBrand === "ALL" || p.brand === selectedBrand;
+        const matchSearch = p.title.toLowerCase().includes(keyword) ||
+          p.sku.toLowerCase().includes(keyword) ||
+          p.category.toLowerCase().includes(keyword) ||
+          p.brand.toLowerCase().includes(keyword) ||
+          p.promoInfo.toLowerCase().includes(keyword) ||
+          p.specsRaw.toLowerCase().includes(keyword);
+        const matchPromo = !promoOnly || p.hasPricePromo;
+
+        let matchPrice = true;
+        if (priceRange === "installment_eligible") {
+          matchPrice = p.finalPrice > CONFIG.MIN_INSTALLMENT_PRICE;
+        } else if (priceRange === "under_5m") {
+          matchPrice = p.finalPrice < 5000000;
+        } else if (priceRange === "5m_10m") {
+          matchPrice = p.finalPrice >= 5000000 && p.finalPrice <= 10000000;
+        } else if (priceRange === "above_10m") {
+          matchPrice = p.finalPrice > 10000000;
+        }
+
+        return matchCat && matchBrand && matchSearch && matchPromo && matchPrice;
+      });
+
+      if (sortBy === "price_asc") {
+        filtered.sort((a, b) => a.finalPrice - b.finalPrice);
+      } else if (sortBy === "price_desc") {
+        filtered.sort((a, b) => b.finalPrice - a.finalPrice);
+      } else if (sortBy === "views_desc") {
+        filtered.sort((a, b) => b.views - a.views);
+      }
+
+      document.getElementById("productCount").textContent = filtered.length;
+      const grid = document.getElementById("productGrid");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 space-y-2">
+          <p>Produk tidak ditemukan sesuai filter yang dipilih.</p>
+          <button type="button" onclick="resetAllFilters()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition">Tampilkan Semua Produk</button>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const stockBadge = item.stock <= 3
+          ? `<span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400">Sisa ${item.stock} unit</span>`
+          : `<span class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Stok: ${item.stock} unit</span>`;
+
+        const isCompared = compareSkus.includes(item.sku);
+        const hasMarketplace = item.shopeeUrl || item.tokopediaUrl;
+
+        return `
+          <div onclick="openProductModal('${escapeAttr(item.sku)}')"
+            class="group bg-white dark:bg-slate-900 rounded-2xl border ${isCompared ? 'border-blue-500 ring-2 ring-blue-500/20' : 'border-slate-200 dark:border-slate-800'} overflow-hidden hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-600 transition cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-square bg-slate-100 dark:bg-slate-800/90 p-2.5 sm:p-3 flex items-center justify-center overflow-hidden">
+                <img src="${item.images[0]}" onerror="this.onerror=null;this.src='${escapeAttr(item.fallbackImg)}'" alt="${escapeHtml(item.title)}"
+                  class="w-full h-full object-contain rounded-lg group-hover:scale-105 transition duration-300" />
+                
+                <div class="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 flex flex-col gap-1">
+                  ${item.hasPricePromo ? `<span class="bg-rose-600 text-white text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-md shadow">DISKON -${item.discountPct}%</span>` : ""}
+                  ${item.isBestSeller ? `<span class="bg-amber-400 text-slate-950 text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-md shadow">BEST SELLER</span>` : ""}
+                </div>
+
+                ${item.images.length > 1 ? `
+                  <span class="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-md shadow-xs">
+                    📷 ${item.images.length}
+                  </span>
+                ` : ""}
+
+                <span class="absolute bottom-2 right-2 bg-slate-900/75 text-white text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full backdrop-blur-sm">
+                  👁️ ${item.views}x
+                </span>
+              </div>
+
+              <div class="p-2.5 sm:p-3.5 pb-1.5 sm:pb-2 space-y-1 sm:space-y-1.5">
+                <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-slate-400">
+                  <span class="font-medium text-blue-600 dark:text-blue-400 truncate">${escapeHtml(item.category)}${item.brand !== "Lainnya" ? ` • ${escapeHtml(item.brand)}` : ""}</span>
+                  <span class="truncate max-w-[45%]">${escapeHtml(item.sku)}</span>
+                </div>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 line-clamp-2 leading-snug">${escapeHtml(item.title)}</h3>
+
+                ${item.specsRaw ? `
+                  <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">${escapeHtml(item.specsRaw)}</p>
+                ` : ""}
+
+                ${item.hasNonPricePromo ? `
+                  <div class="pt-0.5">
+                    <span class="inline-flex items-center gap-1 bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-md">
+                      💳 ${escapeHtml(item.promoInfo)}
+                    </span>
+                  </div>
+                ` : ""}
+              </div>
+            </div>
+
+            <div class="px-2.5 sm:px-3.5 pb-2.5 sm:pb-3.5 pt-1 space-y-2">
+              <div>
+                ${item.hasPricePromo ? `<p class="text-[11px] sm:text-xs text-slate-400 line-through">${formatRupiah(item.normalPrice)}</p>` : ""}
+                <p class="text-sm sm:text-base font-extrabold ${item.hasPricePromo ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white'}">${formatRupiah(item.finalPrice)}</p>
+              </div>
+
+              ${hasMarketplace ? `
+                <div class="space-y-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    ${item.shopeeUrl ? `
+                      <a href="${escapeAttr(item.shopeeUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        title="${item.hasSpecificShopee ? 'Buka produk di Shopee' : 'Kunjungi toko resmi di Shopee'}"
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-orange-50 dark:bg-orange-950/70 text-orange-600 dark:text-orange-300 border border-orange-200 dark:border-orange-800 hover:bg-orange-100 transition">
+                        Shopee &#8599;
+                      </a>
+                    ` : ""}
+                    ${item.tokopediaUrl ? `
+                      <a href="${escapeAttr(item.tokopediaUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        title="${item.hasSpecificTokopedia ? 'Buka produk di Tokopedia' : 'Kunjungi toko resmi di Tokopedia'}"
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-green-50 dark:bg-green-950/70 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800 hover:bg-green-100 transition">
+                        Tokopedia &#8599;
+                      </a>
+                    ` : ""}
+                  </div>
+                  <p class="text-[9px] sm:text-[10px] text-amber-700 dark:text-amber-300/90 leading-tight">
+                    *Klaim garansi pembelian online hanya via e-commerce (bukan offline toko).
+                  </p>
+                </div>
+              ` : ""}
+
+              <!-- BAGIAN STOK & TOMBOL AKSI (2 BARIS RAPI AGAR TIDAK TERPOTONG DI LAYAR HP) -->
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  ${stockBadge}
+                  <span class="text-[10px] text-slate-400 dark:text-slate-500">Tap untuk detail</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 w-full">
+                  <button type="button" onclick="toggleCompare('${escapeAttr(item.sku)}', event)" title="Bandingkan Produk"
+                    class="w-full py-1.5 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold border text-center truncate transition ${
+                      isCompared
+                        ? 'bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-950 border-slate-900 dark:border-amber-400'
+                        : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100'
+                    }">
+                    ${isCompared ? '✓ Banding' : 'Bandingkan'}
+                  </button>
+                  <button type="button" onclick="addToCart('${escapeAttr(item.sku)}', event)"
+                    class="w-full py-1.5 px-1.5 rounded-lg text-[10px] sm:text-[11px] font-bold bg-blue-600 hover:bg-blue-700 text-white text-center truncate transition">
+                    + Keranjang
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 5. MODAL DETAIL, GALERI MULTI-FOTO, SPESIFIKASI, CICILAN & MARKETPLACE
+    function selectModalGalleryImage(index) {
+      if (!selectedModalItem) return;
+      const imgs = selectedModalItem.images;
+      const modalImgEl = document.getElementById("modalImg");
+      modalImgEl.onerror = function () {
+        this.onerror = null;
+        this.src = selectedModalItem.fallbackImg;
+      };
+      modalImgEl.src = imgs[index] || selectedModalItem.fallbackImg;
+
+      const thumbsEl = document.getElementById("modalGalleryThumbs");
+      Array.from(thumbsEl.children).forEach((btn, idx) => {
+        btn.className = `w-12 h-12 rounded-lg border-2 p-0.5 bg-white overflow-hidden flex-shrink-0 transition ${
+          idx === index ? 'border-blue-600 ring-2 ring-blue-600/30' : 'border-slate-300 dark:border-slate-600 opacity-70 hover:opacity-100'
+        }`;
+      });
+    }
+
+    function openProductModal(sku) {
+      const item = allProducts.find(p => p.sku === sku);
+      if (!item) return;
+
+      selectedModalItem = item;
+      dpAmount = 0;
+      item.views += 1;
+
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("sku", item.sku);
+        window.history.replaceState({}, "", url);
+      } catch (e) {}
+
+      if (CONFIG.VIEW_TRACKER_WEBHOOK) {
+        fetch(`${CONFIG.VIEW_TRACKER_WEBHOOK}?action=trackView&sku=${encodeURIComponent(item.sku)}`, { mode: "no-cors" }).catch(() => {});
+      }
+
+      const modalImgEl = document.getElementById("modalImg");
+      modalImgEl.onerror = function () {
+        this.onerror = null;
+        this.src = item.fallbackImg;
+      };
+      modalImgEl.src = item.images[0];
+
+      const thumbsEl = document.getElementById("modalGalleryThumbs");
+      if (item.images.length > 1) {
+        thumbsEl.classList.remove("hidden");
+        thumbsEl.innerHTML = item.images.map((imgUrl, idx) => `
+          <button type="button" onclick="selectModalGalleryImage(${idx})"
+            class="w-12 h-12 rounded-lg border-2 p-0.5 bg-white overflow-hidden flex-shrink-0 transition ${
+              idx === 0 ? 'border-blue-600 ring-2 ring-blue-600/30' : 'border-slate-300 dark:border-slate-600 opacity-70 hover:opacity-100'
+            }">
+            <img src="${imgUrl}" onerror="this.onerror=null;this.src='${escapeAttr(item.fallbackImg)}'" alt="Foto ${idx + 1}" class="w-full h-full object-contain" />
+          </button>
+        `).join("");
+      } else {
+        thumbsEl.classList.add("hidden");
+        thumbsEl.innerHTML = "";
+      }
+
+      document.getElementById("modalCategory").textContent = item.brand !== "Lainnya"
+        ? `${item.category} • ${item.brand}`
+        : item.category;
+      document.getElementById("modalSku").textContent = `SKU: ${item.sku}`;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalViews").textContent = `👁️ Sudah dilihat ${item.views} kali`;
+      document.getElementById("modalStock").textContent = `Tersedia: ${item.stock} unit`;
+      document.getElementById("modalCopyLinkText").textContent = "Salin Link";
+      updateModalCompareButton();
+
+      document.getElementById("modalPriceBox").innerHTML = item.hasPricePromo
+        ? `<div class="flex items-baseline gap-2 flex-wrap">
+             <span class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">${formatRupiah(item.finalPrice)}</span>
+             <span class="text-sm text-slate-400 line-through">${formatRupiah(item.normalPrice)}</span>
+             <span class="text-xs font-bold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 px-2 py-0.5 rounded">Hemat ${item.discountPct}%</span>
+           </div>`
+        : `<span class="text-2xl font-extrabold text-slate-900 dark:text-white">${formatRupiah(item.finalPrice)}</span>`;
+
+      const specsBox = document.getElementById("modalSpecsBox");
+      const specsList = document.getElementById("modalSpecsList");
+      if (item.specLines.length > 0) {
+        specsBox.classList.remove("hidden");
+        specsList.innerHTML = item.specLines.map(line => `<li>${escapeHtml(line)}</li>`).join("");
+      } else {
+        specsBox.classList.add("hidden");
+        specsList.innerHTML = "";
+      }
+
+      const promoBanner = document.getElementById("modalPromoBanner");
+      if (item.hasNonPricePromo || item.promoDetail) {
+        promoBanner.classList.remove("hidden");
+        document.getElementById("modalPromoBadge").textContent = item.promoInfo || "PROMO SPESIAL";
+        document.getElementById("modalPromoDetail").textContent = item.promoDetail || `Tersedia program ${item.promoInfo} untuk produk ini.`;
+      } else {
+        promoBanner.classList.add("hidden");
+      }
+
+      // Render Tombol Shopee & Tokopedia (Produk Spesifik atau Profil Toko) + Ketentuan Garansi Online
+      const marketplaceBox = document.getElementById("modalMarketplaceBox");
+      const marketplaceHint = document.getElementById("modalMarketplaceHint");
+      const marketplaceBtns = document.getElementById("modalMarketplaceButtons");
+      const mpLinks = [];
+
+      if (item.shopeeUrl) {
+        const shopeeLabel = item.hasSpecificShopee ? "Beli di Shopee" : "Cek di Shopee";
+        mpLinks.push(`
+          <a href="${escapeAttr(item.shopeeUrl)}" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 bg-[#EE4D2D] hover:bg-[#d73211] text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow-xs transition">
+            <span>${shopeeLabel}</span>
+            <span>&#8599;</span>
+          </a>
+        `);
+      }
+      if (item.tokopediaUrl) {
+        const tokpedLabel = item.hasSpecificTokopedia ? "Beli di Tokopedia" : "Cek di Tokopedia";
+        mpLinks.push(`
+          <a href="${escapeAttr(item.tokopediaUrl)}" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 bg-[#03AC0E] hover:bg-[#028f0c] text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow-xs transition">
+            <span>${tokpedLabel}</span>
+            <span>&#8599;</span>
+          </a>
+        `);
+      }
+
+      if (mpLinks.length > 0) {
+        marketplaceBox.classList.remove("hidden");
+        const isAllFallback = !item.hasSpecificShopee && !item.hasSpecificTokopedia;
+        marketplaceHint.textContent = isAllFallback
+          ? "Atau kunjungi Official Store online kami:"
+          : "Atau checkout online via Official Store kami:";
+        marketplaceBtns.className = mpLinks.length === 1 ? "grid grid-cols-1 gap-2" : "grid grid-cols-2 gap-2";
+        marketplaceBtns.innerHTML = mpLinks.join("");
+      } else {
+        marketplaceBox.classList.add("hidden");
+        marketplaceBtns.innerHTML = "";
+      }
+
+      const calcBox = document.getElementById("installmentCalcBox");
+      const nonInstallmentNotice = document.getElementById("nonInstallmentNotice");
+
+      // Syarat wajib: Harga produk harus DI ATAS Rp 1.000.000 baru bisa simulasi cicilan
+      if (item.finalPrice > CONFIG.MIN_INSTALLMENT_PRICE) {
+        isInstallmentActive = true;
+        calcBox.classList.remove("hidden");
+        nonInstallmentNotice.classList.add("hidden");
+        document.getElementById("dpNominalInput").value = "";
+
+        const combinedPromoText = (item.promoInfo + " " + item.promoDetail).toLowerCase();
+        if (combinedPromoText.includes("kredivo")) {
+          selectedLeasingKey = "kredivo";
+        } else if (combinedPromoText.includes("home credit") || combinedPromoText.includes("hci")) {
+          selectedLeasingKey = "hci";
+        } else if (combinedPromoText.includes("debit")) {
+          selectedLeasingKey = "debit";
+        } else {
+          selectedLeasingKey = "indodana";
+        }
+
+        selectLeasing(selectedLeasingKey);
+      } else {
+        isInstallmentActive = false;
+        calcBox.classList.add("hidden");
+        nonInstallmentNotice.classList.remove("hidden");
+        updateWaLink();
+      }
+
+      document.getElementById("productModal").classList.remove("hidden");
+    }
+
+    function getPartnerBasePrice(item, scheme) {
+      if (!item || !scheme) return 0;
+      return Math.round(item.finalPrice * (1 + scheme.markupPct / 100));
+    }
+
+    function selectDpPct(pct) {
+      if (!selectedModalItem) return;
+      const scheme = CONFIG.LEASING_SCHEMES[selectedLeasingKey];
+      const partnerPrice = getPartnerBasePrice(selectedModalItem, scheme);
+
+      dpAmount = Math.round(partnerPrice * (pct / 100));
+      const inputEl = document.getElementById("dpNominalInput");
+      inputEl.value = dpAmount > 0 ? dpAmount.toLocaleString("id-ID") : "";
+
+      renderDpPresets();
+      renderInstallmentResult();
+    }
+
+    function handleDpInput(el) {
+      if (!selectedModalItem) return;
+      const scheme = CONFIG.LEASING_SCHEMES[selectedLeasingKey];
+      const partnerPrice = getPartnerBasePrice(selectedModalItem, scheme);
+
+      let raw = parseNumber(el.value);
+      if (raw > partnerPrice) raw = partnerPrice;
+      dpAmount = raw;
+      el.value = dpAmount > 0 ? dpAmount.toLocaleString("id-ID") : "";
+
+      renderDpPresets();
+      renderInstallmentResult();
+    }
+
+    function renderDpPresets() {
+      if (!selectedModalItem) return;
+      const scheme = CONFIG.LEASING_SCHEMES[selectedLeasingKey];
+      const partnerPrice = getPartnerBasePrice(selectedModalItem, scheme);
+
+      const container = document.getElementById("dpPresetButtons");
+      container.innerHTML = CONFIG.DP_PRESETS.map(pct => {
+        const presetVal = Math.round(partnerPrice * (pct / 100));
+        const isActive = dpAmount === presetVal;
+        return `
+          <button type="button" onclick="selectDpPct(${pct})"
+            class="px-2 py-0.5 text-[10px] font-bold rounded border transition ${
+              isActive
+                ? "bg-blue-600 text-white border-blue-600"
+                : "bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 border-blue-300 dark:border-slate-600 hover:bg-blue-50 dark:hover:bg-slate-800"
+            }">
+            ${pct}%
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectLeasing(key) {
+      selectedLeasingKey = key;
+      const scheme = CONFIG.LEASING_SCHEMES[key];
+      if (!scheme) return;
+
+      const tabsEl = document.getElementById("leasingTabs");
+      tabsEl.innerHTML = Object.entries(CONFIG.LEASING_SCHEMES).map(([k, val]) => `
+        <button type="button" onclick="selectLeasing('${k}')"
+          class="px-2 py-1.5 rounded-lg border text-center transition flex flex-col items-center justify-center ${
+            k === key
+              ? "bg-blue-600 text-white border-blue-600 shadow-sm"
+              : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-blue-200 dark:border-slate-700 hover:bg-blue-100/60 dark:hover:bg-slate-800"
+          }">
+          <span class="text-[11px] font-bold leading-tight">${val.name}</span>
+          <span class="text-[9px] ${k === key ? 'text-blue-100' : 'text-slate-400'}">${val.markupLabel}</span>
+        </button>
+      `).join("");
+
+      const dpSection = document.getElementById("dpSection");
+      const tenorSection = document.getElementById("tenorSection");
+
+      if (scheme.isDebit) {
+        dpSection.classList.add("hidden");
+        tenorSection.classList.add("hidden");
+        selectedTenor = 1;
+      } else {
+        dpSection.classList.remove("hidden");
+        tenorSection.classList.remove("hidden");
+        if (!scheme.tenors.includes(selectedTenor)) {
+          selectedTenor = scheme.tenors[scheme.tenors.length - 1];
+        }
+        renderDpPresets();
+        renderTenorButtons();
+      }
+
+      renderInstallmentResult();
+    }
+
+    function selectTenor(months) {
+      selectedTenor = months;
+      renderTenorButtons();
+      renderInstallmentResult();
+    }
+
+    function renderTenorButtons() {
+      const scheme = CONFIG.LEASING_SCHEMES[selectedLeasingKey];
+      const tenorEl = document.getElementById("tenorButtons");
+      tenorEl.innerHTML = scheme.tenors.map(m => `
+        <button type="button" onclick="selectTenor(${m})"
+          class="px-2.5 py-1 text-[11px] font-bold rounded-md border transition ${
+            m === selectedTenor
+              ? "bg-slate-900 dark:bg-blue-600 text-white border-slate-900 dark:border-blue-600"
+              : "bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 border-blue-300 dark:border-slate-600 hover:bg-blue-50 dark:hover:bg-slate-800"
+          }">
+          ${m}x
+        </button>
+      `).join("");
+    }
+
+    function calculateInstallment() {
+      if (!selectedModalItem || !isInstallmentActive) return null;
+      const scheme = CONFIG.LEASING_SCHEMES[selectedLeasingKey];
+      const basePrice = selectedModalItem.finalPrice;
+      const partnerPrice = getPartnerBasePrice(selectedModalItem, scheme);
+      const markupNominal = partnerPrice - basePrice;
+
+      if (scheme.isDebit) {
+        return {
+          isDebit: true,
+          schemeName: scheme.name,
+          markupPct: scheme.markupPct,
+          basePrice,
+          partnerPrice,
+          markupNominal,
+          months: 1,
+          dp: 0,
+          principal: partnerPrice,
+          monthlyRate: 0,
+          adminFee: 0,
+          monthlyInstallment: partnerPrice
+        };
+      }
+
+      const safeDp = Math.min(Math.max(0, dpAmount), partnerPrice);
+      const principal = Math.max(0, partnerPrice - safeDp);
+      const months = selectedTenor;
+
+      if (principal === 0) {
+        return {
+          isDebit: false,
+          schemeName: scheme.name,
+          markupPct: scheme.markupPct,
+          basePrice,
+          partnerPrice,
+          markupNominal,
+          months,
+          dp: safeDp,
+          principal: 0,
+          monthlyRate: scheme.monthlyRate,
+          adminFee: 0,
+          monthlyInstallment: 0
+        };
+      }
+
+      const totalInterest = principal * (scheme.monthlyRate / 100) * months;
+      const adminFee = Math.round(principal * (scheme.adminPct / 100)) + scheme.adminFixed;
+      const totalPayable = principal + totalInterest + adminFee;
+      const monthlyInstallment = Math.ceil(totalPayable / months / 1000) * 1000;
+
+      return {
+        isDebit: false,
+        schemeName: scheme.name,
+        markupPct: scheme.markupPct,
+        basePrice,
+        partnerPrice,
+        markupNominal,
+        months,
+        dp: safeDp,
+        principal,
+        monthlyRate: scheme.monthlyRate,
+        adminFee,
+        monthlyInstallment
+      };
+    }
+
+    function renderInstallmentResult() {
+      const calc = calculateInstallment();
+      if (!calc) return;
+
+      const labelEl = document.getElementById("installmentResultLabel");
+      const resultEl = document.getElementById("installmentResult");
+      const partnerRowEl = document.getElementById("installmentPartnerPriceRow");
+      const principalRowEl = document.getElementById("installmentPrincipalRow");
+      const breakdownEl = document.getElementById("installmentBreakdown");
+
+      if (calc.isDebit) {
+        labelEl.textContent = "Estimasi Total Debit:";
+        resultEl.textContent = `${formatRupiah(calc.partnerPrice)} (1x Gesek)`;
+        partnerRowEl.innerHTML = `
+          <span>Harga Produk: <strong>${formatRupiah(calc.basePrice)}</strong></span>
+          <span>Charge Debit (${calc.markupPct}%): <strong>+${formatRupiah(calc.markupNominal)}</strong></span>
+        `;
+        principalRowEl.innerHTML = "";
+        breakdownEl.innerHTML = `<span>Metode: <strong>Kartu Debit (EDC Toko)</strong></span>`;
+      } else {
+        labelEl.textContent = "Estimasi Cicilan:";
+        resultEl.textContent = calc.principal === 0
+          ? "Lunas (DP 100%)"
+          : `${formatRupiah(calc.monthlyInstallment)} / bln (${calc.months}x)`;
+
+        const markupInfo = calc.markupPct > 0
+          ? `Harga ${calc.schemeName} (+${calc.markupPct}%): <strong>${formatRupiah(calc.partnerPrice)}</strong>`
+          : `Harga ${calc.schemeName} (Normal): <strong>${formatRupiah(calc.partnerPrice)}</strong>`;
+
+        partnerRowEl.innerHTML = `<span>${markupInfo}</span>`;
+        principalRowEl.innerHTML = `
+          <span>DP: <strong>${calc.dp === 0 ? "Rp 0" : formatRupiah(calc.dp)}</strong></span>
+          <span>Pokok Cicilan: <strong>${formatRupiah(calc.principal)}</strong></span>
+        `;
+        breakdownEl.innerHTML = `
+          <span>Est. Bunga: <strong>${calc.monthlyRate}%/bln</strong></span>
+          <span>Est. Admin: <strong>${calc.adminFee === 0 ? "Rp 0" : formatRupiah(calc.adminFee)}</strong></span>
+        `;
+      }
+
+      updateWaLink();
+    }
+
+    function updateWaLink() {
+      if (!selectedModalItem) return;
+      const item = selectedModalItem;
+
+      let promoLines = "";
+      if (item.hasNonPricePromo) {
+        promoLines += `
+Promo: *${item.promoInfo}*`;
+      }
+
+      const calc = calculateInstallment();
+      if (calc) {
+        if (calc.isDebit) {
+          promoLines += `
+Metode Bayar: *Debit Card (+${calc.markupPct}%) — Est. ${formatRupiah(calc.partnerPrice)}*`;
+        } else {
+          const markupTag = calc.markupPct > 0 ? ` (+${calc.markupPct}%)` : " (Harga Normal)";
+          const dpText = calc.dp > 0 ? `DP ${formatRupiah(calc.dp)}` : "Tanpa DP";
+          const cicilanText = calc.principal === 0
+            ? "Lunas Tunai (DP 100%)"
+            : `${calc.months}x (est. ${formatRupiah(calc.monthlyInstallment)}/bln)`;
+          promoLines += `
+Simulasi Cicilan: *${calc.schemeName}${markupTag} - ${dpText} | ${cicilanText}*`;
+        }
+        promoLines += `
+_(Catatan: Nominal di atas bersifat estimasi awal, cicilan aktual bisa lebih atau kurang mengikuti persetujuan & ketentuan partner)_`;
+      }
+
+      const waText = encodeURIComponent(
+        `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya tertarik dengan produk:
+*${item.title}*
+SKU: ${item.sku}
+Harga: ${formatRupiah(item.finalPrice)}${promoLines}
+Apakah stoknya masih tersedia?`
+      );
+      document.getElementById("modalWaBtn").href = `https://wa.me/${CONFIG.WHATSAPP_SALES}?text=${waText}`;
+    }
+
+    function closeModal() {
+      document.getElementById("productModal").classList.add("hidden");
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("sku");
+        window.history.replaceState({}, "", url);
+      } catch (e) {}
+      initMostViewed();
+      renderProducts();
+    }
+
+    // ==========================================
+    // KALKULATOR SIMULASI PC RAKITAN (SMART FILTER)
+    // ==========================================
+    function detectSocket(text) {
+      const t = String(text || "").toUpperCase();
+      if (/(LGA\s*1700|1700|I3-12|I5-12|I7-12|I9-12|I3-13|I5-13|I7-13|I9-13|I3-14|I5-14|I7-14|I9-14|G6900|G7400|H610|B660|B760|Z690|Z790)/.test(t)) return "LGA1700";
+      if (/(LGA\s*1200|1200|I3-10|I5-10|I7-10|I9-10|I3-11|I5-11|I7-11|I9-11|G5900|G6400|H410|H510|B460|B560|Z490|Z590)/.test(t)) return "LGA1200";
+      if (/(LGA\s*1151|1151|I3-8|I5-8|I7-8|I3-9|I5-9|I7-9|H310|B360|B365|Z390)/.test(t)) return "LGA1151";
+      if (/(AM5|RYZEN\s*[579]\s*[789]\d{3}|A620|B650|X670|B850|X870)/.test(t)) return "AM5";
+      if (/(AM4|RYZEN\s*[3579]\s*[12345]\d{3}|ATHLON\s*3000G|A320|A520|B450|B550|X570)/.test(t)) return "AM4";
+      return "";
+    }
+
+    function detectRamGen(text) {
+      const t = String(text || "").toUpperCase();
+      if (/DDR5/.test(t)) return "DDR5";
+      if (/DDR4/.test(t)) return "DDR4";
+      if (/DDR3/.test(t)) return "DDR3";
+      return "";
+    }
+
+    function isCpuWithoutIgpu(title) {
+      const t = String(title || "").toUpperCase();
+      if (/I[3579]-\d{4,5}K?F/.test(t)) return true;
+      if (/RYZEN\s*[3579]\s*[345]\d{3}(?!G)/.test(t)) return true;
+      return false;
+    }
+
+    function isTrayCpu(title) {
+      return /TRAY/i.test(String(title || ""));
+    }
+
+    function isKeyboardMouseCombo(title) {
+      const t = String(title || "").toLowerCase();
+      return /(combo|key\s*\+\s*mouse|keyboard\s*\+\s*mouse|keyboard\s*dan\s*mouse|mk\d{3})/i.test(t);
+    }
+
+    function getProductsByRole(role) {
+      return allProducts.filter(p => {
+        const cat = p.category.toLowerCase();
+        const title = p.title.toLowerCase();
+        const full = `${cat} ${title}`;
+
+        if (role === "cpu") return /(processor|prosessor|cpu)/.test(cat) || (/(core i[3579]|ryzen [3579]|pentium|celeron|athlon)/.test(title) && !/(laptop|pc|aio|motherboard|h610|b450|b550)/.test(full));
+        if (role === "cooler") return /(cooler|heatsink|fan processor|cpu fan|liquid cooler)/.test(full);
+        if (role === "mobo") return /(motherboard|mainboard|mobo)/.test(cat) || /(h610|b660|b760|z690|z790|h510|b560|a320|a520|b450|b550|a620|b650)/.test(title);
+        if (role === "ram") return (/(ram|memory|memori)/.test(cat) && !/(sodimm|laptop|notebook)/.test(full)) || (/(ddr4|ddr5)/.test(title) && /(8gb|16gb|32gb)/.test(title) && !/(sodimm|laptop|motherboard|vga|rtx|gtx)/.test(full));
+        if (role === "ssd") return /(ssd|nvme|storage|harddisk|hdd)/.test(cat) || (/(ssd|nvme)/.test(title) && !/(laptop|pc)/.test(cat));
+        if (role === "case") return /(casing|case pc|chasis)/.test(cat) || (/(casing|case)/.test(title) && !/(laptop|hp|phone|flashdisk)/.test(full));
+        if (role === "vga") return /(vga|gpu|graphic|kartu grafis)/.test(cat) || (/(rtx|gtx|radeon rx|gt\s*730|gt\s*1030)/.test(title) && !/(laptop|pc)/.test(cat));
+        if (role === "psu") return /(psu|power supply)/.test(cat) || /(psu|power supply)/.test(title);
+        if (role === "monitor") return /(monitor)/.test(cat) || (/(monitor)/.test(title) && !/(kabel|bracket)/.test(title));
+        if (role === "keyboard") return /(keyboard|combo)/.test(title) && !/(laptop|protector|cover)/.test(title);
+        if (role === "mouse") return /(mouse)/.test(title) && !isKeyboardMouseCombo(title) && !/(pad|mousepad)/.test(title);
+        return false;
+      });
+    }
+
+    function openPcBuilderModal() {
+      if (!allProducts.length) {
+        showToast("Data katalog sedang dimuat, silakan tunggu sebentar");
+        return;
+      }
+      populatePcBuilderOptions();
+      document.getElementById("pcBuilderModal").classList.remove("hidden");
+    }
+
+    function closePcBuilderModal() {
+      document.getElementById("pcBuilderModal").classList.add("hidden");
+    }
+
+    function resetPcBuilder() {
+      ["pcb_cpu", "pcb_cooler", "pcb_mobo", "pcb_ram", "pcb_ssd", "pcb_case", "pcb_vga", "pcb_psu", "pcb_monitor", "pcb_keyboard", "pcb_mouse"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      document.getElementById("pcb_ram_qty").value = "1";
+      document.getElementById("pcb_ssd_qty").value = "1";
+      populatePcBuilderOptions();
+      showToast("Simulasi rakitan di-reset");
+    }
+
+    function fillSelectOptions(selectId, items, placeholderText, currentVal) {
+      const el = document.getElementById(selectId);
+      if (!el) return;
+      const opts = [`<option value="">${placeholderText}</option>`];
+      items.forEach(item => {
+        opts.push(`<option value="${escapeHtml(item.sku)}">${escapeHtml(item.title)} — ${formatRupiah(item.finalPrice)} (Stok: ${item.stock})</option>`);
+      });
+      el.innerHTML = opts.join("");
+      if (currentVal && items.some(i => i.sku === currentVal)) {
+        el.value = currentVal;
+      } else {
+        el.value = "";
+      }
+    }
+
+    function populatePcBuilderOptions() {
+      const cpuSku = document.getElementById("pcb_cpu").value;
+      const coolerSku = document.getElementById("pcb_cooler").value;
+      const moboSku = document.getElementById("pcb_mobo").value;
+      const ramSku = document.getElementById("pcb_ram").value;
+      const ssdSku = document.getElementById("pcb_ssd").value;
+      const caseSku = document.getElementById("pcb_case").value;
+      const vgaSku = document.getElementById("pcb_vga").value;
+      const psuSku = document.getElementById("pcb_psu").value;
+      const monitorSku = document.getElementById("pcb_monitor").value;
+      const keyboardSku = document.getElementById("pcb_keyboard").value;
+      const mouseSku = document.getElementById("pcb_mouse").value;
+
+      // 1. CPU
+      const cpus = getProductsByRole("cpu");
+      fillSelectOptions("pcb_cpu", cpus, "-- Pilih Processor --", cpuSku);
+      const selectedCpu = cpus.find(p => p.sku === document.getElementById("pcb_cpu").value);
+
+      const cpuSocket = selectedCpu ? detectSocket(`${selectedCpu.title} ${selectedCpu.specsRaw}`) : "";
+      const cpuNoIgpu = selectedCpu ? isCpuWithoutIgpu(selectedCpu.title) : false;
+      const cpuTray = selectedCpu ? isTrayCpu(selectedCpu.title) : false;
+
+      const cpuBadge = document.getElementById("pcb_cpu_badge");
+      if (cpuSocket) {
+        cpuBadge.textContent = `Socket: ${cpuSocket}`;
+        cpuBadge.classList.remove("hidden");
+      } else {
+        cpuBadge.classList.add("hidden");
+      }
+
+      const cpuAlert = document.getElementById("pcb_cpu_alert");
+      const alerts = [];
+      if (cpuNoIgpu) alerts.push("Processor seri ini tidak memiliki grafis bawaan (iGPU). Wajib memilih VGA Tambahan & PSU terpisah.");
+      if (cpuTray) alerts.push("Processor versi Tray tidak termasuk fan bawaan. Silakan pilih CPU Cooler.");
+      if (alerts.length) {
+        cpuAlert.textContent = "⚠️ " + alerts.join(" ");
+        cpuAlert.classList.remove("hidden");
+      } else {
+        cpuAlert.classList.add("hidden");
+      }
+
+      // 1B. CPU Cooler (Tray only)
+      const coolerWrap = document.getElementById("pcb_cooler_wrap");
+      if (cpuTray) {
+        coolerWrap.classList.remove("hidden");
+        fillSelectOptions("pcb_cooler", getProductsByRole("cooler"), "-- Pilih CPU Cooler (Wajib) --", coolerSku);
+      } else {
+        coolerWrap.classList.add("hidden");
+        document.getElementById("pcb_cooler").value = "";
+      }
+
+      // 2. Motherboard (Filter sesuai Socket CPU)
+      let mobos = getProductsByRole("mobo");
+      if (cpuSocket) {
+        mobos = mobos.filter(m => {
+          const mSock = detectSocket(`${m.title} ${m.specsRaw}`);
+          return !mSock || mSock === cpuSocket;
+        });
+      }
+      const moboPlaceholder = cpuSocket
+        ? `-- Pilih Motherboard (${cpuSocket} • ${mobos.length} tersedia) --`
+        : "-- Pilih Motherboard --";
+      fillSelectOptions("pcb_mobo", mobos, moboPlaceholder, moboSku);
+      const selectedMobo = mobos.find(p => p.sku === document.getElementById("pcb_mobo").value);
+
+      const moboRamGen = selectedMobo ? detectRamGen(`${selectedMobo.title} ${selectedMobo.specsRaw}`) : "";
+      const moboBadge = document.getElementById("pcb_mobo_badge");
+      if (moboRamGen) {
+        moboBadge.textContent = `Support: ${moboRamGen}`;
+        moboBadge.classList.remove("hidden");
+      } else {
+        moboBadge.classList.add("hidden");
+      }
+
+      // 3. RAM (Filter sesuai DDR4/DDR5 Motherboard)
+      let rams = getProductsByRole("ram");
+      if (moboRamGen) {
+        rams = rams.filter(r => {
+          const rGen = detectRamGen(`${r.title} ${r.specsRaw}`);
+          return !rGen || rGen === moboRamGen;
+        });
+      }
+      const ramBadge = document.getElementById("pcb_ram_badge");
+      if (moboRamGen) {
+        ramBadge.textContent = `Filter: ${moboRamGen}`;
+        ramBadge.classList.remove("hidden");
+      } else {
+        ramBadge.classList.add("hidden");
+      }
+      const ramPlaceholder = moboRamGen
+        ? `-- Pilih RAM ${moboRamGen} (${rams.length} tersedia) --`
+        : "-- Pilih Memory RAM --";
+      fillSelectOptions("pcb_ram", rams, ramPlaceholder, ramSku);
+
+      // 4. SSD & 5. Casing
+      fillSelectOptions("pcb_ssd", getProductsByRole("ssd"), "-- Pilih SSD (NVMe / SATA) --", ssdSku);
+      fillSelectOptions("pcb_case", getProductsByRole("case"), "-- Pilih Casing PC --", caseSku);
+
+      // 6. VGA Tambahan & 7. PSU Terpisah
+      const vgas = getProductsByRole("vga");
+      const vgaReqLabel = document.getElementById("pcb_vga_req_label");
+      const vgaPlaceholder = cpuNoIgpu
+        ? "-- Wajib Pilih VGA Tambahan (CPU Tanpa iGPU) --"
+        : "-- Tanpa VGA Tambahan (Gunakan Grafis Bawaan) --";
+      vgaReqLabel.textContent = cpuNoIgpu ? "Wajib (CPU Non-iGPU)" : "Opsional (Jika iGPU)";
+      vgaReqLabel.className = cpuNoIgpu
+        ? "text-[10px] font-bold text-rose-600 dark:text-rose-400"
+        : "text-[10px] font-semibold text-slate-400";
+      fillSelectOptions("pcb_vga", vgas, vgaPlaceholder, vgaSku);
+
+      const selectedVga = vgas.find(p => p.sku === document.getElementById("pcb_vga").value);
+      const psuWrap = document.getElementById("pcb_psu_wrap");
+      if (selectedVga || cpuNoIgpu) {
+        psuWrap.classList.remove("hidden");
+        fillSelectOptions("pcb_psu", getProductsByRole("psu"), "-- Pilih Power Supply (PSU) Terpisah --", psuSku);
+      } else {
+        psuWrap.classList.add("hidden");
+        document.getElementById("pcb_psu").value = "";
+      }
+
+      // 8. Monitor, 9. Keyboard / Combo & 10. Mouse
+      fillSelectOptions("pcb_monitor", getProductsByRole("monitor"), "-- Tanpa Monitor --", monitorSku);
+      const keyboards = getProductsByRole("keyboard");
+      fillSelectOptions("pcb_keyboard", keyboards, "-- Tanpa Keyboard --", keyboardSku);
+      const selectedKeyboard = keyboards.find(p => p.sku === document.getElementById("pcb_keyboard").value);
+
+      const isCombo = selectedKeyboard ? isKeyboardMouseCombo(selectedKeyboard.title) : false;
+      const mouseWrap = document.getElementById("pcb_mouse_wrap");
+      const comboBadge = document.getElementById("pcb_combo_badge");
+
+      if (isCombo) {
+        mouseWrap.classList.add("hidden");
+        comboBadge.classList.remove("hidden");
+        document.getElementById("pcb_mouse").value = "";
+      } else {
+        mouseWrap.classList.remove("hidden");
+        comboBadge.classList.add("hidden");
+        fillSelectOptions("pcb_mouse", getProductsByRole("mouse"), "-- Tanpa Mouse --", mouseSku);
+      }
+
+      renderPcBuilderSummary();
+    }
+
+    function onPcBuilderChange(changedRole) {
+      if (changedRole === "cpu" || changedRole === "mobo" || changedRole === "vga" || changedRole === "keyboard") {
+        populatePcBuilderOptions();
+      } else {
+        renderPcBuilderSummary();
+      }
+    }
+
+    function getSelectedPcBuildItems() {
+      const slots = [
+        { label: "Processor", id: "pcb_cpu", qty: 1 },
+        { label: "CPU Cooler", id: "pcb_cooler", qty: 1 },
+        { label: "Motherboard", id: "pcb_mobo", qty: 1 },
+        { label: "RAM", id: "pcb_ram", qty: parseInt(document.getElementById("pcb_ram_qty").value, 10) || 1 },
+        { label: "SSD", id: "pcb_ssd", qty: parseInt(document.getElementById("pcb_ssd_qty").value, 10) || 1 },
+        { label: "Casing", id: "pcb_case", qty: 1 },
+        { label: "VGA", id: "pcb_vga", qty: 1 },
+        { label: "Power Supply", id: "pcb_psu", qty: 1 },
+        { label: "Monitor", id: "pcb_monitor", qty: 1 },
+        { label: "Keyboard", id: "pcb_keyboard", qty: 1 },
+        { label: "Mouse", id: "pcb_mouse", qty: 1 }
+      ];
+
+      const picked = [];
+      slots.forEach(s => {
+        const el = document.getElementById(s.id);
+        if (!el || !el.value) return;
+        const product = allProducts.find(p => p.sku === el.value);
+        if (product) {
+          const safeQty = Math.min(s.qty, product.stock);
+          picked.push({
+            roleLabel: s.label,
+            product,
+            qty: safeQty,
+            subtotal: product.finalPrice * safeQty
+          });
+        }
+      });
+      return picked;
+    }
+
+    function renderPcBuilderSummary() {
+      const items = getSelectedPcBuildItems();
+      const total = items.reduce((sum, i) => sum + i.subtotal, 0);
+      const totalUnits = items.reduce((sum, i) => sum + i.qty, 0);
+
+      document.getElementById("pcb_item_count").textContent = totalUnits;
+      document.getElementById("pcb_grand_total").textContent = formatRupiah(total);
+
+      const listEl = document.getElementById("pcb_selected_list");
+      const statusEl = document.getElementById("pcb_compat_status");
+      const instHint = document.getElementById("pcb_installment_hint");
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="italic text-slate-400">Belum ada komponen yang dipilih.</p>`;
+        statusEl.textContent = "Pilih komponen utama";
+        statusEl.className = "text-[11px] font-semibold text-slate-400";
+        instHint.classList.add("hidden");
+        return;
+      }
+
+      listEl.innerHTML = items.map(i => `
+        <div class="flex items-start justify-between gap-2">
+          <span class="truncate">• <strong>${i.roleLabel}:</strong> ${escapeHtml(i.product.title)} ${i.qty > 1 ? `<strong>(${i.qty}x)</strong>` : ""}</span>
+          <span class="font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap">${formatRupiah(i.subtotal)}</span>
+        </div>
+      `).join("");
+
+      const cpu = items.find(i => i.roleLabel === "Processor")?.product;
+      const hasMobo = items.some(i => i.roleLabel === "Motherboard");
+      const hasRam = items.some(i => i.roleLabel === "RAM");
+      const hasSsd = items.some(i => i.roleLabel === "SSD");
+      const hasCase = items.some(i => i.roleLabel === "Casing");
+      const hasVga = items.some(i => i.roleLabel === "VGA");
+      const hasPsu = items.some(i => i.roleLabel === "Power Supply");
+      const hasCooler = items.some(i => i.roleLabel === "CPU Cooler");
+
+      const missing = [];
+      if (!cpu) missing.push("Processor");
+      if (!hasMobo) missing.push("Motherboard");
+      if (!hasRam) missing.push("RAM");
+      if (!hasSsd) missing.push("SSD");
+      if (!hasCase) missing.push("Casing");
+      if (cpu && isTrayCpu(cpu.title) && !hasCooler) missing.push("CPU Cooler");
+      if (cpu && isCpuWithoutIgpu(cpu.title) && !hasVga) missing.push("VGA Tambahan");
+      if (hasVga && !hasPsu) missing.push("PSU Terpisah");
+
+      if (missing.length > 0) {
+        statusEl.textContent = `Kurang: ${missing.join(", ")}`;
+        statusEl.className = "text-[11px] font-bold text-amber-600 dark:text-amber-400";
+      } else {
+        statusEl.textContent = "✓ Kompatibel & Siap Rakit";
+        statusEl.className = "text-[11px] font-bold text-emerald-600 dark:text-emerald-400";
+      }
+
+      if (total > CONFIG.MIN_INSTALLMENT_PRICE) {
+        const s = CONFIG.LEASING_SCHEMES.indodana;
+        const pPrice = Math.round(total * (1 + s.markupPct / 100));
+        const totalPay = pPrice + (pPrice * (s.monthlyRate / 100) * 12) + Math.round(pPrice * (s.adminPct / 100));
+        const est12x = Math.ceil(totalPay / 12 / 1000) * 1000;
+        instHint.textContent = `💳 Estimasi Cicilan 12x (Indodana, Tanpa DP): ~${formatRupiah(est12x)} / bulan`;
+        instHint.classList.remove("hidden");
+      } else {
+        instHint.classList.add("hidden");
+      }
+    }
+
+    function addPcBuildToCart() {
+      const items = getSelectedPcBuildItems();
+      if (!items.length) {
+        showToast("Pilih minimal 1 komponen terlebih dahulu");
+        return;
+      }
+
+      items.forEach(({ product, qty }) => {
+        const existing = cart.find(c => c.sku === product.sku);
+        if (existing) {
+          existing.qty = Math.min(product.stock, existing.qty + qty);
+        } else {
+          cart.push({ sku: product.sku, qty });
+        }
+      });
+
+      saveCart();
+      renderCart();
+      closePcBuilderModal();
+      openCartDrawer();
+      showToast(`${items.length} komponen rakitan masuk ke keranjang`);
+    }
+
+    function sendPcBuildToWa() {
+      const items = getSelectedPcBuildItems();
+      if (!items.length) {
+        showToast("Pilih komponen rakitan terlebih dahulu");
+        return;
+      }
+
+      let grandTotal = 0;
+      const lines = items.map((item, idx) => {
+        grandTotal += item.subtotal;
+        return `${idx + 1}. *[${item.roleLabel}]* ${item.product.title}
+   SKU: ${item.product.sku} | ${item.qty}x @ ${formatRupiah(item.product.finalPrice)} = *${formatRupiah(item.subtotal)}*`;
+      });
+
+      let msg = `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya ingin konsultasi & pesan *Simulasi PC Rakitan* berikut:
+
+`;
+      msg += lines.join("
+
+");
+      msg += `
+
+*Total Estimasi Rakitan:* ${formatRupiah(grandTotal)}`;
+      msg += `
+
+Apakah semua komponen di atas ready stok dan siap dirakit?`;
+
+      window.open(`https://wa.me/${CONFIG.WHATSAPP_SALES}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    // Tutup modal/drawer/compare dengan tombol Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!document.getElementById("productModal").classList.contains("hidden")) closeModal();
+        if (!document.getElementById("cartDrawer").classList.contains("hidden")) closeCartDrawer();
+        if (!document.getElementById("compareModal").classList.contains("hidden")) closeCompareModal();
+        if (!document.getElementById("pcBuilderModal").classList.contains("hidden")) closePcBuilderModal();
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+    document.getElementById("typeFilter").addEventListener("change", function () {
+      setCategory(this.value);
+    });
+    document.getElementById("brandFilter").addEventListener("change", renderProducts);
+    document.getElementById("priceRangeFilter").addEventListener("change", renderProducts);
+    document.getElementById("promoOnlyFilter").addEventListener("change", renderProducts);
+    document.getElementById("sortSelect").addEventListener("change", renderProducts);
+
+    renderCart();
+    loadCatalog();
+    //]]>
+  </script>
+</body>
+</html>
