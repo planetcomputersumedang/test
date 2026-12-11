@@ -729,7 +729,7 @@
     }
     updateStoreOpenStatus();
 
-    const escapeAttr = (str) => String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
+    const escapeAttr = (str) => String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     const escapeHtml = (str) => String(str || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -759,12 +759,16 @@
 
     function detectBrand(title) {
       const t = String(title || "").toLowerCase();
-      if (/(asus|rog|tuf|vivobook|zenbook|expertbook)/.test(t)) return "ASUS";
-      if (/(lenovo|thinkpad|ideapad|legion|loq|yoga)/.test(t)) return "Lenovo";
-      if (/(acer|aspire|nitro|predator|swift|extensa|travelmate)/.test(t)) return "Acer";
-      if (/(hp|hewlett|pavilion|victus|omen|elitebook|probook|envy)/.test(t)) return "HP";
-      if (/(axioo|pongo|mybook|hype)/.test(t)) return "Axioo";
-      if (/(msi|katana|cyborg|thin|stealth|raider|modern|prestige)/.test(t)) return "MSI";
+      for (const brand of CONFIG.SUPPORTED_BRANDS) {
+        const escaped = brand.toLowerCase().replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
+        if (new RegExp(`\\b${escaped}\\b`, "i").test(t)) return brand;
+      }
+      if (/\b(rog|tuf|vivobook|zenbook|expertbook)\b/.test(t)) return "ASUS";
+      if (/\b(thinkpad|ideapad|legion|loq|yoga)\b/.test(t)) return "Lenovo";
+      if (/\b(aspire|nitro|predator|swift|extensa|travelmate)\b/.test(t)) return "Acer";
+      if (/\b(hewlett|pavilion|victus|omen|elitebook|probook|envy)\b/.test(t)) return "HP";
+      if (/\b(pongo|mybook|hype)\b/.test(t)) return "Axioo";
+      if (/\b(katana|cyborg|thin|stealth|raider|modern|prestige)\b/.test(t)) return "MSI";
       return "Lainnya";
     }
 
@@ -773,19 +777,19 @@
       if (cleaned) return cleaned;
 
       const t = String(title || "").toLowerCase();
-      if (/(laptop|notebook|macbook|vivobook|zenbook|expertbook|thinkpad|ideapad|legion|loq|yoga|aspire|nitro|predator|swift|extensa|travelmate|pavilion|victus|omen|elitebook|probook|pongo|mybook|hype|katana|cyborg|modern|prestige|rog|tuf)/.test(t)) {
+      if (/\b(laptop|notebook|macbook|vivobook|zenbook|expertbook|thinkpad|ideapad|legion|loq|yoga|aspire|nitro|predator|swift|extensa|travelmate|pavilion|victus|omen|elitebook|probook|pongo|mybook|hype|katana|cyborg|modern|prestige|rog|tuf)\b/.test(t)) {
         return "Laptop";
       }
-      if (/(printer|epson|canon|brother|pixma|laserjet|inkjet|tinta|cartridge|toner)/.test(t)) {
+      if (/\b(printer|epson|canon|brother|pixma|laserjet|inkjet|tinta|cartridge|toner)\b/.test(t)) {
         return "Printer";
       }
-      if (/(monitor|led monitor|ips monitor|gaming monitor)/.test(t)) {
+      if (/\b(monitor|led monitor|ips monitor|gaming monitor)\b/.test(t)) {
         return "Monitor";
       }
-      if (/(pc|desktop|all in one|aio|mini pc|cpu|rakitan)/.test(t)) {
+      if (/\b(pc|desktop|all in one|aio|mini pc|cpu|rakitan)\b/.test(t)) {
         return "PC & AIO";
       }
-      if (/(mouse|keyboard|headset|earphone|tas|ransel|backpack|flashdisk|ssd|ram|sodimm|charger|adaptor|adapter|cooling pad|webcam|router|kabel|hub)/.test(t)) {
+      if (/\b(mouse|keyboard|headset|earphone|tas|ransel|backpack|flashdisk|ssd|ram|sodimm|charger|adaptor|adapter|cooling pad|webcam|router|kabel|hub)\b/.test(t)) {
         return "Aksesoris";
       }
       return "Lainnya";
@@ -813,8 +817,7 @@
 
     function parseImages(rawImg, fallbackImg) {
       const list = String(rawImg || "")
-        .split(/[
-,|]+/)
+        .split(/[\r\n,|]+/)
         .map(u => u.trim())
         .filter(u => u.startsWith("http"));
       return list.length > 0 ? list : [fallbackImg || CONFIG.TYPE_FALLBACK_IMAGES.DEFAULT];
@@ -822,8 +825,7 @@
 
     function parseSpecLines(rawSpecs) {
       return String(rawSpecs || "")
-        .split(/[
-|;]+/)
+        .split(/[\r\n|;]+/)
         .map(s => s.trim())
         .filter(Boolean);
     }
