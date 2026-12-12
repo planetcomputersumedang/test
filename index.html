@@ -768,7 +768,7 @@
     }
     updateStoreOpenStatus();
 
-    const escapeAttr = (str) => String(str || "").replace(/\/g, "\\").replace(/'/g, "\'");
+    const escapeAttr = (str) => String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     const escapeHtml = (str) => String(str || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -799,15 +799,15 @@
     function detectBrand(title) {
       const t = String(title || "").toLowerCase();
       for (const brand of CONFIG.SUPPORTED_BRANDS) {
-        const escaped = brand.toLowerCase().replace(/[-\/\^$*+?.()|[\]{}]/g, "\$&");
-        if (new RegExp(`\b${escaped}\b`, "i").test(t)) return brand;
+        const escaped = brand.toLowerCase().replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&");
+        if (new RegExp("\\b" + escaped + "\\b", "i").test(t)) return brand;
       }
-      if (/(rog|tuf|vivobook|zenbook|expertbook)/.test(t)) return "ASUS";
-      if (/(thinkpad|ideapad|legion|loq|yoga)/.test(t)) return "Lenovo";
-      if (/(aspire|nitro|predator|swift|extensa|travelmate)/.test(t)) return "Acer";
-      if (/(hewlett|pavilion|victus|omen|elitebook|probook|envy)/.test(t)) return "HP";
-      if (/(pongo|mybook|hype)/.test(t)) return "Axioo";
-      if (/(katana|cyborg|thin|stealth|raider|modern|prestige)/.test(t)) return "MSI";
+      if (/\b(rog|tuf|vivobook|zenbook|expertbook)\b/.test(t)) return "ASUS";
+      if (/\b(thinkpad|ideapad|legion|loq|yoga)\b/.test(t)) return "Lenovo";
+      if (/\b(aspire|nitro|predator|swift|extensa|travelmate)\b/.test(t)) return "Acer";
+      if (/\b(hewlett|pavilion|victus|omen|elitebook|probook|envy)\b/.test(t)) return "HP";
+      if (/\b(pongo|mybook|hype)\b/.test(t)) return "Axioo";
+      if (/\b(katana|cyborg|thin|stealth|raider|modern|prestige)\b/.test(t)) return "MSI";
       return "Lainnya";
     }
 
@@ -816,19 +816,19 @@
       if (cleaned) return cleaned;
 
       const t = String(title || "").toLowerCase();
-      if (/(laptop|notebook|macbook|vivobook|zenbook|expertbook|thinkpad|ideapad|legion|loq|yoga|aspire|nitro|predator|swift|extensa|travelmate|pavilion|victus|omen|elitebook|probook|pongo|mybook|hype|katana|cyborg|modern|prestige|rog|tuf)/.test(t)) {
+      if (/\b(laptop|notebook|macbook|vivobook|zenbook|expertbook|thinkpad|ideapad|legion|loq|yoga|aspire|nitro|predator|swift|extensa|travelmate|pavilion|victus|omen|elitebook|probook|pongo|mybook|hype|katana|cyborg|modern|prestige|rog|tuf)\b/.test(t)) {
         return "Laptop";
       }
-      if (/(printer|epson|canon|brother|pixma|laserjet|inkjet|tinta|cartridge|toner)/.test(t)) {
+      if (/\b(printer|epson|canon|brother|pixma|laserjet|inkjet|tinta|cartridge|toner)\b/.test(t)) {
         return "Printer";
       }
-      if (/(monitor|led monitor|ips monitor|gaming monitor)/.test(t)) {
+      if (/\b(monitor|led monitor|ips monitor|gaming monitor)\b/.test(t)) {
         return "Monitor";
       }
-      if (/(pc|desktop|all in one|aio|mini pc|cpu|rakitan)/.test(t)) {
+      if (/\b(pc|desktop|all in one|aio|mini pc|cpu|rakitan)\b/.test(t)) {
         return "PC & AIO";
       }
-      if (/(mouse|keyboard|headset|earphone|tas|ransel|backpack|flashdisk|ssd|ram|sodimm|charger|adaptor|adapter|cooling pad|webcam|router|kabel|hub)/.test(t)) {
+      if (/\b(mouse|keyboard|headset|earphone|tas|ransel|backpack|flashdisk|ssd|ram|sodimm|charger|adaptor|adapter|cooling pad|webcam|router|kabel|hub)\b/.test(t)) {
         return "Aksesoris";
       }
       return "Lainnya";
@@ -856,8 +856,7 @@
 
     function parseImages(rawImg, fallbackImg) {
       const list = String(rawImg || "")
-        .split(/[
-,|]+/)
+        .split(/[\r\n,|]+/)
         .map(u => u.trim())
         .filter(u => u.startsWith("http"));
       return list.length > 0 ? list : [fallbackImg || CONFIG.TYPE_FALLBACK_IMAGES.DEFAULT];
@@ -865,8 +864,7 @@
 
     function parseSpecLines(rawSpecs) {
       return String(rawSpecs || "")
-        .split(/[
-|;]+/)
+        .split(/[\r\n|;]+/)
         .map(s => s.trim())
         .filter(Boolean);
     }
@@ -1251,34 +1249,22 @@
         totalQty += entry.qty;
         grandTotal += subtotal;
         lines.push(
-          `${index + 1}. *${product.title}*
-   SKU: ${product.sku} | ${entry.qty}x @ ${formatRupiah(product.finalPrice)} = *${formatRupiah(subtotal)}*`
+          `${index + 1}. *${product.title}*\n   SKU: ${product.sku} | ${entry.qty}x @ ${formatRupiah(product.finalPrice)} = *${formatRupiah(subtotal)}*`
         );
       });
 
       const paymentMethod = document.getElementById("cartPaymentMethod").value;
       const buyerNote = document.getElementById("cartBuyerNote").value.trim();
 
-      let message = `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya ingin menanyakan ketersediaan & memesan produk berikut:
-
-`;
-      message += lines.join("
-
-");
-      message += `
-
-*Total Unit:* ${totalQty} unit`;
-      message += `
-*Total Estimasi:* ${formatRupiah(grandTotal)}`;
-      message += `
-*Rencana Pembayaran:* ${paymentMethod}`;
+      let message = `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya ingin menanyakan ketersediaan & memesan produk berikut:\n\n`;
+      message += lines.join("\n\n");
+      message += `\n\n*Total Unit:* ${totalQty} unit`;
+      message += `\n*Total Estimasi:* ${formatRupiah(grandTotal)}`;
+      message += `\n*Rencana Pembayaran:* ${paymentMethod}`;
       if (buyerNote) {
-        message += `
-*Catatan:* ${buyerNote}`;
+        message += `\n*Catatan:* ${buyerNote}`;
       }
-      message += `
-
-Apakah semua stok produk di atas ready di toko?`;
+      message += `\n\nApakah semua stok produk di atas ready di toko?`;
 
       const waUrl = `https://wa.me/${CONFIG.WHATSAPP_SALES}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
@@ -2219,34 +2205,26 @@ Apakah semua stok produk di atas ready di toko?`;
 
       let promoLines = "";
       if (item.hasNonPricePromo) {
-        promoLines += `
-Promo: *${item.promoInfo}*`;
+        promoLines += `\nPromo: *${item.promoInfo}*`;
       }
 
       const calc = calculateInstallment();
       if (calc) {
         if (calc.isDebit) {
-          promoLines += `
-Metode Bayar: *Debit Card (+${calc.markupPct}%) — Est. ${formatRupiah(calc.partnerPrice)}*`;
+          promoLines += `\nMetode Bayar: *Debit Card (+${calc.markupPct}%) — Est. ${formatRupiah(calc.partnerPrice)}*`;
         } else {
           const markupTag = calc.markupPct > 0 ? ` (+${calc.markupPct}%)` : " (Harga Normal)";
           const dpText = calc.dp > 0 ? `DP ${formatRupiah(calc.dp)}` : "Tanpa DP";
           const cicilanText = calc.principal === 0
             ? "Lunas Tunai (DP 100%)"
             : `${calc.months}x (est. ${formatRupiah(calc.monthlyInstallment)}/bln)`;
-          promoLines += `
-Simulasi Cicilan: *${calc.schemeName}${markupTag} - ${dpText} | ${cicilanText}*`;
+          promoLines += `\nSimulasi Cicilan: *${calc.schemeName}${markupTag} - ${dpText} | ${cicilanText}*`;
         }
-        promoLines += `
-_(Catatan: Nominal di atas bersifat estimasi awal, cicilan aktual bisa lebih atau kurang mengikuti persetujuan & ketentuan partner)_`;
+        promoLines += `\n_(Catatan: Nominal di atas bersifat estimasi awal, cicilan aktual bisa lebih atau kurang mengikuti persetujuan & ketentuan partner)_`;
       }
 
       const waText = encodeURIComponent(
-        `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya tertarik dengan produk:
-*${item.title}*
-SKU: ${item.sku}
-Harga: ${formatRupiah(item.finalPrice)}${promoLines}
-Apakah stoknya masih tersedia?`
+        `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya tertarik dengan produk:\n*${item.title}*\nSKU: ${item.sku}\nHarga: ${formatRupiah(item.finalPrice)}${promoLines}\nApakah stoknya masih tersedia?`
       );
       document.getElementById("modalWaBtn").href = `https://wa.me/${CONFIG.WHATSAPP_SALES}?text=${waText}`;
     }
@@ -2280,38 +2258,35 @@ Apakah stoknya masih tersedia?`
       { id: "MOUSE", label: "Mouse (Satuan)", aliases: ["MOUSE"], allowQty: false, allowMultiRow: false }
     ];
 
-    // Format state:
-    // Slot tunggal: { [slotId]: { sku: string, qty: number } }
-    // Slot multi-baris (STORAGE, FAN): { [slotId]: [ { sku: string, qty: number }, ... ] }
     let pcBuildSelection = {};
     let pcPreviewProduct = null;
 
     function detectSocketFromProduct(product) {
       if (!product) return null;
       const text = `${product.specsRaw} ${product.title}`.toUpperCase();
-      const explicitMatch = text.match(/(LGA\s?\d{3,4}|AM[345]|FM2\+?|STRX4|TR4)/);
+      const explicitMatch = text.match(/\b(LGA\s?\d{3,4}|AM[345]|FM2\+?|STRX4|TR4)\b/);
       if (explicitMatch) {
         return explicitMatch[1].replace(/\s+/g, "");
       }
-      // Intel Gen 12/13/14 (Core i3/i5/i7/i9, Pentium G7400, Celeron G6900) -> LGA1700
-      if (/(H610|B660|H670|Z690|B760|H770|Z790|I[3579]-1[234]\d{3}|G740\d|G690\d)/.test(text)) return "LGA1700";
-      // Intel Gen 10/11 (Core i3/i5/i7/i9, Pentium Gold G6400/G6405/G6500/G6600, Celeron G5900/G5905) -> LGA1200
-      if (/(H410|B460|H470|Z490|H510|B560|H570|Z590|I[3579]-1[01]\d{3}|G6[456]0\d|G590\d)/.test(text)) return "LGA1200";
+      // Intel Gen 12/13/14 -> LGA1700
+      if (/\b(H610|B660|H670|Z690|B760|H770|Z790|I[3579]-1[234]\d{3}|G740\d|G690\d)\b/.test(text)) return "LGA1700";
+      // Intel Gen 10/11 -> LGA1200
+      if (/\b(H410|B460|H470|Z490|H510|B560|H570|Z590|I[3579]-1[01]\d{3}|G6[456]0\d|G590\d)\b/.test(text)) return "LGA1200";
       // Intel Gen 8/9 -> LGA1151
-      if (/(H310|B360|B365|H370|Z370|Z390|I[3579]-[89]\d{3}|G5[456]\d{2}|G49[03]\d)/.test(text)) return "LGA1151";
+      if (/\b(H310|B360|B365|H370|Z370|Z390|I[3579]-[89]\d{3}|G5[456]\d{2}|G49[03]\d)\b/.test(text)) return "LGA1151";
       // Intel Gen 2/3 -> LGA1155
-      if (/(H61|B75|H77|Z77|I[357]-[23]\d{3}|G20[23]0|G16[12]0)/.test(text)) return "LGA1155";
+      if (/\b(H61|B75|H77|Z77|I[357]-[23]\d{3}|G20[23]0|G16[12]0)\b/.test(text)) return "LGA1155";
       // AMD AM5
-      if (/(A620|B650E?|X670E?|B850|X870E?|RYZEN\s?[3579]\s?[789]\d{3})/.test(text)) return "AM5";
+      if (/\b(A620|B650E?|X670E?|B850|X870E?|RYZEN\s?[3579]\s?[789]\d{3})\b/.test(text)) return "AM5";
       // AMD AM4
-      if (/(A320|B350|X370|B450|X470|A520|B550|X570|RYZEN\s?[3579]\s?[12345]\d{3}G?|ATHLON\s?3000G)/.test(text)) return "AM4";
+      if (/\b(A320|B350|X370|B450|X470|A520|B550|X570|RYZEN\s?[3579]\s?[12345]\d{3}G?|ATHLON\s?3000G)\b/.test(text)) return "AM4";
       return null;
     }
 
     function detectRamTypesFromProduct(product) {
       if (!product) return [];
       const text = `${product.specsRaw} ${product.title}`.toUpperCase();
-      const matches = text.match(/DDR[345]/g);
+      const matches = text.match(/\bDDR[345]\b/g);
       return matches ? [...new Set(matches)] : [];
     }
 
@@ -2320,13 +2295,13 @@ Apakah stoknya masih tersedia?`
       if (!mobo) return [];
       const text = `${mobo.specsRaw} ${mobo.title}`.toUpperCase();
       const supported = [];
-      if (/(M\.?2|NVME|PCIE\s?SSD)/.test(text)) {
+      if (/\b(M\.?2|NVME|PCIE\s?SSD)\b/.test(text)) {
         supported.push("M.2");
       }
-      if (/(SATA|SATA3|SATA\s?III|SATA\s?6GB)/.test(text)) {
+      if (/\b(SATA|SATA3|SATA\s?III|SATA\s?6GB)\b/.test(text)) {
         supported.push("SATA");
       }
-      if (supported.includes("M.2") && !supported.includes("SATA") && !/NO\s?SATA/.test(text)) {
+      if (supported.includes("M.2") && !supported.includes("SATA") && !/\bNO\s?SATA\b/.test(text)) {
         supported.push("SATA");
       }
       return supported;
@@ -2336,18 +2311,18 @@ Apakah stoknya masih tersedia?`
     function detectStorageInterface(storage) {
       if (!storage) return null;
       const text = `${storage.specsRaw} ${storage.title}`.toUpperCase();
-      if (/(M\.?2|NVME|2280|2242|2230)/.test(text)) return "M.2";
-      if (/(SATA|2\.5\s?INCH|2\.5"|3\.5\s?INCH|3\.5"|HDD|HARDDISK)/.test(text)) return "SATA";
+      if (/\b(M\.?2|NVME|2280|2242|2230)\b/.test(text)) return "M.2";
+      if (/\b(SATA|2\.5\s?INCH|2\.5"|3\.5\s?INCH|3\.5"|HDD|HARDDISK)\b/.test(text)) return "SATA";
       return null;
     }
 
-    // Deteksi ukuran Fan Casing (8cm / 12cm / 14cm) dari spesifikasi atau judul
+    // Deteksi ukuran Fan Casing (8cm / 12cm / 14cm)
     function detectFanSize(fan) {
       if (!fan) return null;
       const text = `${fan.specsRaw} ${fan.title}`.toUpperCase();
-      if (/(8\s?CM|80\s?MM)/.test(text)) return "8cm";
-      if (/(12\s?CM|120\s?MM)/.test(text)) return "12cm";
-      if (/(14\s?CM|140\s?MM)/.test(text)) return "14cm";
+      if (/\b(8\s?CM|80\s?MM)\b/.test(text)) return "8cm";
+      if (/\b(12\s?CM|120\s?MM)\b/.test(text)) return "12cm";
+      if (/\b(14\s?CM|140\s?MM)\b/.test(text)) return "14cm";
       return null;
     }
 
@@ -2358,31 +2333,31 @@ Apakah stoknya masih tersedia?`
       const text = String(sourceText || "").toUpperCase();
       const found = [];
 
-      if (/E-?ATX|EXTENDED[\s-]?ATX/.test(text)) {
+      if (/\bE-?ATX\b|\bEXTENDED[\s-]?ATX\b/.test(text)) {
         found.push("E-ATX");
       }
-      if (/(MICRO[\s-]?ATX|M-?ATX|MATX)/.test(text)) {
+      if (/\b(MICRO[\s-]?ATX|M-?ATX|MATX)\b/.test(text)) {
         found.push("Micro-ATX");
       }
-      if (/(MINI[\s-]?ITX|M-?ITX|MITX|ITX)/.test(text)) {
+      if (/\b(MINI[\s-]?ITX|M-?ITX|MITX|ITX)\b/.test(text)) {
         found.push("Mini-ITX");
       }
       const cleanedForStandardAtx = text
-        .replace(/E-?ATX|EXTENDED[\s-]?ATX/g, " ")
-        .replace(/(MICRO[\s-]?ATX|M-?ATX|MATX)/g, " ");
-      if (/ATX/.test(cleanedForStandardAtx)) {
+        .replace(/\bE-?ATX\b|\bEXTENDED[\s-]?ATX\b/g, " ")
+        .replace(/\b(MICRO[\s-]?ATX|M-?ATX|MATX)\b/g, " ");
+      if (/\bATX\b/.test(cleanedForStandardAtx)) {
         found.push("ATX");
       }
 
       if (found.length === 0 && product.specsRaw && product.title) {
         const titleUpper = product.title.toUpperCase();
-        if (/E-?ATX/.test(titleUpper)) found.push("E-ATX");
-        if (/(MICRO[\s-]?ATX|M-?ATX|MATX)/.test(titleUpper)) found.push("Micro-ATX");
-        if (/(MINI[\s-]?ITX|ITX)/.test(titleUpper)) found.push("Mini-ITX");
+        if (/\bE-?ATX\b/.test(titleUpper)) found.push("E-ATX");
+        if (/\b(MICRO[\s-]?ATX|M-?ATX|MATX)\b/.test(titleUpper)) found.push("Micro-ATX");
+        if (/\b(MINI[\s-]?ITX|ITX)\b/.test(titleUpper)) found.push("Mini-ITX");
         const cleanTitle = titleUpper
-          .replace(/E-?ATX/g, " ")
-          .replace(/(MICRO[\s-]?ATX|M-?ATX|MATX)/g, " ");
-        if (/ATX/.test(cleanTitle)) found.push("ATX");
+          .replace(/\bE-?ATX\b/g, " ")
+          .replace(/\b(MICRO[\s-]?ATX|M-?ATX|MATX)\b/g, " ");
+        if (/\bATX\b/.test(cleanTitle)) found.push("ATX");
       }
 
       return [...new Set(found)];
@@ -2399,8 +2374,8 @@ Apakah stoknya masih tersedia?`
     function detectGpuInterface(product) {
       if (!product) return null;
       const text = `${product.specsRaw} ${product.title}`.toUpperCase();
-      if (/AGP/.test(text)) return "AGP";
-      if (/(PCIE|PCI-E|PCI EXPRESS|X16|GT\s?\d{3,4}|GTX\s?\d{3,4}|RTX\s?\d{4}|RX\s?\d{3,4}|ARC\s?A\d{3})/.test(text)) {
+      if (/\bAGP\b/.test(text)) return "AGP";
+      if (/\b(PCIE|PCI-E|PCI EXPRESS|X16|GT\s?\d{3,4}|GTX\s?\d{3,4}|RTX\s?\d{4}|RX\s?\d{3,4}|ARC\s?A\d{3})\b/.test(text)) {
         return "PCIe x16";
       }
       return null;
@@ -2410,9 +2385,9 @@ Apakah stoknya masih tersedia?`
     function detectVgaLengthMm(vga) {
       if (!vga) return null;
       const text = `${vga.specsRaw} ${vga.title}`.toUpperCase();
-      const mmMatch = text.match(/(?:PANJANG|LENGTH|DIMENSI|SIZE)?\s*:?\s*(\d{3})\s?MM/);
+      const mmMatch = text.match(/(?:PANJANG|LENGTH|DIMENSI|SIZE)?\s*:?\s*(\d{3})\s?MM\b/);
       if (mmMatch) return parseInt(mmMatch[1], 10);
-      const cmMatch = text.match(/(?:PANJANG|LENGTH)\s*:?\s*(\d{2}(?:\.\d+)?)\s?CM/);
+      const cmMatch = text.match(/(?:PANJANG|LENGTH)\s*:?\s*(\d{2}(?:\.\d+)?)\s?CM\b/);
       if (cmMatch) return Math.round(parseFloat(cmMatch[1]) * 10);
       return null;
     }
@@ -2421,9 +2396,9 @@ Apakah stoknya masih tersedia?`
     function detectCasingMaxVgaMm(casing) {
       if (!casing) return null;
       const text = `${casing.specsRaw} ${casing.title}`.toUpperCase();
-      const mmMatch = text.match(/(?:MAX\s?(?:VGA|GPU)|VGA\s?MAX)\s*:?\s*(\d{3})\s?MM/);
+      const mmMatch = text.match(/(?:MAX\s?(?:VGA|GPU)|VGA\s?MAX)\s*:?\s*(\d{3})\s?MM\b/);
       if (mmMatch) return parseInt(mmMatch[1], 10);
-      const cmMatch = text.match(/(?:MAX\s?(?:VGA|GPU)|VGA\s?MAX)\s*:?\s*(\d{2}(?:\.\d+)?)\s?CM/);
+      const cmMatch = text.match(/(?:MAX\s?(?:VGA|GPU)|VGA\s?MAX)\s*:?\s*(\d{2}(?:\.\d+)?)\s?CM\b/);
       if (cmMatch) return Math.round(parseFloat(cmMatch[1]) * 10);
       return null;
     }
@@ -2432,15 +2407,15 @@ Apakah stoknya masih tersedia?`
     function detectVgaMinPsuWatt(vga) {
       if (!vga) return null;
       const text = `${vga.specsRaw} ${vga.title}`.toUpperCase();
-      const explicitMatch = text.match(/(?:MIN(?:IMUM)?\s?PSU|REKOMENDASI\s?PSU|PSU)\s*:?\s*(\d{3,4})\s?W/);
+      const explicitMatch = text.match(/(?:MIN(?:IMUM)?\s?PSU|REKOMENDASI\s?PSU|PSU)\s*:?\s*(\d{3,4})\s?W\b/);
       if (explicitMatch) return parseInt(explicitMatch[1], 10);
 
-      if (/(RTX\s?4090|RTX\s?3090|RX\s?7900)/.test(text)) return 850;
-      if (/(RTX\s?4080|RTX\s?4070\s?TI|RTX\s?3080|RX\s?7800|RX\s?6800)/.test(text)) return 700;
-      if (/(RTX\s?4070|RTX\s?3070|RTX\s?3060\s?TI|RX\s?6700|RX\s?7700)/.test(text)) return 600;
-      if (/(RTX\s?4060|RTX\s?3060|RTX\s?3050|RTX\s?2060|GTX\s?1660|RX\s?6600|RX\s?7600|RX\s?580)/.test(text)) return 500;
-      if (/(GTX\s?1650|GTX\s?1050|RX\s?6500|RX\s?6400|RX\s?550)/.test(text)) return 400;
-      if (/(GT\s?1030|GT\s?730|GT\s?710|GT\s?610|R5\s?230)/.test(text)) return 300;
+      if (/\b(RTX\s?4090|RTX\s?3090|RX\s?7900)\b/.test(text)) return 850;
+      if (/\b(RTX\s?4080|RTX\s?4070\s?TI|RTX\s?3080|RX\s?7800|RX\s?6800)\b/.test(text)) return 700;
+      if (/\b(RTX\s?4070|RTX\s?3070|RTX\s?3060\s?TI|RX\s?6700|RX\s?7700)\b/.test(text)) return 600;
+      if (/\b(RTX\s?4060|RTX\s?3060|RTX\s?3050|RTX\s?2060|GTX\s?1660|RX\s?6600|RX\s?7600|RX\s?580)\b/.test(text)) return 500;
+      if (/\b(GTX\s?1650|GTX\s?1050|RX\s?6500|RX\s?6400|RX\s?550)\b/.test(text)) return 400;
+      if (/\b(GT\s?1030|GT\s?730|GT\s?710|GT\s?610|R5\s?230)\b/.test(text)) return 300;
       return null;
     }
 
@@ -2448,7 +2423,7 @@ Apakah stoknya masih tersedia?`
     function detectPsuWattage(psu) {
       if (!psu) return null;
       const text = `${psu.specsRaw} ${psu.title}`.toUpperCase();
-      const match = text.match(/(\d{3,4})\s?W(?:ATT)?/);
+      const match = text.match(/\b(\d{3,4})\s?W(?:ATT)?\b/);
       return match ? parseInt(match[1], 10) : null;
     }
 
@@ -3153,15 +3128,9 @@ Apakah stoknya masih tersedia?`
       });
 
       const msg =
-        `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya ingin konsultasi & cek kompatibilitas *Rakit PC* berikut:
-
-` +
-        lines.join("
-") +
-        `
-
-*Estimasi Total:* ${formatRupiah(total)}
-Apakah semua komponen di atas cocok dan ready untuk dirakit di toko?`;
+        `Halo Sales *${CONFIG.STORE_NAME}* (${CONFIG.STORE_BRANCH}), saya ingin konsultasi & cek kompatibilitas *Rakit PC* berikut:\n\n` +
+        lines.join("\n") +
+        `\n\n*Estimasi Total:* ${formatRupiah(total)}\nApakah semua komponen di atas cocok dan ready untuk dirakit di toko?`;
 
       window.open(`https://wa.me/${CONFIG.WHATSAPP_SALES}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
