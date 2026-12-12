@@ -2224,19 +2224,25 @@
     // Slot multi-baris (STORAGE, FAN): { [slotId]: [ { sku: string, qty: number }, ... ] }
     let pcBuildSelection = {};
 
-    function detectSocketFromProduct(product) {
+function detectSocketFromProduct(product) {
       if (!product) return null;
       const text = `${product.specsRaw} ${product.title}`.toUpperCase();
       const explicitMatch = text.match(/\b(LGA\s?\d{3,4}|AM[345]|FM2\+?|STRX4|TR4)\b/);
       if (explicitMatch) {
         return explicitMatch[1].replace(/\s+/g, "");
       }
-      if (/\b(H610|B660|H670|Z690|B760|H770|Z790|I[3579]-1[234]\d{3})\b/.test(text)) return "LGA1700";
-      if (/\b(H410|B460|H470|Z490|H510|B560|H570|Z590|I[3579]-1[01]\d{3})\b/.test(text)) return "LGA1200";
-      if (/\b(H310|B360|B365|H370|Z370|Z390|I[3579]-[89]\d{3})\b/.test(text)) return "LGA1151";
-      if (/\b(H61|B75|H77|Z77|I[357]-[23]\d{3})\b/.test(text)) return "LGA1155";
+      // Intel Gen 12/13/14 (Core i3/i5/i7/i9, Pentium G7400, Celeron G6900) -> LGA1700
+      if (/\b(H610|B660|H670|Z690|B760|H770|Z790|I[3579]-1[234]\d{3}|G740\d|G690\d)\b/.test(text)) return "LGA1700";
+      // Intel Gen 10/11 (Core i3/i5/i7/i9, Pentium Gold G6400/G6405/G6500/G6600, Celeron G5900/G5905) -> LGA1200
+      if (/\b(H410|B460|H470|Z490|H510|B560|H570|Z590|I[3579]-1[01]\d{3}|G6[456]0\d|G590\d)\b/.test(text)) return "LGA1200";
+      // Intel Gen 8/9 -> LGA1151
+      if (/\b(H310|B360|B365|H370|Z370|Z390|I[3579]-[89]\d{3}|G5[456]\d{2}|G49[03]\d)\b/.test(text)) return "LGA1151";
+      // Intel Gen 2/3 -> LGA1155
+      if (/\b(H61|B75|H77|Z77|I[357]-[23]\d{3}|G20[23]0|G16[12]0)\b/.test(text)) return "LGA1155";
+      // AMD AM5
       if (/\b(A620|B650E?|X670E?|B850|X870E?|RYZEN\s?[3579]\s?[789]\d{3})\b/.test(text)) return "AM5";
-      if (/\b(A320|B350|X370|B450|X470|A520|B550|X570|RYZEN\s?[3579]\s?[12345]\d{3}G?)\b/.test(text)) return "AM4";
+      // AMD AM4
+      if (/\b(A320|B350|X370|B450|X470|A520|B550|X570|RYZEN\s?[3579]\s?[12345]\d{3}G?|ATHLON\s?3000G)\b/.test(text)) return "AM4";
       return null;
     }
 
