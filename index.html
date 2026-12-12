@@ -2202,24 +2202,26 @@
     }
 
 // ==========================================
-    // FITUR SIMULASI RAKIT PC (AUTO-KOMPATIBILITAS, FORM FACTOR, QTY & LOCK COMBO)
+    // FITUR SIMULASI RAKIT PC (AUTO-KOMPATIBILITAS, MULTI-SSD M.2/SATA, MULTI-FAN 8CM/12CM & LOCK COMBO)
     // ==========================================
     const PC_BUILD_SLOTS = [
-      { id: "CPU", label: "Processor (CPU)", aliases: ["CPU", "PROCESSOR"], allowQty: false },
-      { id: "MOBO", label: "Motherboard", aliases: ["MOBO", "MOTHERBOARD", "MAINBOARD"], allowQty: false },
-      { id: "RAM", label: "RAM / Memory", aliases: ["RAM", "MEMORY"], allowQty: true },
-      { id: "STORAGE", label: "SSD / Harddisk", aliases: ["STORAGE", "SSD", "HDD", "HARDDISK"], allowQty: true },
-      { id: "VGA", label: "VGA / GPU", aliases: ["VGA", "GPU"], allowQty: false },
-      { id: "PSU", label: "Power Supply (PSU)", aliases: ["PSU", "POWER SUPPLY"], allowQty: false },
-      { id: "CASING", label: "Casing PC", aliases: ["CASING", "CASE"], allowQty: false },
-      { id: "FAN", label: "Fan Casing", aliases: ["FAN", "FAN CASING", "COOLER"], allowQty: true },
-      { id: "MONITOR", label: "Monitor", aliases: ["MONITOR"], allowQty: false },
-      { id: "KM_COMBO", label: "Keyboard & Mouse (Bundling / Combo)", aliases: ["KM_COMBO", "KM COMBO", "COMBO", "KEYBOARD & MOUSE"], allowQty: false },
-      { id: "KEYBOARD", label: "Keyboard (Satuan)", aliases: ["KEYBOARD"], allowQty: false },
-      { id: "MOUSE", label: "Mouse (Satuan)", aliases: ["MOUSE"], allowQty: false }
+      { id: "CPU", label: "Processor (CPU)", aliases: ["CPU", "PROCESSOR"], allowQty: false, allowMultiRow: false },
+      { id: "MOBO", label: "Motherboard", aliases: ["MOBO", "MOTHERBOARD", "MAINBOARD"], allowQty: false, allowMultiRow: false },
+      { id: "RAM", label: "RAM / Memory", aliases: ["RAM", "MEMORY"], allowQty: true, allowMultiRow: false },
+      { id: "STORAGE", label: "SSD / Harddisk", aliases: ["STORAGE", "SSD", "HDD", "HARDDISK"], allowQty: true, allowMultiRow: true },
+      { id: "VGA", label: "VGA / GPU", aliases: ["VGA", "GPU"], allowQty: false, allowMultiRow: false },
+      { id: "PSU", label: "Power Supply (PSU)", aliases: ["PSU", "POWER SUPPLY"], allowQty: false, allowMultiRow: false },
+      { id: "CASING", label: "Casing PC", aliases: ["CASING", "CASE"], allowQty: false, allowMultiRow: false },
+      { id: "FAN", label: "Fan Casing", aliases: ["FAN", "FAN CASING", "COOLER"], allowQty: true, allowMultiRow: true },
+      { id: "MONITOR", label: "Monitor", aliases: ["MONITOR"], allowQty: false, allowMultiRow: false },
+      { id: "KM_COMBO", label: "Keyboard & Mouse (Bundling / Combo)", aliases: ["KM_COMBO", "KM COMBO", "COMBO", "KEYBOARD & MOUSE"], allowQty: false, allowMultiRow: false },
+      { id: "KEYBOARD", label: "Keyboard (Satuan)", aliases: ["KEYBOARD"], allowQty: false, allowMultiRow: false },
+      { id: "MOUSE", label: "Mouse (Satuan)", aliases: ["MOUSE"], allowQty: false, allowMultiRow: false }
     ];
 
-    // Format state: { [slotId]: { sku: string, qty: number } }
+    // Format state:
+    // Slot tunggal: { [slotId]: { sku: string, qty: number } }
+    // Slot multi-baris (STORAGE, FAN): { [slotId]: [ { sku: string, qty: number }, ... ] }
     let pcBuildSelection = {};
 
     function detectSocketFromProduct(product) {
@@ -2245,10 +2247,46 @@
       return matches ? [...new Set(matches)] : [];
     }
 
+    // Deteksi dukungan storage dari spesifikasi Motherboard (M.2 dan/atau SATA)
+    function detectMoboStorageSupport(mobo) {
+      if (!mobo) return [];
+      const text = `${mobo.specsRaw} ${mobo.title}`.toUpperCase();
+      const supported = [];
+      if (/\b(M\.?2|NVME|PCIE\s?SSD)\b/.test(text)) {
+        supported.push("M.2");
+      }
+      if (/\b(SATA|SATA3|SATA\s?III|SATA\s?6GB)\b/.test(text)) {
+        supported.push("SATA");
+      }
+      // Jika di spesifikasi Motherboard disebut M.2 namun belum menulis SATA, umumnya tetap punya port SATA
+      if (supported.includes("M.2") && !supported.includes("SATA") && !/\bNO\s?SATA\b/.test(text)) {
+        supported.push("SATA");
+      }
+      return supported;
+    }
+
+    // Deteksi tipe antarmuka produk Storage/SSD (M.2 atau SATA)
+    function detectStorageInterface(storage) {
+      if (!storage) return null;
+      const text = `${storage.specsRaw} ${storage.title}`.toUpperCase();
+      if (/\b(M\.?2|NVME|2280|2242|2230)\b/.test(text)) return "M.2";
+      if (/\b(SATA|2\.5\s?INCH|2\.5"|3\.5\s?INCH|3\.5"|HDD|HARDDISK)\b/.test(text)) return "SATA";
+      return null;
+    }
+
+    // Deteksi ukuran Fan Casing (8cm / 12cm / 14cm) dari spesifikasi atau judul
+    function detectFanSize(fan) {
+      if (!fan) return null;
+      const text = `${fan.specsRaw} ${fan.title}`.toUpperCase();
+      if (/\b(8\s?CM|80\s?MM)\b/.test(text)) return "8cm";
+      if (/\b(12\s?CM|120\s?MM)\b/.test(text)) return "12cm";
+      if (/\b(14\s?CM|140\s?MM)\b/.test(text)) return "14cm";
+      return null;
+    }
+
     // Deteksi Form Factor (E-ATX, ATX, Micro-ATX, Mini-ITX) utama dari kolom SPESIFIKASI
     function detectFormFactorsFromProduct(product) {
       if (!product) return [];
-      // Prioritaskan pembacaan dari kolom SPESIFIKASI, fallback ke judul jika kosong
       const sourceText = product.specsRaw ? product.specsRaw : product.title;
       const text = String(sourceText || "").toUpperCase();
       const found = [];
@@ -2262,7 +2300,6 @@
       if (/\b(MINI[\s-]?ITX|M-?ITX|MITX|ITX)\b/.test(text)) {
         found.push("Mini-ITX");
       }
-      // Hilangkan varian E-ATX & Micro-ATX dulu sebelum cek standar ATX agar tidak salah tangkap
       const cleanedForStandardAtx = text
         .replace(/\bE-?ATX\b|\bEXTENDED[\s-]?ATX\b/g, " ")
         .replace(/\b(MICRO[\s-]?ATX|M-?ATX|MATX)\b/g, " ");
@@ -2270,7 +2307,6 @@
         found.push("ATX");
       }
 
-      // Jika di spesifikasi tidak ditulis, cek cadangan dari judul produk
       if (found.length === 0 && product.specsRaw && product.title) {
         const titleUpper = product.title.toUpperCase();
         if (/\bE-?ATX\b/.test(titleUpper)) found.push("E-ATX");
@@ -2288,7 +2324,6 @@
     function isMoboCompatibleWithCasing(mobo, casing) {
       const moboForms = detectFormFactorsFromProduct(mobo);
       const casingForms = detectFormFactorsFromProduct(casing);
-      // Jika salah satu belum mencantumkan info form factor di spesifikasi, tetap tampilkan agar tidak memblokir stok
       if (moboForms.length === 0 || casingForms.length === 0) return true;
       return moboForms.some(mf => casingForms.includes(mf));
     }
@@ -2339,6 +2374,17 @@
         }
       }
 
+      // 4. Filter Tipe SSD/Storage berdasarkan Spesifikasi Motherboard (M.2 / SATA)
+      if (slot.id === "STORAGE" && selectedMobo) {
+        const supportedStorage = detectMoboStorageSupport(selectedMobo);
+        if (supportedStorage.length > 0) {
+          list = list.filter(st => {
+            const iface = detectStorageInterface(st);
+            return !iface || supportedStorage.includes(iface);
+          });
+        }
+      }
+
       return list;
     }
 
@@ -2351,7 +2397,34 @@
       document.getElementById("pcBuilderModal").classList.add("hidden");
     }
 
-    function selectPcPart(slotId, sku) {
+    function selectPcPart(slotId, sku, rowIndex = 0) {
+      const slotMeta = PC_BUILD_SLOTS.find(s => s.id === slotId);
+      const isMulti = Boolean(slotMeta && slotMeta.allowMultiRow);
+
+      if (isMulti) {
+        if (!Array.isArray(pcBuildSelection[slotId])) {
+          pcBuildSelection[slotId] = [{ sku: "", qty: 1 }];
+        }
+        if (!sku) {
+          if (pcBuildSelection[slotId].length > 1) {
+            pcBuildSelection[slotId].splice(rowIndex, 1);
+          } else {
+            delete pcBuildSelection[slotId];
+          }
+          renderPcBuilderSlots();
+          return;
+        }
+        const product = allProducts.find(p => p.sku === sku);
+        const prev = pcBuildSelection[slotId][rowIndex];
+        const keepQty = prev && prev.sku === sku ? prev.qty : 1;
+        pcBuildSelection[slotId][rowIndex] = {
+          sku,
+          qty: product ? Math.min(Math.max(1, keepQty), product.stock) : 1
+        };
+        renderPcBuilderSlots();
+        return;
+      }
+
       if (!sku) {
         delete pcBuildSelection[slotId];
         renderPcBuilderSlots();
@@ -2405,6 +2478,25 @@
           }
         }
 
+        // Validasi otomatis Storage (M.2 / SATA) terhadap spesifikasi Motherboard
+        const supportedStorage = detectMoboStorageSupport(product);
+        if (supportedStorage.length > 0 && Array.isArray(pcBuildSelection.STORAGE)) {
+          const validRows = pcBuildSelection.STORAGE.filter(row => {
+            if (!row || !row.sku) return false;
+            const st = allProducts.find(p => p.sku === row.sku);
+            const iface = detectStorageInterface(st);
+            return !iface || supportedStorage.includes(iface);
+          });
+          if (validRows.length !== pcBuildSelection.STORAGE.filter(r => r && r.sku).length) {
+            if (validRows.length > 0) {
+              pcBuildSelection.STORAGE = validRows;
+            } else {
+              delete pcBuildSelection.STORAGE;
+            }
+            showToast(`Storage tidak sesuai (${supportedStorage.join(" / ")}) otomatis disesuaikan`);
+          }
+        }
+
         // Validasi otomatis ukuran Motherboard terhadap Casing yang sudah dipilih
         if (pcBuildSelection.CASING) {
           const currentCasing = allProducts.find(p => p.sku === pcBuildSelection.CASING.sku);
@@ -2429,9 +2521,30 @@
       renderPcBuilderSlots();
     }
 
-    function updatePcPartQty(slotId, delta) {
-      const entry = pcBuildSelection[slotId];
-      if (!entry) return;
+    function addPcSlotRow(slotId) {
+      if (!Array.isArray(pcBuildSelection[slotId])) {
+        pcBuildSelection[slotId] = [{ sku: "", qty: 1 }];
+      }
+      pcBuildSelection[slotId].push({ sku: "", qty: 1 });
+      renderPcBuilderSlots();
+    }
+
+    function removePcSlotRow(slotId, rowIndex) {
+      if (!Array.isArray(pcBuildSelection[slotId])) return;
+      pcBuildSelection[slotId].splice(rowIndex, 1);
+      if (pcBuildSelection[slotId].length === 0) {
+        delete pcBuildSelection[slotId];
+      }
+      renderPcBuilderSlots();
+    }
+
+    function updatePcPartQty(slotId, delta, rowIndex = 0) {
+      const slotMeta = PC_BUILD_SLOTS.find(s => s.id === slotId);
+      const entry = (slotMeta && slotMeta.allowMultiRow && Array.isArray(pcBuildSelection[slotId]))
+        ? pcBuildSelection[slotId][rowIndex]
+        : pcBuildSelection[slotId];
+
+      if (!entry || !entry.sku) return;
       const product = allProducts.find(p => p.sku === entry.sku);
       const maxStock = product ? product.stock : 99;
       const nextQty = entry.qty + delta;
@@ -2464,12 +2577,129 @@
 
       const activeSocketFilter = detectSocketFromProduct(selectedCpu) || detectSocketFromProduct(selectedMobo);
       const activeRamFilter = selectedMobo ? detectRamTypesFromProduct(selectedMobo) : [];
+      const activeStorageFilter = selectedMobo ? detectMoboStorageSupport(selectedMobo) : [];
       const moboFormFilter = selectedMobo ? detectFormFactorsFromProduct(selectedMobo) : [];
       const casingFormFilter = selectedCasing ? detectFormFactorsFromProduct(selectedCasing) : [];
 
       container.innerHTML = PC_BUILD_SLOTS.map(slot => {
         const isLockedByCombo = isKmComboActive && (slot.id === "KEYBOARD" || slot.id === "MOUSE");
         const candidates = isLockedByCombo ? [] : getProductsForSlot(slot);
+
+        // ==========================================
+        // RENDER SLOT MULTI-BARIS (STORAGE & FAN)
+        // ==========================================
+        if (slot.allowMultiRow) {
+          const rows = Array.isArray(pcBuildSelection[slot.id]) && pcBuildSelection[slot.id].length > 0
+            ? pcBuildSelection[slot.id]
+            : [{ sku: "", qty: 1 }];
+
+          let slotSubtotal = 0;
+          const chosenSkusInOtherRows = rows.map(r => r.sku).filter(Boolean);
+
+          let filterBadges = [];
+          if (slot.id === "STORAGE" && activeStorageFilter.length > 0) {
+            filterBadges.push(`<span class="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded">Support ${escapeHtml(activeStorageFilter.join(" & "))}</span>`);
+          }
+          if (slot.id === "FAN") {
+            filterBadges.push(`<span class="px-1.5 py-0.5 text-[10px] font-bold bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 rounded">Bisa 8cm &amp; 12cm</span>`);
+          }
+
+          const rowsHtml = rows.map((row, rIdx) => {
+            const chosenProduct = row.sku ? allProducts.find(p => p.sku === row.sku) : null;
+            const qty = row.qty || 1;
+            if (chosenProduct) {
+              const linePrice = chosenProduct.finalPrice * qty;
+              slotSubtotal += linePrice;
+              totalPrice += linePrice;
+              selectedCount += qty;
+            }
+
+            // Saring agar item yang sudah dipilih di baris lain tidak dobel, kecuali item baris ini sendiri
+            const availableForRow = candidates.filter(p => p.sku === row.sku || !chosenSkusInOtherRows.includes(p.sku));
+
+            const rowPlaceholder = slot.id === "STORAGE"
+              ? (rIdx === 0 ? "-- Pilih SSD / HDD Utama (M.2 / SATA) --" : `-- Pilih SSD / HDD Tambahan #${rIdx + 1} --`)
+              : (rIdx === 0 ? "-- Pilih Fan Casing (8cm / 12cm) --" : `-- Pilih Ukuran / Tipe Fan Lain #${rIdx + 1} --`);
+
+            const optionsHtml = availableForRow.length > 0
+              ? availableForRow.map(p => {
+                  let tag = "";
+                  if (slot.id === "STORAGE") {
+                    const iface = detectStorageInterface(p);
+                    if (iface) tag = ` [${iface}]`;
+                  } else if (slot.id === "FAN") {
+                    const fSize = detectFanSize(p);
+                    if (fSize) tag = ` [${fSize}]`;
+                  }
+                  return `<option value="${escapeAttr(p.sku)}" ${p.sku === row.sku ? "selected" : ""}>${escapeHtml(p.title)}${escapeHtml(tag)} — ${formatRupiah(p.finalPrice)} (Stok: ${p.stock})</option>`;
+                }).join("")
+              : `<option value="" disabled>Tidak ada opsi tambahan tersedia</option>`;
+
+            return `
+              <div class="space-y-1.5 ${rIdx > 0 ? "pt-2 border-t border-slate-200/80 dark:border-slate-700/80" : ""}">
+                <div class="flex items-center gap-1.5">
+                  <select id="pc-slot-${slot.id}-${rIdx}" onchange="selectPcPart('${slot.id}', this.value, ${rIdx})"
+                    class="flex-1 min-w-0 px-3 py-2 text-xs bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    <option value="">${rowPlaceholder}</option>
+                    ${optionsHtml}
+                  </select>
+                  ${rows.length > 1 ? `
+                    <button type="button" onclick="removePcSlotRow('${slot.id}', ${rIdx})" title="Hapus baris ini"
+                      class="px-2.5 py-2 rounded-lg text-xs font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 hover:bg-rose-100">
+                      &times;
+                    </button>
+                  ` : ""}
+                </div>
+                ${chosenProduct ? `
+                  <div class="flex items-center justify-between pt-0.5">
+                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                      Jumlah (Qty) • Subtotal: <strong class="text-slate-700 dark:text-slate-200">${formatRupiah(chosenProduct.finalPrice * qty)}</strong>
+                    </span>
+                    <div class="inline-flex items-center border border-slate-300 dark:border-slate-600 rounded-lg overflow-hidden bg-white dark:bg-slate-900">
+                      <button type="button" onclick="updatePcPartQty('${slot.id}', -1, ${rIdx})" ${qty <= 1 ? "disabled" : ""}
+                        class="px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40">-</button>
+                      <span class="px-3 py-0.5 text-xs font-extrabold text-slate-900 dark:text-white">${qty}</span>
+                      <button type="button" onclick="updatePcPartQty('${slot.id}', 1, ${rIdx})" ${qty >= chosenProduct.stock ? "disabled" : ""}
+                        class="px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40">+</button>
+                    </div>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("");
+
+          const hasEmptyRow = rows.some(r => !r.sku);
+          const canAddMore = !hasEmptyRow && candidates.length > chosenSkusInOtherRows.length;
+          const addBtnLabel = slot.id === "STORAGE"
+            ? "+ Tambah SSD / HDD Kedua (M.2 / SATA)"
+            : "+ Tambah Ukuran / Tipe Fan Lain (8cm / 12cm)";
+
+          return `
+            <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                  <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded">${slot.id}</span>
+                  <label for="pc-slot-${slot.id}-0" class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">${slot.label}</label>
+                  ${filterBadges.join("")}
+                </div>
+                ${slotSubtotal > 0
+                  ? `<span class="text-xs font-extrabold text-blue-600 dark:text-blue-400 flex-shrink-0">${formatRupiah(slotSubtotal)}</span>`
+                  : `<span class="text-[11px] text-slate-400 flex-shrink-0">${candidates.length} opsi</span>`}
+              </div>
+              ${rowsHtml}
+              ${canAddMore ? `
+                <button type="button" onclick="addPcSlotRow('${slot.id}')"
+                  class="w-full py-1.5 px-3 rounded-lg text-[11px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50/70 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-950/70 border border-dashed border-blue-300 dark:border-blue-800 transition">
+                  ${addBtnLabel}
+                </button>
+              ` : ""}
+            </div>
+          `;
+        }
+
+        // ==========================================
+        // RENDER SLOT TUNGGAL (CPU, MOBO, RAM, DLL)
+        // ==========================================
         const entry = !isLockedByCombo ? pcBuildSelection[slot.id] : null;
         const selectedSku = entry ? entry.sku : "";
         const qty = entry ? entry.qty : 1;
@@ -2480,7 +2710,6 @@
           selectedCount += qty;
         }
 
-        // Badge keterangan filter aktif (Socket / Form Factor / DDR / Terkunci)
         let filterBadges = [];
         if (isLockedByCombo) {
           filterBadges.push(`<span class="px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 rounded">Terkunci (Pakai Combo)</span>`);
@@ -2505,7 +2734,6 @@
 
         const optionsHtml = candidates.length > 0
           ? candidates.map(p => {
-              // Tampilkan tag ukuran form factor di opsi dropdown Mobo/Casing jika terdeteksi di spesifikasi
               let extraTag = "";
               if (slot.id === "MOBO" || slot.id === "CASING") {
                 const ff = detectFormFactorsFromProduct(p);
@@ -2554,15 +2782,32 @@
       document.getElementById("pcBuilderTotal").textContent = formatRupiah(totalPrice);
     }
 
+    function getFlattenedPcBuildEntries() {
+      const result = [];
+      PC_BUILD_SLOTS.forEach(slot => {
+        const val = pcBuildSelection[slot.id];
+        if (!val) return;
+        const items = Array.isArray(val) ? val : [val];
+        items.forEach(entry => {
+          if (!entry || !entry.sku) return;
+          const product = allProducts.find(p => p.sku === entry.sku);
+          if (product) {
+            result.push({ slotId: slot.id, slotLabel: slot.label, product, qty: entry.qty || 1 });
+          }
+        });
+      });
+      return result;
+    }
+
     function addPcBuildToCart() {
-      const entries = Object.values(pcBuildSelection).filter(e => e && e.sku);
+      const entries = getFlattenedPcBuildEntries();
       if (entries.length === 0) {
         showToast("Pilih minimal 1 komponen terlebih dahulu");
         return;
       }
-      entries.forEach(({ sku, qty }) => {
+      entries.forEach(({ product, qty }) => {
         for (let i = 0; i < qty; i++) {
-          addToCart(sku);
+          addToCart(product.sku);
         }
       });
       closePcBuilderModal();
@@ -2570,15 +2815,7 @@
     }
 
     function sendPcBuildToWa() {
-      const entries = PC_BUILD_SLOTS
-        .map(slot => {
-          const entry = pcBuildSelection[slot.id];
-          if (!entry || !entry.sku) return null;
-          const product = allProducts.find(p => p.sku === entry.sku);
-          return product ? { slotLabel: slot.label, product, qty: entry.qty } : null;
-        })
-        .filter(Boolean);
-
+      const entries = getFlattenedPcBuildEntries();
       if (entries.length === 0) {
         showToast("Pilih minimal 1 komponen untuk dikonsultasikan");
         return;
@@ -2599,7 +2836,6 @@
 
       window.open(`https://wa.me/${CONFIG.WHATSAPP_SALES}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
-
     // Tutup modal/drawer/compare/pcBuilder dengan tombol Escape
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
